@@ -2191,6 +2191,34 @@
         font: 9px var(--mono);
         letter-spacing: 0.12em;
       }
+      .film-status {
+        max-width: 260px;
+        line-height: 1.35;
+        white-space: normal;
+      }
+      .slide[aria-label="Slide 9"] .campaign-grid {
+        margin-top: -2vw;
+      }
+      .slide[aria-label="Slide 9"] .campaign-image {
+        min-height: 260px;
+      }
+      .slide[aria-label="Slide 8"] .mockbody > div:first-child:before {
+        content: "PRODUCT / PRICING / RESOURCES / BOOK A WALKTHROUGH";
+        display: block;
+        font: 9px var(--mono);
+        letter-spacing: 0.08em;
+        margin-bottom: 32px;
+        color: #617065;
+      }
+      .slide[aria-label="Slide 8"] .mockbody > div:first-child:after {
+        content: "Built for independent yards · Practical AI, clear next actions";
+        display: block;
+        margin-top: 28px;
+        max-width: 250px;
+        font-size: 12px;
+        line-height: 1.45;
+        color: #4f5e54;
+      }
       .slide.active .film-poster {
         animation: mask-reveal 0.85s var(--ease) both;
       }
@@ -2208,6 +2236,17 @@
         }
         .slide[aria-label="Slide 8"] .mockbody {
           background: #f6efe4;
+        }
+        .film-status {
+          max-width: 190px;
+          font-size: 8px;
+        }
+        .slide[aria-label="Slide 9"] .campaign-grid {
+          margin-top: 2rem;
+        }
+        .slide[aria-label="Slide 8"] .mockbody > div:first-child:before {
+          margin-bottom: 18px;
+          font-size: 8px;
         }
         .slide[aria-label="Slide 8"] .dashboard {
           box-shadow: 7px 7px 0 #c98150;
