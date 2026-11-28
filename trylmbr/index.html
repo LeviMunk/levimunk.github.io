@@ -2547,7 +2547,39 @@
         .slide-frame[aria-label="Slide 13"] { justify-content: center; }
         .slide-frame[aria-label="Slide 13"] h1 { font-size: clamp(46px, 7vw, 100px); }
       }
-    </style>
+    
+      /* Final editorial cohesion pass: shared alignment, one brand signature per frame. */
+      .lmbr-mark { display: flex; align-items: center; gap: 0; }
+      .lmbr-mark img:only-child { width: clamp(112px, 13vw, 190px); height: auto; max-height: 52px; object-fit: contain; padding: 0; }
+      .film-poster .grain { opacity: .12; }
+      .film-head { letter-spacing: .11em; }
+      .film-status { font-size: 9px; max-width: none; }
+      .brand-evolution { box-shadow: none; }
+      .slide[aria-label="Slide 9"] .campaign:after { content: none; }
+      .slide[aria-label="Slide 9"] .campaign-caption { min-height: 38px; }
+      @media (min-width: 701px) {
+        #deck:not(.reader):not(.overview) .slide-frame:not(.premiere-slide):not(.hero-premium) { padding: clamp(24px, 3.7vw, 60px); }
+        #deck:not(.reader):not(.overview) .slide-frame:not(.premiere-slide):not(.cover) h1 { font-size: clamp(31px, 4.4vw, 67px); line-height: 1.05; margin: .24em 0 .2em; }
+        #deck:not(.reader):not(.overview) .slide-frame:not(.premiere-slide):not(.cover) > p { position: static; margin: 0 0 1em; max-width: 680px; width: auto; font-size: clamp(13px, 1.2vw, 18px); }
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 2"].active { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); grid-template-rows: auto auto auto 1fr; column-gap: 4%; align-content: start; }
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 2"] .photo-feature { inset: 0 0 0 57%; opacity: .22; }
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 2"] .brand-evolution { grid-column: 2; grid-row: 1 / 5; align-self: center; zoom: 1; }
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 2"] .tiles { grid-template-columns: 1fr; margin-top: 0; align-self: start; gap: 0; }
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 2"] .tile { padding: 8px 0; }
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 3"] .creative-grid { height: 47%; }
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 7"] .journey { margin-top: auto; }
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 8"] .mock { max-height: 57%; margin-top: auto; }
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 9"] .campaign-image { height: calc(100% - 38px); }
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 9"] .campaign-grid { height: 52%; }
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 10"] .tiles,
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 11"] .tiles,
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 12"] .tiles { margin-top: auto; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 10"] .tile,
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 11"] .tile,
+        #deck:not(.reader):not(.overview) .slide-frame[aria-label="Slide 12"] .tile { transform: none; position: relative; inset: auto; width: auto; }
+      }
+      @media (max-width:700px) { .lmbr-mark img:only-child { width: 100px; height: auto; } }
+      </style>
   </head>
   <body>
     <main class="shell">
@@ -2570,7 +2602,7 @@
             />
           </div>
           <div class="kicker">Prepared for TryLMBR · by Levi Munk</div>
-          <h1>Built for the yard. Ready for the market.</h1>
+          <h1>Built for the yard.<br>Ready for the market.</h1>
           <p>
             A proposal to turn TryLMBR’s industry expertise into a recognizable
             brand, qualified walkthroughs and a repeatable marketing system.
@@ -2594,7 +2626,7 @@
             />
           </div>
           <div class="kicker">The opportunity</div>
-          <h1>You built the product. Let’s build its audience.</h1>
+          <h1>Build the audience your product deserves.</h1>
           <p>
             My proposal is to bolt on marketing capabilities to your existing
             business, without replacing the brand or product you have already
@@ -2625,11 +2657,9 @@
         </section>
         <section class="slide" aria-label="Slide 3">
           <div class="kicker">Creative direction</div>
-          <h1>Three ways to tell the same story.</h1>
+          <h1>Three films. One brand.</h1>
           <p>
-            Each commercial concept explores a different energy for TryLMBR. The
-            goal is to help dealers recognize their own business before
-            introducing the technology.
+            Three creative approaches to the same promise: practical intelligence built for independent lumber dealers.
           </p>
           <div class="creative-grid">
             <button class="creative-card" onclick="show(3)">
@@ -2686,12 +2716,12 @@
               />
               <div class="grain"></div>
               <div class="film-copy">
-                <span class="film-label">TRYLMBR / COMMERCIAL CONCEPT</span>
+                
                 <h1>Every Board Counts</h1>
                 <p>Every board counts. So does every decision.</p>
               </div>
               <span class="film-status"
-                >Creative concept · film not yet produced</span
+                >Commercial concept · preview</span
               >
             </div>
           </div>
@@ -2727,7 +2757,7 @@
               />
               <div class="grain"></div>
               <div class="film-copy">
-                <span class="film-label">TRYLMBR / COMMERCIAL CONCEPT</span>
+                
                 <h1>Built From the Yard Up</h1>
                 <p>For the industry. By the industry.</p>
               </div>
@@ -2768,7 +2798,7 @@
               />
               <div class="grain"></div>
               <div class="film-copy">
-                <span class="film-label">TRYLMBR / COMMERCIAL CONCEPT</span>
+                
                 <h1>The Yard Never Stops</h1>
                 <p>Keep moving. Make the next decision count.</p>
               </div>
@@ -2784,7 +2814,7 @@
         </section>
         <section class="slide" aria-label="Slide 7">
           <div class="kicker">The bigger picture</div>
-          <h1>Attention is only the beginning.</h1>
+          <h1>Turn attention into opportunity.</h1>
           <p>
             Every commercial and piece of content should lead interested dealers
             toward a useful next step, rather than ending at a view or a like.
@@ -2839,13 +2869,11 @@
               </div>
             </div>
           </div>
-          <small style="margin-top: 28px; opacity: 0.65"
-            >LEVI MUNK / TRYLMBR CONCEPT</small
-          >
+          
         </section>
         <section class="slide" aria-label="Slide 9">
           <div class="kicker">Ongoing visibility</div>
-          <h1>One production. A library of useful content.</h1>
+          <h1>One campaign. Every channel.</h1>
           <p>
             A flagship film and founder interview can supply a coordinated
             stream of marketing assets instead of isolated posts.
@@ -2895,10 +2923,7 @@
           <div class="kicker">Conversion &amp; measurement</div>
           <h1>Make every inquiry count.</h1>
           <p>
-            I propose connecting the landing page, lead capture and follow-up,
-            then measuring qualified inquiries, completed walkthroughs and
-            pipeline opportunities. Targets would be agreed after establishing a
-            baseline.
+            Connect lead capture and follow-up. Measure qualified inquiries, completed walkthroughs and pipeline opportunities against an agreed baseline.
           </p>
           <div class="tiles">
             <div class="tile">
@@ -2917,7 +2942,7 @@
         </section>
         <section class="slide" aria-label="Slide 11">
           <div class="kicker">Recommended first engagement</div>
-          <h1>Start small. Build something real.</h1>
+          <h1>Start with a focused launch.</h1>
           <p>
             A defined launch project gives us a practical way to test the
             partnership before committing to ongoing work.
@@ -2948,12 +2973,9 @@
         </section>
         <section class="slide" aria-label="Slide 12">
           <div class="kicker">Working together</div>
-          <h1>Flexible support, clear deliverables.</h1>
+          <h1>A partnership that fits your needs.</h1>
           <p>
-            I can advise on strategy, build defined projects or maintain an
-            ongoing marketing system. I recommend starting with the launch
-            project; investment and production schedule would be agreed before
-            work begins.
+            Start with a defined launch project, then expand into ongoing support if it makes sense. Scope, investment and schedule are agreed before work begins.
           </p>
           <div class="tiles">
             <div class="tile">
@@ -2974,11 +2996,9 @@
         </section>
         <section class="slide cinema cover" aria-label="Slide 13">
           <div class="kicker">Next step</div>
-          <h1>Let’s find the right starting point.</h1>
+          <h1>Let’s build the next chapter.</h1>
           <p>
-            If this direction feels right for TryLMBR, reply with the commercial
-            direction you prefer and the business goal you most want to address.
-            We can use a short discovery call to define scope and investment.
+            Which creative direction feels right for LMBR? Let’s discuss your growth priorities and define a first project.
           </p>
           <div class="close-actions">
             <a
@@ -2994,7 +3014,7 @@
       <footer>
         <div class="foot">
           <span class="note"
-            >Proposal concept · not an official TryLMBR presentation</span
+            >Creative growth proposal · Levi Munk</span
           ><span id="count" aria-live="polite"></span>
           <div id="dots" class="dots" aria-label="Slide navigation"></div>
           <label class="note"
@@ -3158,7 +3178,7 @@
         else if (key) image.src = art[key];
       });
       const mark =
-        '<div class="lmbr-mark"><img src="assets/brand/lmbr-tile-green.svg" alt="LMBR"><img src="assets/brand/lmbr-lockup-reversed.png" alt="LMBR Operating Systems"></div>';
+        '<div class="lmbr-mark"><img src="assets/brand/lmbr-lockup-reversed.png" alt="LMBR Operating Systems"></div>';
       document
         .querySelector(".hero-premium")
         .insertAdjacentHTML("beforeend", mark);
