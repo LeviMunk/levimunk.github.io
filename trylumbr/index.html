@@ -2194,7 +2194,37 @@
         width: auto;
         object-fit: contain;
         object-position: left;
+        background: #0d1211;
+        padding: 9px 13px;
+        height: 45px;
+        box-sizing: border-box;
         margin-bottom: 10px;
+      }
+      .brand-palette {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 16px;
+        padding: 15px 0 2px;
+        border-top: 1px solid #647066;
+        font: 9px var(--mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .brand-palette span { display: flex; align-items: center; gap: 6px; }
+      .brand-palette i { width: 22px; height: 8px; display: inline-block; }
+      .brand-palette .existing { background: linear-gradient(90deg, #53ddad 50%, #0d1211 50%); }
+      .brand-palette .proposed { background: linear-gradient(90deg, #18382b 50%, #c98150 50%); }
+      .campaign-label {
+        position: absolute;
+        z-index: 2;
+        top: 12px;
+        left: 12px;
+        padding: 6px 8px;
+        color: #53ddad;
+        background: #0d1211e8;
+        font: 8px var(--mono);
+        letter-spacing: .1em;
+        text-transform: uppercase;
       }
       .brand-evolution .tile {
         width: 27px;
@@ -2246,6 +2276,7 @@
       .slide[aria-label="Slide 9"] .campaign:last-child img {
         display: none;
       }
+      .slide[aria-label="Slide 9"] .campaign-image b { text-shadow: 0 2px 18px #0d1211; }
       @media (max-width: 700px) {
         .lmbr-mark img:last-child {
           width: 90px;
@@ -2263,6 +2294,7 @@
           padding-left: 0;
           margin-top: 16px;
         }
+        .brand-palette { flex-direction: column; gap: 8px; }
         .slide[aria-label="Slide 2"] {
           padding-bottom: 36px;
         }
@@ -2692,6 +2724,7 @@
                   decoding="async"
                   loading="lazy"
                 /><b>FROM<br />THE YARD.</b>
+                <span class="campaign-label">LMBR / Yard Intelligence</span>
               </div>
               <div class="campaign-caption">
                 01 / LinkedIn editorial concept
@@ -2699,9 +2732,9 @@
             </div>
             <div class="campaign">
               <div class="campaign-image email-art">
-                <small>THE TRYLMBR BRIEF</small
-                ><b>Every decision<br />counts.</b
-                ><span>Industry insights · Product education</span>
+                <small>LMBR FIELD BRIEF</small
+                ><b>Read the business.<br />Run the yard.</b
+                ><span>Operator notes · Shadow Mode · product education</span>
               </div>
               <div class="campaign-caption">02 / Newsletter concept</div>
             </div>
@@ -2714,9 +2747,10 @@
                   decoding="async"
                   loading="lazy"
                 /><b>BUILT FOR<br />THE YARD.</b>
+                <span class="campaign-label">LMBR / BOLT-ON</span>
               </div>
               <div class="campaign-caption">
-                03 / Trade-show display concept
+                03 / Trade-show field system
               </div>
             </div>
           </div>
@@ -3006,7 +3040,7 @@
         .querySelector('[aria-label="Slide 2"]')
         .insertAdjacentHTML(
           "beforeend",
-          '<section class="brand-evolution" aria-label="Brand evolution"><div><small>Existing LMBR identity</small><img src="assets/brand/lmbr-lockup-reversed.png" alt="LMBR Operating Systems"><p>Operator-built, evidence-first operating intelligence.</p></div><div><small>Proposed campaign direction</small><strong>Earned authority.<br>Human scale.</strong><p>Cinematic yard stories that make the BOLT-ON promise tangible.</p></div></section>',
+          '<section class="brand-evolution" aria-label="Brand evolution"><div><small>Existing LMBR identity</small><img src="assets/brand/lmbr-lockup-reversed.png" alt="LMBR Operating Systems"><p>Operator-built intelligence, grounded in a clear tile-green signal.</p></div><div><small>Proposed creative direction</small><strong>Earned authority.<br>Human scale.</strong><p>A field palette and cinematic yard stories make the BOLT-ON promise tangible without replacing LMBR recognition.</p></div><div class="brand-palette" aria-label="Existing and proposed palette"><span><i class="existing"></i> Existing / tile green + graphite</span><span><i class="proposed"></i> Proposed / field green + sun-copper</span></div></section>',
         );
       const dash = document.querySelector(".dashboard");
       if (dash) {
