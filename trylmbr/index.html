@@ -2140,6 +2140,79 @@
           min-height: auto;
         }
       }
+      /* Bespoke lumber-yard art direction */
+      .editorial-art {
+        filter: saturate(0.78) contrast(1.08);
+      }
+      .hero-art .editorial-art {
+        object-position: 60% center;
+      }
+      .slide[aria-label="Slide 2"] .photo-feature .editorial-art {
+        object-position: 50% center;
+      }
+      .timber .editorial-art {
+        object-position: 60% center;
+      }
+      .people .editorial-art {
+        object-position: 25% center;
+      }
+      .motion .editorial-art {
+        object-position: 60% center;
+      }
+      .slide[aria-label="Slide 8"] .mock {
+        background: #0e1912;
+        border: 8px solid #e8decd;
+      }
+      .slide[aria-label="Slide 8"] .bar {
+        background: #20342a;
+        color: #dfd6c9;
+      }
+      .slide[aria-label="Slide 8"] .mockbody {
+        background: linear-gradient(120deg, #f6efe4 0 52%, #d6b27f 52% 100%);
+      }
+      .slide[aria-label="Slide 8"] .cta {
+        background: #c98150;
+        border-radius: 999px;
+        padding: 13px 18px;
+        font-weight: 700;
+      }
+      .slide[aria-label="Slide 8"] .dashboard {
+        box-shadow: 14px 14px 0 #c98150;
+      }
+      .slide[aria-label="Slide 9"] .campaign {
+        overflow: hidden;
+      }
+      .slide[aria-label="Slide 9"] .campaign:after {
+        content: "CAMPAIGN SYSTEM";
+        display: block;
+        padding: 9px 12px;
+        background: #c98150;
+        color: #142019;
+        font: 9px var(--mono);
+        letter-spacing: 0.12em;
+      }
+      .slide.active .film-poster {
+        animation: mask-reveal 0.85s var(--ease) both;
+      }
+      @keyframes mask-reveal {
+        from {
+          clip-path: inset(0 100% 0 0);
+        }
+        to {
+          clip-path: inset(0);
+        }
+      }
+      @media (max-width: 700px) {
+        .slide[aria-label="Slide 8"] .mock {
+          border-width: 4px;
+        }
+        .slide[aria-label="Slide 8"] .mockbody {
+          background: #f6efe4;
+        }
+        .slide[aria-label="Slide 8"] .dashboard {
+          box-shadow: 7px 7px 0 #c98150;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2734,6 +2807,18 @@
         }
         if (e.key === "Home") show(0);
         if (e.key === "End") show(slides.length - 1);
+      });
+      const art = {
+        "photo-yard": "assets/yard-arrival.png",
+        "photo-founder": "assets/yard-founder.png",
+        "photo-motion": "assets/yard-motion.png",
+      };
+      document.querySelectorAll("img.editorial-art").forEach((image) => {
+        const key = Object.keys(art).find((name) =>
+          image.classList.contains(name),
+        );
+        if (image.closest(".timber")) image.src = "assets/yard-measure.png";
+        else if (key) image.src = art[key];
       });
       show((parseInt(location.hash.slice(1)) || 1) - 1);
     </script>
