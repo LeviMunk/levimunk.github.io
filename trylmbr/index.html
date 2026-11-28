@@ -1860,6 +1860,286 @@
           aspect-ratio: 16/10;
         }
       }
+      /* v3 — slide-specific editorial compositions */
+      .slide[aria-label="Slide 3"] {
+        justify-content: flex-start;
+        background: #d8c7ae;
+        padding-left: 11vw;
+      }
+      .slide[aria-label="Slide 3"] h1 {
+        font-size: clamp(3.8rem, 7vw, 8rem);
+        max-width: 780px;
+        margin: 7vh 0 1rem;
+      }
+      .slide[aria-label="Slide 3"] > p {
+        max-width: 420px;
+        margin-left: auto;
+        margin-top: -6rem;
+      }
+      .slide[aria-label="Slide 3"] .creative-grid {
+        margin-top: 4vw;
+        height: 28vw;
+        min-height: 260px;
+      }
+      .slide[aria-label="Slide 3"] .creative-card {
+        min-height: 0;
+      }
+      .slide[aria-label="Slide 7"] {
+        background: #18251d;
+        color: #ede8dd;
+        justify-content: space-between;
+        padding-left: 11vw;
+      }
+      .slide[aria-label="Slide 7"] h1 {
+        font-size: clamp(4rem, 8vw, 9rem);
+        max-width: 830px;
+      }
+      .slide[aria-label="Slide 7"] > p {
+        margin-left: 36%;
+        max-width: 480px;
+      }
+      .slide[aria-label="Slide 7"] .journey {
+        margin-top: 5vw;
+        border-color: #cfa77b;
+      }
+      .slide[aria-label="Slide 7"] .journey div {
+        min-height: 190px;
+        border-color: #cfa77b;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .slide[aria-label="Slide 8"] {
+        background: #a8b8a4;
+        padding: 5vw 8vw;
+        justify-content: flex-start;
+      }
+      .slide[aria-label="Slide 8"] .kicker {
+        margin-top: 1rem;
+      }
+      .slide[aria-label="Slide 8"] h1 {
+        font-size: clamp(3rem, 6vw, 7rem);
+        max-width: 630px;
+        margin: 6vh 0 0;
+      }
+      .slide[aria-label="Slide 8"] > p {
+        position: absolute;
+        right: 8vw;
+        top: 25%;
+        max-width: 290px;
+        font-size: 14px;
+      }
+      .slide[aria-label="Slide 8"] .mock {
+        margin-top: 5vw;
+        max-width: none;
+        transform: rotate(-1.2deg);
+        transform-origin: left bottom;
+      }
+      .slide[aria-label="Slide 8"] .dashboard {
+        background: #102117;
+      }
+      .slide[aria-label="Slide 9"] {
+        background: #151d18;
+        color: #f1ece2;
+        padding: 7vw 8vw;
+      }
+      .slide[aria-label="Slide 9"] h1 {
+        font-size: clamp(3.8rem, 7vw, 8rem);
+        max-width: 850px;
+      }
+      .slide[aria-label="Slide 9"] > p {
+        max-width: 390px;
+        margin: 2rem 0 0 auto;
+      }
+      .slide[aria-label="Slide 9"] .campaign-grid {
+        margin-top: -5vw;
+        grid-template-columns: 1.1fr 0.8fr 1fr;
+        align-items: end;
+      }
+      .slide[aria-label="Slide 9"] .campaign:nth-child(2) {
+        transform: translateY(80px);
+      }
+      .slide[aria-label="Slide 9"] .campaign:nth-child(3) {
+        transform: translateY(28px);
+      }
+      .slide[aria-label="Slide 9"] .campaign-image {
+        aspect-ratio: 3/4;
+      }
+      .slide[aria-label="Slide 10"] {
+        background: #e5dfd2;
+        padding-left: 14vw;
+      }
+      .slide[aria-label="Slide 10"] h1 {
+        font-size: clamp(4rem, 8vw, 9rem);
+        max-width: 770px;
+      }
+      .slide[aria-label="Slide 10"] > p {
+        margin-left: 43%;
+        max-width: 450px;
+      }
+      .slide[aria-label="Slide 10"] .tiles {
+        margin-top: 7vw;
+        grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      }
+      .slide[aria-label="Slide 10"] .tile {
+        min-height: 170px;
+      }
+      .slide[aria-label="Slide 11"] {
+        background: #ba6d4e;
+        color: #172018;
+        padding-left: 12vw;
+      }
+      .slide[aria-label="Slide 11"] h1 {
+        font-size: clamp(4rem, 8vw, 9rem);
+        max-width: 740px;
+      }
+      .slide[aria-label="Slide 11"] > p {
+        max-width: 360px;
+        margin: 2rem 0 0 auto;
+      }
+      .slide[aria-label="Slide 11"] .tiles {
+        margin-top: 5vw;
+        gap: 0;
+      }
+      .slide[aria-label="Slide 11"] .tile {
+        padding: 20px;
+        border-color: #172018;
+      }
+      .slide[aria-label="Slide 12"] {
+        background: #d6d1c4;
+        padding-left: 12vw;
+      }
+      .slide[aria-label="Slide 12"] h1 {
+        font-size: clamp(4rem, 8vw, 9rem);
+        max-width: 760px;
+      }
+      .slide[aria-label="Slide 12"] > p {
+        max-width: 390px;
+        margin: 2rem 0 0 auto;
+      }
+      .slide[aria-label="Slide 12"] .tiles {
+        margin-top: 4vw;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+      }
+      .slide[aria-label="Slide 12"] .tile {
+        min-height: 210px;
+        padding: 20px;
+      }
+      .slide[aria-label="Slide 12"] .tile strong {
+        font-family: var(--display);
+        font-size: clamp(2rem, 3vw, 4rem);
+        font-weight: 400;
+      }
+      .slide.active .creative-card {
+        animation: card-rise 0.8s var(--ease) both;
+      }
+      .slide.active .creative-card:nth-child(2) {
+        animation-delay: 0.12s;
+      }
+      .slide.active .creative-card:nth-child(3) {
+        animation-delay: 0.24s;
+      }
+      @keyframes card-rise {
+        from {
+          opacity: 0;
+          transform: translateY(28px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .slide.active .journey div {
+        animation: journey-in 0.65s var(--ease) both;
+      }
+      @keyframes journey-in {
+        from {
+          opacity: 0;
+          transform: translateX(-18px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (max-width: 700px) {
+        .slide[aria-label="Slide 3"],
+        .slide[aria-label="Slide 7"],
+        .slide[aria-label="Slide 10"],
+        .slide[aria-label="Slide 11"],
+        .slide[aria-label="Slide 12"] {
+          padding-left: 24px;
+        }
+        .slide[aria-label="Slide 3"] h1,
+        .slide[aria-label="Slide 7"] h1,
+        .slide[aria-label="Slide 10"] h1,
+        .slide[aria-label="Slide 11"] h1,
+        .slide[aria-label="Slide 12"] h1 {
+          font-size: clamp(3rem, 13vw, 5rem);
+          margin-top: 3rem;
+        }
+        .slide[aria-label="Slide 3"] > p,
+        .slide[aria-label="Slide 7"] > p,
+        .slide[aria-label="Slide 10"] > p,
+        .slide[aria-label="Slide 11"] > p,
+        .slide[aria-label="Slide 12"] > p {
+          margin: 1.5rem 0 0;
+          max-width: none;
+        }
+        .slide[aria-label="Slide 3"] .creative-grid {
+          height: auto;
+          margin-top: 3rem;
+        }
+        .slide[aria-label="Slide 3"] .creative-card {
+          min-height: 170px;
+        }
+        .slide[aria-label="Slide 7"] .journey {
+          margin-top: 3rem;
+        }
+        .slide[aria-label="Slide 7"] .journey div {
+          min-height: auto;
+        }
+        .slide[aria-label="Slide 8"] {
+          padding: 28px 20px;
+        }
+        .slide[aria-label="Slide 8"] > p {
+          position: static;
+          margin-top: 1rem;
+        }
+        .slide[aria-label="Slide 8"] .mock {
+          margin-top: 2.5rem;
+          transform: none;
+        }
+        .slide[aria-label="Slide 9"] {
+          padding: 28px 20px;
+        }
+        .slide[aria-label="Slide 9"] > p {
+          margin: 1rem 0;
+        }
+        .slide[aria-label="Slide 9"] .campaign-grid {
+          margin-top: 2rem;
+          grid-template-columns: 1fr;
+        }
+        .slide[aria-label="Slide 9"] .campaign:nth-child(2),
+        .slide[aria-label="Slide 9"] .campaign:nth-child(3) {
+          transform: none;
+        }
+        .slide[aria-label="Slide 9"] .campaign-image {
+          aspect-ratio: 16/9;
+        }
+        .slide[aria-label="Slide 10"] .tiles,
+        .slide[aria-label="Slide 11"] .tiles,
+        .slide[aria-label="Slide 12"] .tiles {
+          grid-template-columns: 1fr;
+          margin-top: 2.5rem;
+        }
+        .slide[aria-label="Slide 10"] .tile,
+        .slide[aria-label="Slide 11"] .tile,
+        .slide[aria-label="Slide 12"] .tile {
+          min-height: auto;
+        }
+      }
     </style>
   </head>
   <body>
