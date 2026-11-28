@@ -2411,6 +2411,142 @@
           box-shadow: 7px 7px 0 #c98150;
         }
       }
+      /* Presentation stage contract — every desktop section shares slide 4's canvas. */
+      @media (min-width: 701px) {
+        html,
+        body { height: 100%; overflow: hidden; }
+        .shell {
+          width: 100%;
+          max-width: none;
+          height: 100dvh;
+          min-height: 0;
+          margin: 0;
+          padding: clamp(10px, 1.5vw, 24px);
+          display: grid;
+          grid-template-rows: auto minmax(0, 1fr) auto;
+          gap: clamp(8px, 1.1vw, 16px);
+          align-items: stretch;
+        }
+        #deck:not(.reader):not(.overview) {
+          width: auto;
+          height: 100%;
+          max-width: 100%;
+          aspect-ratio: 16 / 9;
+          justify-self: center;
+          min-height: 0;
+        }
+        #deck:not(.reader):not(.overview) .slide-frame {
+          width: 100%;
+          height: 100%;
+          min-height: 0;
+          aspect-ratio: 16 / 9;
+          display: none;
+          overflow: hidden;
+          position: relative;
+          padding: clamp(28px, 4.25vw, 68px);
+          contain: layout paint;
+        }
+        #deck:not(.reader):not(.overview) .slide-frame.active {
+          display: flex;
+          flex-direction: column;
+        }
+        #deck:not(.reader):not(.overview) .slide-frame:after { display: none; }
+        .reading-top,
+        footer { width: min(100%, calc((100dvh - 130px) * 16 / 9)); justify-self: center; }
+        .reading-top { min-height: 28px; }
+        footer { min-height: 56px; }
+        .foot { padding-top: 0; min-height: 42px; flex-wrap: nowrap; }
+        .source-credits { display: none; }
+        .slide-frame h1 { font-size: clamp(38px, 5.3vw, 84px); margin: .2em 0; }
+        .slide-frame p { font-size: clamp(14px, 1.35vw, 20px); line-height: 1.42; margin-bottom: .65em; }
+        .slide-frame .kicker { font-size: 9px; }
+        .slide-frame .tiles { margin-top: auto; gap: 10px; }
+        .slide-frame .tile { padding: clamp(11px, 1.35vw, 18px); font-size: clamp(12px, 1.1vw, 16px); }
+        .slide-frame .tile strong { margin-bottom: 5px; }
+        .slide-frame .tile span { line-height: 1.35; }
+        .slide-frame.premiere-slide {
+          padding: clamp(12px, 1.6vw, 24px);
+          gap: clamp(7px, 1vw, 13px);
+          justify-content: center;
+        }
+        .slide-frame.premiere-slide .film-head { flex: 0 0 auto; }
+        .slide-frame.premiere-slide .screen {
+          width: min(100%, 1100px);
+          max-height: none;
+          aspect-ratio: 16 / 9;
+          flex: 0 1 auto;
+          margin: 0 auto;
+        }
+        .slide-frame.premiere-slide .film-context { flex: 0 0 auto; margin: 0; }
+        .slide-frame.premiere-slide .film-copy h1 { font-size: clamp(32px, 5.8vw, 84px); }
+        .slide-frame.hero-premium { min-height: 0; padding-bottom: clamp(36px, 5vw, 72px); }
+        .slide-frame.hero-premium h1 { font-size: clamp(48px, 7.2vw, 108px); max-width: 820px; }
+        .slide-frame.hero-premium .subline { font-size: clamp(10px, 1vw, 14px); }
+
+        .slide-frame[aria-label="Slide 2"] { display: none; grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr); grid-template-rows: auto auto 1fr; column-gap: 5vw; }
+        .slide-frame[aria-label="Slide 2"].active { display: grid; }
+        .slide-frame[aria-label="Slide 2"] .kicker,
+        .slide-frame[aria-label="Slide 2"] h1,
+        .slide-frame[aria-label="Slide 2"] > p,
+        .slide-frame[aria-label="Slide 2"] .tiles { grid-column: 1; }
+        .slide-frame[aria-label="Slide 2"] .tiles { align-self: end; margin-top: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .slide-frame[aria-label="Slide 2"] .brand-evolution { grid-column: 2; grid-row: 1 / span 3; align-self: end; margin: 0; max-width: none; }
+        .slide-frame[aria-label="Slide 2"] .brand-evolution { zoom: .88; }
+        .slide-frame[aria-label="Slide 2"] .brand-evolution p { font-size: clamp(11px, .9vw, 14px); }
+
+        .slide-frame[aria-label="Slide 3"] { padding-left: clamp(40px, 6vw, 96px); }
+        .slide-frame[aria-label="Slide 3"] h1 { font-size: clamp(42px, 6vw, 88px); margin-top: 3vh; }
+        .slide-frame[aria-label="Slide 3"] > p { margin: 0 0 0 auto; max-width: 360px; }
+        .slide-frame[aria-label="Slide 3"] .creative-grid { margin-top: auto; height: 40%; min-height: 0; }
+        .slide-frame[aria-label="Slide 3"] .creative-card { min-height: 0; }
+        .slide-frame[aria-label="Slide 3"] .creative-card img { height: 100%; aspect-ratio: auto; }
+
+        .slide-frame[aria-label="Slide 7"] { padding-left: clamp(40px, 6vw, 96px); justify-content: space-between; }
+        .slide-frame[aria-label="Slide 7"] h1 { font-size: clamp(44px, 6.2vw, 92px); }
+        .slide-frame[aria-label="Slide 7"] > p { margin: 0 0 0 32%; max-width: 430px; }
+        .slide-frame[aria-label="Slide 7"] .journey { margin-top: auto; }
+        .slide-frame[aria-label="Slide 7"] .journey div { min-height: 0; padding: clamp(9px, 1.2vw, 16px) 10px; font-size: clamp(11px, .95vw, 14px); }
+
+        .slide-frame[aria-label="Slide 8"] { padding: clamp(28px, 4.2vw, 62px); }
+        .slide-frame[aria-label="Slide 8"] h1 { font-size: clamp(38px, 5.4vw, 78px); margin-top: 4vh; }
+        .slide-frame[aria-label="Slide 8"] > p { top: 20%; right: 6%; }
+        .slide-frame[aria-label="Slide 8"] .mock { margin-top: auto; transform: none; max-height: 48%; }
+        .slide-frame[aria-label="Slide 8"] .mockbody { padding: clamp(14px, 2vw, 26px); }
+        .slide-frame[aria-label="Slide 8"] .mock h2 { font-size: clamp(25px, 3.2vw, 46px); }
+        .slide-frame[aria-label="Slide 8"] .dashboard .dash-chart { height: 58px; }
+        .slide-frame[aria-label="Slide 8"] .mockbody > div:first-child:before { margin-bottom: 14px; }
+        .slide-frame[aria-label="Slide 8"] .mockbody > div:first-child:after { margin-top: 14px; }
+
+        .slide-frame[aria-label="Slide 9"] { padding: clamp(28px, 4.2vw, 62px); }
+        .slide-frame[aria-label="Slide 9"] h1 { font-size: clamp(42px, 6vw, 84px); }
+        .slide-frame[aria-label="Slide 9"] > p { margin: 0 0 0 auto; }
+        .slide-frame[aria-label="Slide 9"] .campaign-grid { margin-top: auto; height: 47%; min-height: 0; align-items: stretch; }
+        .slide-frame[aria-label="Slide 9"] .campaign,
+        .slide-frame[aria-label="Slide 9"] .campaign:nth-child(2),
+        .slide-frame[aria-label="Slide 9"] .campaign:nth-child(3) { transform: none; min-height: 0; }
+        .slide-frame[aria-label="Slide 9"] .campaign-image { min-height: 0; height: calc(100% - 52px); aspect-ratio: auto; }
+
+        .slide-frame[aria-label="Slide 10"],
+        .slide-frame[aria-label="Slide 11"],
+        .slide-frame[aria-label="Slide 12"] { padding-left: clamp(42px, 7vw, 108px); }
+        .slide-frame[aria-label="Slide 10"] h1,
+        .slide-frame[aria-label="Slide 11"] h1,
+        .slide-frame[aria-label="Slide 12"] h1 { font-size: clamp(44px, 6.3vw, 90px); }
+        .slide-frame[aria-label="Slide 10"] > p,
+        .slide-frame[aria-label="Slide 11"] > p,
+        .slide-frame[aria-label="Slide 12"] > p { margin: 0 0 0 38%; max-width: 420px; }
+        .slide-frame[aria-label="Slide 10"] .tiles,
+        .slide-frame[aria-label="Slide 11"] .tiles,
+        .slide-frame[aria-label="Slide 12"] .tiles { margin-top: auto; }
+        .slide-frame[aria-label="Slide 10"] .tile,
+        .slide-frame[aria-label="Slide 11"] .tile,
+        .slide-frame[aria-label="Slide 12"] .tile { min-height: 0; }
+        .slide-frame[aria-label="Slide 12"] .tile strong { font-size: clamp(24px, 2.6vw, 42px); }
+        .slide-frame[aria-label="Slide 12"] .tile { padding-top: 9px; padding-bottom: 9px; }
+
+        .slide-frame[aria-label="Slide 13"] { justify-content: center; }
+        .slide-frame[aria-label="Slide 13"] h1 { font-size: clamp(46px, 7vw, 100px); }
+      }
     </style>
   </head>
   <body>
@@ -2918,6 +3054,7 @@
     <script>
       const slides = [...document.querySelectorAll(".slide")],
         deck = document.querySelector("#deck");
+      slides.forEach((slide) => slide.classList.add("slide-frame"));
       let n = 0;
       const $ = (id) => document.getElementById(id);
       slides.forEach((s, i) => {
