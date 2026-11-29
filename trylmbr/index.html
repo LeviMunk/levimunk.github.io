@@ -52,7 +52,36 @@ html.qa *,html.qa *:before,html.qa *:after{animation:none!important;transition:n
 .cycle-motion span:nth-of-type(4){top:50%;left:10.5%;transform:translate(-50%,-50%)}
 @media(max-width:700px){.loop .cycle.cycle-motion{width:min(78vw,360px)}.cycle-motion b{font-size:clamp(23px,6vw,34px)}.cycle-motion span{font-size:14px;padding:6px 9px}}
 html.qa .cycle-orbit{animation:none!important}@media(prefers-reduced-motion:reduce){.active .cycle-orbit{animation:none!important}}
-</style></head><body><main class="shell"><header class="meta"><span>Levi Van Stappen / LMBR marketing partnership</span></header><div class="deck" id="deck">
+</style><style>/* Purposeful one-shot motion for journey, discovery and independent nurture paths. */
+@keyframes path-stage-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes path-arrow-in{from{opacity:0;transform:translateX(-9px)}to{opacity:1;transform:none}}
+@keyframes channel-spotlight{0%,100%{transform:none;box-shadow:0 0 0 0 transparent}35%,60%{transform:translateY(-3px);box-shadow:0 0 0 2px #218866,0 5px 15px #29463820}}
+@keyframes outcome-emphasis{0%{opacity:0;transform:translateY(12px)}55%{opacity:1;transform:translateY(0);box-shadow:0 0 0 3px #53ddad80}100%{opacity:1;transform:none;box-shadow:none}}
+@keyframes branch-draw{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes detail-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.slide.journey.active .journeyrail,.slide.channels.active .actual-grid{animation:none}
+.slide.journey.active .journeyrail>article{animation:path-stage-in .42s var(--ease) both}
+.slide.journey.active .journeyrail>article:nth-child(1){animation-delay:.27s}
+.slide.journey.active .journeyrail>article:nth-child(3){animation-delay:.43s}
+.slide.journey.active .journeyrail>article:nth-child(5){animation-delay:.59s}
+.slide.journey.active .journeyrail>.outcome{animation:outcome-emphasis .48s var(--ease) .73s both}
+.slide.journey.active .journeyrail>.arrow{animation:path-arrow-in .25s var(--ease) both}
+.slide.journey.active .journeyrail>.arrow:nth-child(2){animation-delay:.39s}
+.slide.journey.active .journeyrail>.arrow:nth-child(4){animation-delay:.55s}
+.slide.journey.active .journeyrail>.arrow:nth-child(6){animation-delay:.71s}
+.slide.channels.active .actual-grid .actual-example{animation:channel-spotlight .36s var(--ease) both;border-radius:2px}
+.slide.channels.active .actual-grid .actual-example:nth-child(1){animation-delay:.29s}
+.slide.channels.active .actual-grid .actual-example:nth-child(2){animation-delay:.48s}
+.slide.channels.active .actual-grid .actual-example:nth-child(3){animation-delay:.67s}
+.slide.channels.active .actual-grid .actual-example:nth-child(4){animation-delay:.86s}
+.slide.nurture-v2.active .nv-origin{animation:detail-in .30s var(--ease) .25s both}
+.slide.nurture-v2.active .nv-origin:after{transform-origin:center;animation:branch-draw .26s var(--ease) .43s both}
+.slide.nurture-v2.active .nv-direct,.slide.nurture-v2.active .nv-nurture{animation:path-stage-in .44s var(--ease) .57s both}
+.slide.nurture-v2.active .nv-action,.slide.nurture-v2.active .nv-pdf{animation:detail-in .36s var(--ease) .72s both}
+.slide.nurture-v2.active .nv-result,.slide.nurture-v2.active .nv-trust{animation:detail-in .32s var(--ease) .84s both}
+.slide.nurture-v2.active .nv-bottom{animation:detail-in .32s var(--ease) .88s both}
+html.qa *,html.qa *:before,html.qa *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}</style></head><body><main class="shell"><header class="meta"><span>Levi Van Stappen / LMBR marketing partnership</span></header><div class="deck" id="deck">
 <section class="slide dark cover active" data-chapter="Foundation"><img class="bg" src="assets/yard-arrival.png" alt="Cinematic lumber yard at sunrise"><h1 data-reveal>Building the next chapter of <strong class="green">LMBR.</strong></h1><p class="prepared" data-reveal="2">Prepared for Kenneth Mays and Matthew Bartman<br>Levi Van Stappen</p><img class="brand" src="assets/brand/lmbr-lockup-reversed.png" alt="LMBR"></section>
 <section class="slide split" data-chapter="Foundation"><div class="copy"><h1 data-reveal="2">I see an opportunity to <strong>help you grow.</strong></h1><p data-reveal="3">After spending time exploring what you’re building, I became interested in how I could <strong>contribute to its growth</strong>.</p><p data-reveal="4">You’ve developed a product for an industry you understand. I’d like to help <strong>the right people</strong> discover it, understand its value and <strong>start a conversation with you.</strong></p></div><div class="photo" data-reveal="3"><img src="assets/yard-founder.png" alt="Lumber business leader in the yard"></div></section>
 <section class="slide journey" data-chapter="Customer journey"><div class="journeyintro"><div><h1 data-reveal="2">My goal is simple: more <strong class="journey-headline-phrase">qualified sales conversations.</strong></h1></div><p data-reveal="3">I see marketing as an <strong>extension of your sales process</strong>. Every effort should help <strong>the right people discover LMBR</strong>, understand its value and ultimately start a conversation with you.</p></div><div class="journeyrail" data-reveal="4"><article class="journeystep"><small>Stage 01 / Discovery</small><b>How do the right people find LMBR?</b><ul><li>SEO</li><li>LinkedIn advertising</li><li>Targeted campaigns</li><li>Inbound &amp; outbound marketing</li></ul></article><i class="arrow">→</i><article class="journeystep"><small>Stage 02 / Consideration</small><b>Why trust LMBR?</b><ul><li>Social media strategy</li><li>Website experience</li><li>Newsletters &amp; blogs</li><li>Email nurturing</li></ul></article><i class="arrow">→</i><article class="journeystep"><small>Stage 03 / Conversion</small><b>How does interest become a conversation?</b><ul><li>Clear calls to action</li><li>Focused landing page</li><li>Qualification</li><li>Scheduling</li></ul></article><i class="arrow">→</i><article class="outcome"><small>Final outcome</small><b>Qualified sales conversations.</b><p>Connecting you with <strong>relevant businesses</strong> that are genuinely interested in exploring what LMBR could do for them.</p></article></div></section>
