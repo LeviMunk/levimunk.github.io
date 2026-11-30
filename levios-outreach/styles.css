@@ -136,3 +136,28 @@
 .compact-workspace .page-heading{margin-bottom:22px}
 .compact-workspace .page-heading .eyebrow,.compact-workspace .page-heading p{display:none}
 .compact-workspace .page-heading h1{margin-bottom:0}
+
+
+/* Single-screen acquisition inbox */
+.acquisition-only:not([hidden]){display:block;min-height:100vh}
+.acquisition-only .main-area{margin:0;width:100%;min-width:0;max-width:none}
+.acquisition-only .acq-topbar{position:static;max-width:900px;margin:0 auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;background:transparent;border-bottom:1px solid var(--line)}
+.acquisition-only .content{width:100%;max-width:900px;margin:0 auto;padding:24px;box-sizing:border-box}
+.acquisition-only .page-heading{margin:0 0 28px}
+.acquisition-only .page-heading h1{font-size:clamp(26px,4vw,38px);margin:0}
+.acquisition-only .page-heading .eyebrow,.acquisition-only .page-heading p,.acquisition-only #add-main,.acquisition-only .footer{display:none}
+.acq-inbox{display:grid;gap:28px}
+.acq-section h2{font-size:17px;margin:0 0 12px;font-weight:600;display:flex;gap:10px;align-items:center}
+.acq-section h2 span{font-size:12px;font-weight:400;color:var(--muted)}
+.acq-message{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:12px}
+.acq-message-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:14px}
+.acq-message-head h3{font-size:16px;margin:0}.acq-message-head span,.acq-to,.acq-empty{color:var(--muted);font-size:13px}
+.acq-subject{display:block;margin:14px 0 8px;font-size:14px}
+.acq-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}
+.acq-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.acq-details,.acq-settings{margin-top:14px;font-size:13px;color:var(--muted)}
+.acq-details summary,.acq-settings summary{cursor:pointer;padding:6px 0}
+.acq-details p{overflow-wrap:anywhere}
+.acq-settings{border-top:1px solid var(--line);padding-top:10px}
+.acq-empty{margin:0;padding:12px 0}
+@media(max-width:600px){.acquisition-only .content{padding:16px}.acquisition-only .acq-topbar{padding:16px}.acq-message{padding:16px}.acq-inbox{gap:22px}}
