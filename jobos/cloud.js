@@ -151,7 +151,7 @@
     }finally{feedbackSyncing=false;}
   }
   async function syncResearchBatches(){
-    if(researchImporting||!client||!user)return;
+    if(researchImporting||!client||!user||saving)return;
     researchImporting=true;
     try{
       const {data,error}=await client.from("outreach_research_batches")
@@ -318,5 +318,10 @@
       return {pending:stagedPreview.length,linked};
     }
   };
+  // Poll only the authenticated private inbox; never overwrite a conflicting vault.
+  const pollResearch=()=>{if(document.visibilityState==='visible'&&user&&window.LeviOutreachIsUnlocked?.()&&!saving)syncResearchBatches().catch(e=>status("Research Inbox: "+e.message));};
+  window.addEventListener("focus",pollResearch);
+  document.addEventListener("visibilitychange",pollResearch);
+  setInterval(pollResearch,60000);
   start().catch(e=>status("Error: "+e.message));
 })();
