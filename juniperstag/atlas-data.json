@@ -1,0 +1,174 @@
+{
+  "id": "root",
+  "title": "Wienerbrødsdej",
+  "notes": "Master laminated dough",
+  "link": "",
+  "photo": "",
+  "children": [
+    {
+      "id": "cin",
+      "title": "Cinnamon remonce",
+      "notes": "",
+      "link": "",
+      "photo": "",
+      "children": [
+        {
+          "id": "log",
+          "title": "Roll into a log",
+          "notes": "",
+          "link": "",
+          "photo": "",
+          "children": [
+            {
+              "id": "snegle",
+              "title": "Kanelsnegle",
+              "notes": "slice fully → proof → bake",
+              "link": "",
+              "photo": "",
+              "children": []
+            },
+            {
+              "id": "stang",
+              "title": "Kanelstang",
+              "notes": "snip attached slices, alternate sides (trial)",
+              "link": "",
+              "photo": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "strip",
+          "title": "Fill, fold, gently roll, cut strips",
+          "notes": "",
+          "link": "",
+          "photo": "",
+          "children": [
+            {
+              "id": "three",
+              "title": "Three-strand braid",
+              "notes": "coil into bun",
+              "link": "https://www.youtube.com/shorts/R-M-5TOE--k",
+              "photo": "",
+              "children": []
+            },
+            {
+              "id": "band",
+              "title": "Banded spiral",
+              "notes": "technique to verify",
+              "link": "https://www.youtube.com/shorts/U4NGMxnl_eQ",
+              "photo": "",
+              "children": []
+            },
+            {
+              "id": "rose",
+              "title": "Rosette",
+              "notes": "technique to verify",
+              "link": "",
+              "photo": "",
+              "children": []
+            },
+            {
+              "id": "woven",
+              "title": "Woven knot",
+              "notes": "technique to verify",
+              "link": "",
+              "photo": "",
+              "children": []
+            },
+            {
+              "id": "finger",
+              "title": "Two-finger twist",
+              "notes": "",
+              "link": "",
+              "photo": "",
+              "children": []
+            },
+            {
+              "id": "twist",
+              "title": "Two-strand twist",
+              "notes": "",
+              "link": "",
+              "photo": "",
+              "children": []
+            },
+            {
+              "id": "babka",
+              "title": "Mini babka knot",
+              "notes": "",
+              "link": "",
+              "photo": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "cross",
+          "title": "Cross-strip braid",
+          "notes": "Kanellängd adaptation (trial)",
+          "link": "",
+          "photo": "",
+          "children": []
+        },
+        {
+          "id": "finish",
+          "title": "Finish: egg wash + Swedish pearl sugar; or icing",
+          "notes": "",
+          "link": "",
+          "photo": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "jam",
+      "title": "Marzipan remonce + jam",
+      "notes": "",
+      "link": "",
+      "photo": "",
+      "children": [
+        {
+          "id": "spandauer",
+          "title": "Spandauer",
+          "notes": "squares, fold corners, proof, add jam; no custard",
+          "link": "",
+          "photo": "",
+          "children": []
+        },
+        {
+          "id": "eight",
+          "title": "Wieneråttor",
+          "notes": "figure-eight, jam-only adaptation",
+          "link": "",
+          "photo": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "choc",
+      "title": "Chocolate remonce (planned)",
+      "notes": "",
+      "link": "",
+      "photo": "",
+      "children": [
+        {
+          "id": "chocs",
+          "title": "Chocolate spiral",
+          "notes": "",
+          "link": "",
+          "photo": "",
+          "children": []
+        },
+        {
+          "id": "chock",
+          "title": "Chocolate knots",
+          "notes": "",
+          "link": "",
+          "photo": "",
+          "children": []
+        }
+      ]
+    }
+  ]
+}
