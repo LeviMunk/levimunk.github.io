@@ -53,6 +53,30 @@ dialog{box-shadow:0 24px 80px #0003;padding:26px;border-radius:18px}dialog::back
 @media(max-width:850px){header{position:sticky;inset:0 0 auto;width:auto;padding:12px 16px;gap:10px;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line)}header strong{padding:0;font-size:20px;flex:1}header strong span{display:inline;font-size:11px;margin-left:6px}.brandmark{width:29px;height:29px;font-size:15px}#lock{order:0;min-height:38px}nav{flex:1 0 100%;width:100%;flex-direction:row;overflow:auto;flex-wrap:nowrap;gap:5px;scrollbar-width:thin}nav button{flex:none;padding:9px 12px;min-height:42px;gap:7px;white-space:nowrap}main{margin:0 auto;padding:20px 16px 60px}#capture{margin-bottom:25px}}
 @media(max-width:480px){main{padding:15px 12px 45px}.panel{padding:17px 15px;border-radius:13px}#capture{padding:15px}.stat{padding:12px 10px}.stat b{font-size:25px}.stat small{font-size:11px}.stats{gap:7px}.cell{min-height:65px;padding:5px;font-size:11px}.calendar{gap:3px}.dot{font-size:9px;padding:1px 2px}.task{gap:10px}.task button{padding:7px 8px}.heat{grid-template-rows:repeat(7,12px);grid-auto-columns:12px}.row{gap:7px}#capture .row{align-items:flex-start}#capture .primary{margin-left:auto}#vault{margin:6vh auto!important;padding:25px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Command center theme — dark-first, no green */
+:root{color-scheme:dark;--bg:#0b1018;--panel:#141c28;--ink:#e9eff8;--muted:#a0afc4;--line:#2c394d;--accent:#61b7ff;--soft:#1c2e45;--rail:#101620;--shadow:0 2px 5px #0003,0 12px 36px #0003;--on-accent:#081626}
+body{background:radial-gradient(ellipse at 90% 0%,#17314c66,transparent 38rem),var(--bg)}
+header{background:var(--rail)}
+header strong span{color:var(--muted)}
+nav button.active{background:#19334e;color:#a9d8ff;box-shadow:inset 3px 0 0 var(--accent)}
+.panel,.stat{background:linear-gradient(145deg,#17202d,var(--panel));border-color:var(--line)}
+.stat:first-child{background:linear-gradient(145deg,#203851,#142338);border-color:#395b7c}
+.stat b{font-variant-numeric:tabular-nums}
+#capture{background:linear-gradient(120deg,#192635,#141c28);border-color:#36506c}
+#capture textarea{background:#0d1521}
+.primary{background:linear-gradient(135deg,#88cbff,#4ba8f7);color:#081626;border-color:#80c8ff;box-shadow:0 4px 18px #3399ff25}
+.primary:hover{background:#8acbff;filter:none}
+.brandmark,.vault-icon{background:#1b3856;color:#a2d8ff;border:1px solid #4b80af;box-shadow:0 0 22px #359aff18}
+.task button:hover,.cell:hover{background:var(--soft)}
+.cell.today{border-color:var(--accent);background:#1b304a}
+.dot{background:#203d5b;color:#c7e5ff}
+.heat .hit,.bar i{background:linear-gradient(90deg,#3797ed,#87cbff)}
+.day h2{color:#93ceff}
+dialog::backdrop{background:#050911b3}
+#vault{border-color:#36506c;box-shadow:0 24px 90px #0007,0 0 50px #258cff0b}
+input,textarea,select{background:#0d1521}
+@media(max-width:850px){nav button.active{box-shadow:inset 0 -2px 0 var(--accent)}}
 </style></head><body><section id="vault" class="panel" style="max-width:440px;margin:12vh auto;padding:24px"><div class="vault-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/></svg></div><h1>LeviOS Planner</h1><p id="vaultIntro">Unlock your private planner.</p><form id="vaultForm"><label for="pass">Vault passphrase</label><input id="pass" type="password" autocomplete="current-password" required style="display:block;width:100%;margin:8px 0"><label id="confirmLabel" hidden>Confirm passphrase<input id="pass2" type="password" autocomplete="new-password" style="display:block;width:100%;margin:8px 0"></label><button id="unlock" class="primary">Unlock</button></form><p id="vaultStatus" role="status"></p><small>Local encrypted storage. No password recovery. Use a strong unique passphrase.</small></section><header hidden><strong><i class="brandmark" aria-hidden="true" style="font-style:normal">L</i>leviOS<span style="color:var(--muted);font-weight:400"> / planner</span></strong><button id="lock" type="button">Lock vault</button><nav id="nav" aria-label="Main navigation"></nav></header><main hidden><div id="capture" class="panel"><form id="quick"><label for="entry"><b>Quick capture</b></label><textarea id="entry" rows="2" placeholder="Tomorrow: bring laptop home&#10;Read 10 pages every day"></textarea><div class="row spread"><small>One item per line · Ctrl/⌘ + Enter to add</small><button class="primary">Add to planner</button></div></form><small id="message" role="status"></small></div><div id="app"></div></main><dialog id="edit"><form id="editform"><h2>Edit item</h2><label>Title<input id="et" required></label><label>Date<input id="ed" type="date"></label><label>Time (optional)<input id="etime" type="time"></label><label>Project<input id="ep"></label><label>Type<select id="ek"><option>task</option><option>event</option><option>habit</option><option>chore</option><option>finance</option><option>shopping</option></select></label><label>Repeat<select id="er"><option value="none">None</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label><div class="row spread"><button type="button" id="cancel">Cancel</button><button class="primary">Save changes</button></div></form></dialog><script>
 'use strict';
 const $=id=>document.getElementById(id), key='levios-planner-v1', zone='America/Chicago';
