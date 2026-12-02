@@ -190,5 +190,688 @@
       ],
       "edgeLabel": "Chocolate filling"
     }
+  ],
+  "standalone": [
+    {
+      "id": "levi-cookie-master",
+      "title": "Chocolate chip cookies — master recipe",
+      "category": "Cookies",
+      "status": "Trial",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Awaiting a verified winning batch. Target: golden rounded edges, textured tops, evenly distributed chips, fully baked chewy center. Earlier Toll House modifications: 2 cups flour, 2¼ sticks salted butter, melted; 375°F for 10 minutes; coarse salt. Winning formula not yet established.",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-cookie-9",
+      "title": "Chocolate chip cookies — Batch 9",
+      "category": "Cookies",
+      "status": "Trial",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Planned experiment, not yet tested. Yield not measured. Use 30 g portions; enter actual yield after baking. Reserve 30 g of chips for tops; 210 g goes in dough. Coarse sea salt to finish, amount unspecified. Check ingredient labels for suitability. Several technique changes tested together.",
+      "ingredients": [
+        [
+          290,
+          "g",
+          "All-purpose flour"
+        ],
+        [
+          5,
+          "g",
+          "Baking soda"
+        ],
+        [
+          6,
+          "g",
+          "Salt"
+        ],
+        [
+          1,
+          "tsp",
+          "Cornstarch"
+        ],
+        [
+          226,
+          "g",
+          "Salted butter"
+        ],
+        [
+          150,
+          "g",
+          "Granulated sugar"
+        ],
+        [
+          160,
+          "g",
+          "Light brown sugar"
+        ],
+        [
+          2,
+          "egg",
+          "Large eggs"
+        ],
+        [
+          1,
+          "tbsp",
+          "Vanilla extract"
+        ],
+        [
+          240,
+          "g",
+          "Semisweet chocolate chips"
+        ]
+      ],
+      "steps": [
+        "Cut butter into tablespoon-sized pieces; soften naturally 30–60 minutes to 65–67°F. Temper eggs in lukewarm water for 10 minutes.",
+        "Whisk flour, baking soda, salt and cornstarch for 30 seconds.",
+        "Cream butter and sugars using paddle: speed 2 for 30 seconds, speed 4 for 90 seconds, scrape, then speed 4 for 60 seconds; stop when fluffy.",
+        "Add eggs individually at speed 2, mix 20–30 seconds each. Add vanilla and scrape.",
+        "Add dry ingredients in three portions at lowest speed; stop when no dry flour remains.",
+        "Fold in 210 g chips; reserve 30 g for tops (amounts per original batch).",
+        "Chill covered dough [45 min].",
+        "Portion into rough 30 g mounds; press reserved chips into tops and shoulders. Chill again [45 min].",
+        "Preheat to 350°F for at least 20 minutes. Bake three test cookies on cool lined sheet, center rack, 2½ inches apart. Check at [11 min], extend one minute at a time until edges golden and centers set.",
+        "Sprinkle coarse salt; rest on sheet [10 min], transfer to rack and evaluate fully cooled."
+      ],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-cookie-history",
+      "title": "Chocolate chip cookies — experiment archive",
+      "category": "Cookies",
+      "status": "Reference",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Batch 1: more butter, less flour. Batch 2: butter mixed directly into flour; browned more readily. Batch 3: separate dry and melted-butter mixtures; appearance successful. Batch 4: accidentally doubled Kerrygold butter. Batch 5: suspected bread flour, puffy result. Batch 6: slow setting; dark brown sugar used. Batch 7: half batch, smooth disappointing result. Batch 8: butter softened in pieces about 20 minutes; worked. Potential trials: longer chill, less sugar/more brown sugar, extra yolk, more vanilla. Original notes retained in source document.",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-cookie-kelly",
+      "title": "Chocolate chip cookies — Kelly version",
+      "category": "Cookies",
+      "status": "Reference",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Source yield: 18 five-inch cookies. Sea salt for topping, unquantified. Check chocolate ingredients.",
+      "ingredients": [
+        [
+          8.5,
+          "oz",
+          "Cake flour"
+        ],
+        [
+          8.5,
+          "oz",
+          "Bread flour"
+        ],
+        [
+          1.25,
+          "tsp",
+          "Baking soda"
+        ],
+        [
+          1.5,
+          "tsp",
+          "Baking powder"
+        ],
+        [
+          1.5,
+          "tsp",
+          "Coarse salt"
+        ],
+        [
+          2.5,
+          "stick",
+          "Unsalted butter"
+        ],
+        [
+          10,
+          "oz",
+          "Light brown sugar"
+        ],
+        [
+          8,
+          "oz",
+          "Granulated sugar"
+        ],
+        [
+          2,
+          "egg",
+          "Large eggs"
+        ],
+        [
+          2,
+          "tsp",
+          "Vanilla extract"
+        ],
+        [
+          1.25,
+          "lb",
+          "Bittersweet chocolate disks"
+        ]
+      ],
+      "steps": [
+        "Sift dry ingredients.",
+        "Cream butter and sugars about 5 minutes; add eggs individually and vanilla; incorporate dry ingredients briefly, then fold in chocolate.",
+        "Cover and chill 24–36 hours.",
+        "Preheat 350°F. Portion about 3½ oz each, six per lined sheet; sprinkle sea salt.",
+        "Bake 18–20 minutes until golden but soft; cool on sheet 10 minutes, then rack."
+      ],
+      "yield": 18,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-halloween",
+      "title": "Halloween chocolate cookies",
+      "category": "Cookies",
+      "status": "Reference",
+      "source": "https://handletheheat.com/halloween-cookies/",
+      "notes": "Recorded formula gives an estimated 24–28 large cookies, not a confirmed yield. Candy eyeballs after baking; check labels.",
+      "ingredients": [
+        [
+          226,
+          "g",
+          "Unsalted butter"
+        ],
+        [
+          200,
+          "g",
+          "Granulated sugar"
+        ],
+        [
+          100,
+          "g",
+          "Brown sugar"
+        ],
+        [
+          2,
+          "egg",
+          "Large eggs"
+        ],
+        [
+          2,
+          "tsp",
+          "Vanilla"
+        ],
+        [
+          254,
+          "g",
+          "All-purpose flour"
+        ],
+        [
+          86,
+          "g",
+          "Black cocoa powder"
+        ],
+        [
+          16,
+          "g",
+          "Cornstarch"
+        ],
+        [
+          1.5,
+          "tsp",
+          "Fine sea salt"
+        ],
+        [
+          1,
+          "tsp",
+          "Baking soda"
+        ],
+        [
+          0.5,
+          "tsp",
+          "Baking powder"
+        ],
+        [
+          170,
+          "g",
+          "White chocolate chips"
+        ],
+        [
+          436,
+          "g",
+          "Halloween candy"
+        ]
+      ],
+      "steps": [
+        "Preheat to 350°F; line sheets.",
+        "Cream slightly cool softened butter and sugars for 3 minutes.",
+        "Add eggs and vanilla; scrape bowl.",
+        "Whisk dry ingredients; sift cocoa if clumpy.",
+        "Mix dry into wet in thirds on low.",
+        "Fold in candy and chocolate, reserve some for tops.",
+        "Scoop 55–65 g mounds, 2 inches apart; decorate tops.",
+        "Bake about [12 min]; edges set, centers soft.",
+        "Press candy eyeballs into warm cookies; rest [5 min] before transferring."
+      ],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-cookie-idea",
+      "title": "Chocolate chip cookie reference",
+      "category": "Cookies",
+      "status": "Idea",
+      "source": "https://joyfoodsunshine.com/the-most-amazing-chocolate-chip-cookies/",
+      "notes": "",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-cookie-nyt",
+      "title": "Chocolate chip cookies — NYT reference",
+      "category": "Cookies",
+      "status": "Reference",
+      "source": "https://cooked.wiki/saved/02aba759-3345-4c73-8e9e-4ba1c9e28568",
+      "notes": "Link association uncertain in source; confirm before importing formula.",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-bars",
+      "title": "Chocolate chip cookie bars",
+      "category": "Desserts",
+      "status": "Reference",
+      "source": "https://www.afarmgirlsdabbles.com/chewy-chocolate-chip-cookie-bars/",
+      "notes": "",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-crisp",
+      "title": "Apple crisp",
+      "category": "Desserts",
+      "status": "Tested",
+      "source": "https://www.thechunkychef.com/old-fashioned-easy-apple-crisp/",
+      "notes": "Used McIntosh apples; check cinnamon teaspoon measurement.",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-peach",
+      "title": "Peach cobbler",
+      "category": "Desserts",
+      "status": "Reference",
+      "source": "https://tastesbetterfromscratch.com/peach-cobbler/",
+      "notes": "",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-apple-cobbler",
+      "title": "Apple cobbler",
+      "category": "Desserts",
+      "status": "Reference",
+      "source": "https://tastesbetterfromscratch.com/apple-cobbler/",
+      "notes": "Smooth batter on top. Source notes mention less cumin; verify intended spice.",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-salisbury",
+      "title": "Salisbury meatballs",
+      "category": "Beef & pork",
+      "status": "Reference",
+      "source": "https://togetherasfamily.com/slow-cooker-salisbury-steak-meatballs-frozen-meatballs/",
+      "notes": "",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-ribs",
+      "title": "Baby back ribs",
+      "category": "Beef & pork",
+      "status": "Tested",
+      "source": "https://www.inspiredtaste.net/7179/sweet-and-spicy-oven-baked-ribs/",
+      "notes": "Smithfield ribs; seasoning rub quantity unspecified. Served with coleslaw and cinnamon applesauce.",
+      "ingredients": [],
+      "steps": [
+        "Remove membrane; season both sides with salt, pepper and rub.",
+        "Wrap in foil and cook at 275°F for [240 min].",
+        "Add barbecue sauce; broil 3–4 minutes."
+      ],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-chili",
+      "title": "Mom’s chili",
+      "category": "Beef & pork",
+      "status": "Reference",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Yield not recorded.",
+      "ingredients": [
+        [
+          1,
+          "lb",
+          "Ground beef"
+        ],
+        [
+          1,
+          "each",
+          "Onion"
+        ],
+        [
+          1,
+          "each",
+          "Green pepper"
+        ],
+        [
+          2,
+          "15.5 oz can",
+          "Bush's Chili Magic"
+        ],
+        [
+          1,
+          "6 oz can",
+          "Tomato paste"
+        ]
+      ],
+      "steps": [
+        "Cook beef with chopped onion and pepper.",
+        "Add chili cans and tomato paste; heat through.",
+        "Add 3–4 oz cooked elbow macaroni."
+      ],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-spaghetti",
+      "title": "Spaghetti and meatballs",
+      "category": "Meals",
+      "status": "Tested",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Meatball, sauce and pasta quantities not recorded. Later attempt: use only one cup pasta water, bring sauce closer to medium heat.",
+      "ingredients": [],
+      "steps": [
+        "Heat frozen meatballs and sauce over low-medium heat 20–25 minutes.",
+        "Boil salted water; cook fettuccine 9 minutes.",
+        "Combine with sauce and one cup pasta water. Stir for 2 minutes; add Italian herbs, olive oil and parsley."
+      ],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-pork",
+      "title": "Slow-cooked pulled pork",
+      "category": "Beef & pork",
+      "status": "Tested",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Recorded estimate 20–22 sandwiches; no exact yield. Season with pepper, salt, garlic powder and paprika; quantities unspecified.",
+      "ingredients": [
+        [
+          8,
+          "lb",
+          "Pork butt"
+        ],
+        [
+          0.5,
+          "cup",
+          "Apple cider vinegar"
+        ],
+        [
+          1,
+          "bottle",
+          "BBQ sauce"
+        ],
+        [
+          1,
+          "can",
+          "Coke"
+        ]
+      ],
+      "steps": [
+        "Season pork; source recorded roughly an hour out before cooking.",
+        "Add vinegar, barbecue sauce and Coke; slow cook 8½ hours. Check safe doneness and tenderness."
+      ],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-carnitas",
+      "title": "Pork carnitas",
+      "category": "Beef & pork",
+      "status": "Reference",
+      "source": "https://cafedelites.com/pork-carnitas-mexican-slow-cooked-pulled-pork/",
+      "notes": "",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-orange",
+      "title": "Orange chicken sauce",
+      "category": "Chicken",
+      "status": "Idea",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Explore bottled Panda Express orange chicken sauce.",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-thighs",
+      "title": "Chicken thighs",
+      "category": "Chicken",
+      "status": "Reference",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Source method: 400°F for 22 minutes, skin down first. Quantities and safe final doneness not recorded.",
+      "ingredients": [],
+      "steps": [
+        "Pat dry; season with salt, pepper, garlic powder, paprika and brown sugar.",
+        "Bake at 400°F; check after 22 minutes and verify safe internal temperature."
+      ],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-sheet",
+      "title": "Sheet-pan chicken with potatoes",
+      "category": "Chicken",
+      "status": "Reference",
+      "source": "https://cooking.nytimes.com/recipes/1017359-sheet-pan-chicken-with-potatoes-arugula-and-garlic-yogurt",
+      "notes": "",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-provencal",
+      "title": "Roasted chicken Provençal",
+      "category": "Chicken",
+      "status": "Reference",
+      "source": "https://cooking.nytimes.com/recipes/1017327-roasted-chicken-provencal",
+      "notes": "",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-salmon",
+      "title": "Maple-glazed salmon",
+      "category": "Seafood",
+      "status": "Reference",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Filet quantity and yield not recorded. Pepper, garlic powder and apple cider or vinegar to taste. Trial: cornstarch.",
+      "ingredients": [
+        [
+          2,
+          "tbsp",
+          "Maple syrup"
+        ],
+        [
+          1,
+          "tbsp",
+          "Soy sauce"
+        ],
+        [
+          1,
+          "tbsp",
+          "Dijon mustard"
+        ],
+        [
+          1,
+          "tbsp",
+          "Olive oil"
+        ],
+        [
+          1,
+          "tbsp",
+          "Butter"
+        ]
+      ],
+      "steps": [
+        "Mix glaze ingredients.",
+        "Heat oil medium-high; cook skin-side down 4–5 minutes, flip for 60 seconds.",
+        "Pour glaze over; spoon over about 2 minutes and finish with butter. Verify doneness."
+      ],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-salmon-roast",
+      "title": "Roasted glazed salmon",
+      "category": "Seafood",
+      "status": "Idea",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Named in source; confirm associated saved link before importing.",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-asparagus",
+      "title": "Butter-steamed asparagus",
+      "category": "Vegetables",
+      "status": "Reference",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Asparagus amount and yield unspecified.",
+      "ingredients": [
+        [
+          2,
+          "tbsp",
+          "Butter"
+        ],
+        [
+          4,
+          "tbsp",
+          "Water"
+        ]
+      ],
+      "steps": [
+        "Trim bottoms; cook in butter on medium heat 1–2 minutes.",
+        "Add water, cover 2–3 minutes; uncover briefly. Season with salt, pepper and optional lemon."
+      ],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-broccoli",
+      "title": "Broccoli",
+      "category": "Vegetables",
+      "status": "Idea",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-salad",
+      "title": "Chicken apple salad",
+      "category": "Meals",
+      "status": "Reference",
+      "source": "https://thecastawaykitchen.com/chopped-chicken-apple-salad-with-sweet-onion-dressing/",
+      "notes": "",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-sprouts",
+      "title": "Bourbon maple Brussels sprouts",
+      "category": "Vegetables",
+      "status": "Idea",
+      "source": "https://fox11online.com/living/living-recipes/bourbon-maple-brussel-sprouts-from-vince-lombardis-steakhouse",
+      "notes": "",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-sando",
+      "title": "Japanese egg sandwich",
+      "category": "Meals",
+      "status": "Idea",
+      "source": "https://www.justonecookbook.com/japanese-egg-sandwich-tamago-sando/",
+      "notes": "",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-eggs",
+      "title": "Creamy eggs",
+      "category": "Meals",
+      "status": "Idea",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Named in source; confirm associated saved link.",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-bread",
+      "title": "No-knead bread",
+      "category": "Bread",
+      "status": "Idea",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Named in source; formula not recorded.",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    },
+    {
+      "id": "levi-frosting",
+      "title": "Dunkaroo frosting",
+      "category": "Components",
+      "status": "Idea",
+      "source": "https://docs.google.com/document/d/1f6ccDxmhJ90Km8w1SN4Ego9_M0N7yvUeasXF2Nlf1Tg/edit",
+      "notes": "Named in source; formula not recorded.",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
+    }
   ]
 }
