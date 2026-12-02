@@ -25,7 +25,8 @@
               "notes": "slice fully → proof → bake\nReference image (spiral example; recipe uses enriched dough): https://skandibaking.com/kanelsnegle-danish-cinnamon-buns/",
               "link": "https://skandibaking.com/kanelsnegle-danish-cinnamon-buns/",
               "photo": "https://skandibaking.com/wp-content/uploads/2020/09/cinnamon-rolls-kanelsnegle-14.jpg",
-              "children": []
+              "children": [],
+              "edgeLabel": "Full cuts"
             },
             {
               "id": "stang",
@@ -33,9 +34,11 @@
               "notes": "snip attached slices, alternate sides (trial)\nReference image (related cinnamon length; shaping may differ): https://skandibaking.com/kanelstang-cinnamon-danish/",
               "link": "https://skandibaking.com/kanelstang-cinnamon-danish/",
               "photo": "https://i0.wp.com/skandibaking.com/wp-content/uploads/2021/06/DSC_0073.jpg?fit=1200%2C1678&ssl=1",
-              "children": []
+              "children": [],
+              "edgeLabel": "¾ cuts / alternate left & right"
             }
-          ]
+          ],
+          "edgeLabel": "Spread and roll"
         },
         {
           "id": "strip",
@@ -50,7 +53,8 @@
               "notes": "coil into bun\nReference image (braiding step): https://diyjoy.com/homemade-braided-cinnamon-buns-recipe/",
               "link": "https://www.youtube.com/shorts/R-M-5TOE--k",
               "photo": "https://sp-ao.shortpixel.ai/client/to_webp%2Cq_glossy%2Cret_img%2Cw_700%2Ch_700/https%3A/diyjoy.com/wp-content/uploads/2020/11/buns-2.jpg",
-              "children": []
+              "children": [],
+              "edgeLabel": "Split 3 strands, braid, coil"
             },
             {
               "id": "band",
@@ -58,7 +62,8 @@
               "notes": "technique to verify\nReference image (shared video thumbnail, may show multiple shapes): https://www.youtube.com/shorts/U4NGMxnl_eQ",
               "link": "https://www.youtube.com/shorts/U4NGMxnl_eQ",
               "photo": "https://i.ytimg.com/vi/U4NGMxnl_eQ/hqdefault.jpg",
-              "children": []
+              "children": [],
+              "edgeLabel": "Coil + wrap (to verify)"
             },
             {
               "id": "rose",
@@ -66,7 +71,8 @@
               "notes": "technique to verify\nReference image (shared video thumbnail, may show multiple shapes): https://www.youtube.com/shorts/U4NGMxnl_eQ",
               "link": "https://www.youtube.com/shorts/U4NGMxnl_eQ",
               "photo": "https://i.ytimg.com/vi/U4NGMxnl_eQ/hqdefault.jpg",
-              "children": []
+              "children": [],
+              "edgeLabel": "Rosette shape (to verify)"
             },
             {
               "id": "woven",
@@ -74,7 +80,8 @@
               "notes": "technique to verify\nReference image (related knot appearance, not exact technique): https://meyers.dk/nyheder/bagning/kanelbollens-dag/",
               "link": "https://meyers.dk/nyheder/bagning/kanelbollens-dag/",
               "photo": "https://meyers.dk/media/12506/kanelsnurre_proces_close_up.jpg?anchor=center&mode=crop&quality=80&rnd=132143144170000000&width=610",
-              "children": []
+              "children": [],
+              "edgeLabel": "Interlace (to verify)"
             },
             {
               "id": "finger",
@@ -82,7 +89,8 @@
               "notes": "Reference image (hand-wrapped shaping sequence): https://bo-bedre.no/mat/dessert/kanelsnurrer-laer-teknikken",
               "link": "https://bo-bedre.no/mat/dessert/kanelsnurrer-laer-teknikken",
               "photo": "https://images-bonnier.imgix.net/files/bob/production/2018/05/29144845/s139bob1411-jpg?auto=compress%2Cformat&w=1024",
-              "children": []
+              "children": [],
+              "edgeLabel": "Twist, wrap around fingers"
             },
             {
               "id": "twist",
@@ -90,7 +98,8 @@
               "notes": "Reference image (two-strand shaping): https://www.einfachkochen.de/rezepte/kanelbullar-die-leckersten-schwedischen-zimtschnecken",
               "link": "https://www.einfachkochen.de/rezepte/kanelbullar-die-leckersten-schwedischen-zimtschnecken",
               "photo": "https://www.einfachkochen.de/sites/einfachkochen.de/files/2024-06/2024_kanelbullar_step2.jpg",
-              "children": []
+              "children": [],
+              "edgeLabel": "Split 2 strands, twist & coil"
             },
             {
               "id": "babka",
@@ -98,9 +107,11 @@
               "notes": "Reference image (mini babka shape example with chocolate filling): https://picnic.app/de/rezepte/6800e435242a8c398780c5fe/mini-nutella-babka",
               "link": "https://picnic.app/de/rezepte/6800e435242a8c398780c5fe/mini-nutella-babka",
               "photo": "https://storefront-prod.de.picnicinternational.com/static/images/recipes/e720349759c157ccedc6f87bc7cc4631d318ee1c02b1e00253dedce437947813/filled-600x600.webp",
-              "children": []
+              "children": [],
+              "edgeLabel": "Split log, twist exposed layers"
             }
-          ]
+          ],
+          "edgeLabel": "Fill, fold and slice"
         },
         {
           "id": "cross",
@@ -108,7 +119,8 @@
           "notes": "Kanellängd adaptation (trial)\nReference image (cross-strip braid process): https://sopiva-hokuou.com/?mode=f129",
           "link": "https://sopiva-hokuou.com/?mode=f129",
           "photo": "https://ditt-datt.heteml.net/sopiva-hokuou.com/images/Hokuo-Food/Cinnamonroll/Kanellangd-howto07.png",
-          "children": []
+          "children": [],
+          "edgeLabel": "Cut sides, overlap strips"
         },
         {
           "id": "finish",
@@ -116,9 +128,11 @@
           "notes": "",
           "link": "",
           "photo": "",
-          "children": []
+          "children": [],
+          "edgeLabel": "Egg wash / pearl sugar or icing"
         }
-      ]
+      ],
+      "edgeLabel": "Cinnamon filling"
     },
     {
       "id": "jam",
@@ -133,7 +147,8 @@
           "notes": "squares, fold corners, proof, add jam; no custard\nReference image (jam pastry example): https://www.konditor-bager.dk/haarby/wienerbrod-stykker/1917-spandauer-m-syltetoj-5711129000493.html",
           "link": "https://www.konditor-bager.dk/haarby/wienerbrod-stykker/1917-spandauer-m-syltetoj-5711129000493.html",
           "photo": "https://www.konditor-bager.dk/haarby/2299-large_default/spandauer-m-syltetoj.jpg",
-          "children": []
+          "children": [],
+          "edgeLabel": "Squares, fold corners, add jam"
         },
         {
           "id": "eight",
@@ -141,9 +156,11 @@
           "notes": "figure-eight, jam-only adaptation",
           "link": "",
           "photo": "",
-          "children": []
+          "children": [],
+          "edgeLabel": "Twist ribbon into figure eight"
         }
-      ]
+      ],
+      "edgeLabel": "Marzipan + jam"
     },
     {
       "id": "choc",
@@ -158,7 +175,8 @@
           "notes": "Reference image (chocolate spiral): https://skandibaking.com/chokoladesnegle-chocolate-snails-with-danish-pastry-dough/",
           "link": "https://skandibaking.com/chokoladesnegle-chocolate-snails-with-danish-pastry-dough/",
           "photo": "https://i0.wp.com/skandibaking.com/wp-content/uploads/2021/03/DSC_0664-e1615159592463.jpg?resize=1440%2C1134&ssl=1",
-          "children": []
+          "children": [],
+          "edgeLabel": "Roll log, slice fully"
         },
         {
           "id": "chock",
@@ -166,9 +184,11 @@
           "notes": "Reference image (chocolate knot reference): https://picnic.app/de/rezepte/6800e435242a8c398780c5fe/mini-nutella-babka",
           "link": "https://picnic.app/de/rezepte/6800e435242a8c398780c5fe/mini-nutella-babka",
           "photo": "https://storefront-prod.de.picnicinternational.com/static/images/recipes/e720349759c157ccedc6f87bc7cc4631d318ee1c02b1e00253dedce437947813/filled-600x600.webp",
-          "children": []
+          "children": [],
+          "edgeLabel": "Fold strips, shape knots"
         }
-      ]
+      ],
+      "edgeLabel": "Chocolate filling"
     }
   ]
 }
