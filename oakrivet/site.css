@@ -32,3 +32,21 @@ main p{font-size:17px;line-height:1.7}main strong{font-weight:650;color:var(--fo
 
 /* Continuous cinematic hero, without visible playback controls. */
 .hero .hero-video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:1;visibility:visible;pointer-events:none}.hero.video-ready .hero-lockup{display:none;visibility:hidden}
+
+/* Editorial motion system: restrained, compositor-friendly, progressive enhancement. */
+:root{--or-ease:cubic-bezier(.22,1,.36,1);--or-fast:200ms;--or-reveal:760ms}
+@keyframes or-arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes or-film-in{from{opacity:0}to{opacity:1}}
+@keyframes or-menu-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.hero .hero-video{opacity:1;animation:or-film-in 1.25s var(--or-ease) both}
+.hero .hero-headline h1{animation:or-arrive 1.35s var(--or-ease) both;animation-delay:100ms}
+.hero .hero-cta{animation:or-arrive 950ms var(--or-ease) 240ms both}
+.or-reveal{opacity:0;transform:translateY(16px);transition:opacity var(--or-reveal) var(--or-ease),transform var(--or-reveal) var(--or-ease);transition-delay:var(--or-delay,0ms)}
+.or-reveal.or-visible,.or-reveal:focus-within{opacity:1;transform:none}
+.quiet-link{transition:color var(--or-fast) ease,text-decoration-color var(--or-fast) ease}
+.btn,.hero-cta{transition:background-color var(--or-fast) ease,color var(--or-fast) ease,border-color var(--or-fast) ease,box-shadow var(--or-fast) ease,transform var(--or-fast) var(--or-ease)}
+.links a:not(.btn){transition:border-color var(--or-fast) ease,color var(--or-fast) ease}
+.mobile-menu[open] .mobile-menu-links{animation:or-menu-in 200ms var(--or-ease) both}
+@media(hover:hover) and (pointer:fine){.btn:hover,.hero-cta:hover{transform:translateY(-2px);box-shadow:0 5px 14px #20232220}.btn:active,.hero-cta:active{transform:translateY(0)}.work-visual svg{transition:transform 600ms var(--or-ease)}.work-grid article:hover .work-visual svg{transform:scale(1.035)}}
+@media(max-width:720px){.or-reveal{transform:translateY(10px);transition-duration:580ms}.or-reveal.or-visible,.or-reveal:focus-within{transform:none}.hero .hero-headline h1{animation-duration:950ms}}
+@media(prefers-reduced-motion:reduce){.or-reveal,.or-reveal.or-visible{opacity:1;transform:none;transition:none}.hero .hero-video,.hero .hero-headline h1,.hero .hero-cta,.mobile-menu[open] .mobile-menu-links{animation:none}.btn,.hero-cta,.work-visual svg,.quiet-link,.links a:not(.btn){transition:none!important;transform:none!important}}
