@@ -21,6 +21,8 @@
   const $=id=>document.getElementById(id);
   const vault=()=>{try{return JSON.parse(localStorage.getItem(VAULT)||"null")}catch{return null}};
   const valid=v=>!!(v&&v.version===1&&v.salt&&v.iv&&v.ciphertext);
+  const same=(a,b)=>valid(a)&&valid(b)&&a.salt===b.salt&&a.iv===b.iv&&a.ciphertext===b.ciphertext;
+  const markLink=()=>localStorage.setItem(LINK,JSON.stringify({userId:user.id,revision,base:remote.payload}));
   const config=()=>{try{return JSON.parse(localStorage.getItem(CFG)||"null")||DEFAULT_CONFIG}catch{return DEFAULT_CONFIG}};
   function makeClient(c){
     if(!window.supabase?.createClient)throw Error("Supabase script unavailable. Try reloading.");
@@ -41,7 +43,7 @@
     if($("research-status"))$("research-status").textContent=researchMessage;
     $("cloud-upload").disabled=!user||!valid(vault());
     $("cloud-restore").disabled=!user||!remote;
-    $("cloud-upload").textContent=remote?"Replace cloud with THIS browser vault":"Upload browser vault and enable sync";
+    $("cloud-upload").textContent=remote?"Advanced: replace cloud snapshot":"Upload browser vault and enable sync";$("cloud-restore").textContent=remote&&!linked?"Reconnect to cloud (backup local first)":"Restore cloud to browser";$("cloud-upload").className=remote?"button button-secondary":"button button-primary";$("cloud-restore").className=remote&&!linked?"button button-primary":"button button-secondary";
     $("gmail-authorize").disabled=!user||!gmailReady;
     $("gmail-activity").disabled=!user||!gmailConnected;
     $("gmail-test").disabled=!user||!gmailConnected||!window.LeviOutreachIsUnlocked?.();
@@ -58,7 +60,7 @@
       '<label class="field">Public publishable key<input id="cloud-key" autocomplete="off" placeholder="sb_publishable_..."></label>',
       '<p class="small subtle">Public key only. Never enter a service-role or secret key.</p><button class="button button-primary" id="cloud-configure">Save cloud configuration</button></div>',
       '<div id="cloud-signin-pane" hidden><p class="small">Sign in as levivanstap@gmail.com to connect this private vault.</p>',
-      '<button class="button button-primary" id="cloud-login">Email sign-in link</button></div>',
+      '<label class="field">Account password<input id="cloud-password" type="password" autocomplete="current-password"></label><button class="button button-primary" id="cloud-password-login">Sign in with LeviOS account</button> <button class="button button-secondary" id="cloud-login">Email sign-in link</button><p class="small"><a href="https://levimunk.com/planner/" target="_blank" rel="noopener">Forgot password? Reset in LeviOS Planner.</a></p></div>',
       '<div id="cloud-signed-pane" hidden><p class="small">Signed in: <strong id="cloud-user"></strong></p>',
       '<p class="small subtle" id="cloud-remote"></p><p class="small subtle" id="cloud-local"></p><p class="small" id="cloud-link"></p>',
       '<p class="small" id="research-status">Research Inbox: checking</p>',
@@ -86,8 +88,14 @@
     if(error)throw Error(error.message+"; verify migration and RLS");
     remote=data;revision=Number(data?.revision||0);
     let saved;try{saved=JSON.parse(localStorage.getItem(LINK)||"null")}catch{}
-    linked=!!(saved?.userId===user.id&&remote&&saved.revision===revision&&valid(vault()));
-    if(saved&&!linked){localStorage.removeItem(LINK);status("Conflict: cloud and browser versions differ. Choose which snapshot to use.");}
+    const local=vault();
+    linked=!!(saved?.userId===user.id&&remote&&saved.revision===revision&&valid(local));
+    if(remote&&valid(remote.payload)){
+      if(same(local,remote.payload)){linked=true;markLink();status("Synced");}
+      else if(!local&&!window.LeviOutreachIsUnlocked?.()){localStorage.setItem(VAULT,JSON.stringify(remote.payload));linked=true;markLink();window.LeviOutreachRefreshUnlock?.();status("Cloud restored. Unlock using your original Outreach passphrase.");}
+      else if(saved?.userId===user.id&&saved.base&&same(local,saved.base)&&!window.LeviOutreachIsUnlocked?.()){localStorage.setItem(VAULT,JSON.stringify(remote.payload));linked=true;markLink();window.LeviOutreachRefreshUnlock?.();status("Latest cloud vault loaded.");}
+      else if(!linked){status("Conflict: local and cloud versions differ. Preserve a backup before restoring.");}
+    }
     refreshUI();
   }
   async function start(){
@@ -115,15 +123,13 @@
     if(saving){pending=true;return}
     saving=true;
     try{
-      const expected=force?Number(remote?.revision||0):revision;
-      const {data,error}=await client.rpc("outreach_save_vault",{p_expected_revision:expected,p_payload:vault()});
+      const expected=force?Number(remote?.revision||0):revision;const snapshot=vault();
+      const {data,error}=await client.rpc("outreach_save_vault",{p_expected_revision:expected,p_payload:snapshot});
       if(error)throw Error(error.message);
-      revision=Number(data);remote={revision,payload:vault()};linked=true;
-      localStorage.setItem(LINK,JSON.stringify({userId:user.id,revision}));
+      revision=Number(data);remote={revision,payload:snapshot};linked=true;markLink();if(!same(snapshot,vault()))pending=true;
       status("Encrypted sync saved, revision "+revision);
     }catch(e){
-      linked=false;localStorage.removeItem(LINK);
-      status("Conflict / sync stopped: "+e.message+"; local data unchanged");
+      status("Sync paused: "+e.message+"; local data unchanged");
       throw e;
     }finally{saving=false;refreshUI();if(pending&&linked){pending=false;schedule();}}
   }
@@ -181,7 +187,7 @@
         if(saving||!linked)throw Error("An encrypted vault sync is already in progress or requires reconciliation");
         // If everything was already in the linked vault, no rewrite is necessary.
         if(report.added||report.strategiesAdded)await upload();
-        if(!linked)throw Error("Research not acknowledged: encrypted cloud sync did not complete");
+        if(!linked||!same(remote?.payload,vault()))throw Error("Research not acknowledged: encrypted cloud sync did not complete");
         const {data:ack,error:ackError}=await client.rpc("outreach_ack_research_batch",{p_batch_id:batch.id});
         if(ackError)throw Error("Research stored, but acknowledgement failed: "+ackError.message);
         if(ack!==true)throw Error("Research acknowledgement did not complete.");
@@ -196,10 +202,10 @@
 
   async function restore(){
     if(!valid(remote?.payload))throw Error("No valid remote vault");
-    if(!confirm("Replace this browser's encrypted vault with cloud data? Download a backup first."))return;
-    if(!confirm("Confirm replacement. You'll need the passphrase of the CLOUD vault."))return;
+    if(!confirm("Reconnect to the cloud vault? Your current encrypted browser vault will be downloaded as a recovery backup first. You will need the original cloud vault passphrase."))return;
+    const previous=localStorage.getItem(VAULT);if(previous&&!same(vault(),remote.payload)){const backup=VAULT+".recovery."+Date.now();localStorage.setItem(backup,previous);const url=URL.createObjectURL(new Blob([previous],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="levios-outreach-recovery-"+new Date().toISOString().replace(/[:.]/g,"-")+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
     localStorage.setItem(VAULT,JSON.stringify(remote.payload));
-    localStorage.setItem(LINK,JSON.stringify({userId:user.id,revision:remote.revision}));
+    localStorage.setItem(LINK,JSON.stringify({userId:user.id,revision:remote.revision,base:remote.payload}));
     location.reload();
   }
   async function gmail(action, extra={}){
@@ -237,7 +243,7 @@
   }
   async function click(e){
     const button=e.target.closest("button");const id=button?.id;
-    if(!["cloud-open","cloud-before-unlock","cloud-close","cloud-configure","cloud-login","cloud-upload","cloud-restore","cloud-refresh","cloud-logout","gmail-status","gmail-authorize","gmail-activity","gmail-test"].includes(id))return;
+    if(!["cloud-open","cloud-before-unlock","cloud-close","cloud-configure","cloud-login","cloud-password-login","cloud-upload","cloud-restore","cloud-refresh","cloud-logout","gmail-status","gmail-authorize","gmail-activity","gmail-test"].includes(id))return;
     if(id==="cloud-open"||id==="cloud-before-unlock"){$("cloud-modal").showModal();refreshUI();if(user)checkGmail().catch(err=>status("Error checking Gmail: "+err.message));return}
     if(id==="cloud-close"){$("cloud-modal").close();return}
     if(button.disabled)return;
@@ -245,6 +251,7 @@
     try{
       if(id==="cloud-configure"){
         const c={url:$("cloud-url").value.trim(),key:$("cloud-key").value.trim()};makeClient(c);localStorage.setItem(CFG,JSON.stringify(c));await start();status("Configuration saved. Sign in using your email.");
+      }else if(id==="cloud-password-login"){const password=$("cloud-password").value;if(!password)throw Error("Enter your LeviOS account password.");const {data,error}=await client.auth.signInWithPassword({email:OWNER,password});if(error)throw Error(error.message);$("cloud-password").value="";user=data.user;await readRemote();await syncResearchBatches();status(linked?"Sync active":remote?"Cloud vault available":"Upload existing vault from your original device");
       }else if(id==="cloud-login"){
         const {error}=await client.auth.signInWithOtp({email:OWNER,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
         if(error)throw Error(error.message);
@@ -255,7 +262,7 @@
         await upload(true);
         await syncResearchBatches();
       }else if(id==="cloud-restore")await restore();
-      else if(id==="cloud-refresh"){await readRemote();await syncResearchBatches();status("Cloud and research inbox refreshed.");}
+      else if(id==="cloud-refresh"){await readRemote();await syncResearchBatches();status(linked?"Cloud and research inbox refreshed. Sync active.":"Cloud checked. Reconnect to the cloud vault to enable sync; local data will be backed up.");}
       else if(id==="cloud-logout"){await client.auth.signOut();user=null;remote=null;linked=false;gmailReady=false;gmailConnected=false;localStorage.removeItem(LINK);publishPreview([]);status("Signed out. Local vault unchanged.")}
       else if(id==="gmail-status"){await checkGmail();}
       else if(id==="gmail-authorize"){if(!gmailReady)throw Error("Google OAuth is not configured yet. Follow the Google OAuth setup link.");const r=await gmail("authorize");if(!r.authorizeUrl)throw Error("Google authorization unavailable");location.assign(r.authorizeUrl);}
@@ -319,9 +326,9 @@
     }
   };
   // Poll only the authenticated private inbox; never overwrite a conflicting vault.
-  const pollResearch=()=>{if(document.visibilityState==='visible'&&user&&window.LeviOutreachIsUnlocked?.()&&!saving)syncResearchBatches().catch(e=>status("Research Inbox: "+e.message));};
+  const pollResearch=async()=>{if(document.visibilityState!=="visible"||!user||saving||researchImporting)return;try{if(linked&&remote&&!same(vault(),remote.payload)){await upload();return}const old=remote;await readRemote();if(old&&remote&&old.revision!==remote.revision&&same(vault(),old.payload)&&window.LeviOutreachIsUnlocked?.()){linked=false;status("New cloud revision available. Reopen Outreach to load it safely.");}if(linked&&window.LeviOutreachIsUnlocked?.())await syncResearchBatches()}catch(e){status("Sync paused: "+e.message)}};
   window.addEventListener("focus",pollResearch);
   document.addEventListener("visibilitychange",pollResearch);
-  setInterval(pollResearch,60000);
-  start().catch(e=>status("Error: "+e.message));
+  setInterval(pollResearch,15000);window.addEventListener("online",pollResearch);
+  window.LeviCloudReady=start().catch(e=>status("Error: "+e.message));
 })();
