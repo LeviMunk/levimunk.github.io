@@ -872,6 +872,18 @@
       "steps": [],
       "yield": null,
       "unit": "pieces"
+    },
+    {
+      "id": "celebration-mini-snegle",
+      "title": "Celebration Snegle (mini cinnamon spirals)",
+      "category": "Scandinavian pastries",
+      "status": "Idea",
+      "source": "",
+      "notes": "Kid-friendly party pastry concept: miniature Kanelsnegle with vanilla icing and colorful sprinkles. Develop a smaller portion size using the master Wienerbrødsdej and cinnamon remonce. Test yield, proof, bake time, icing and decoration before offering. Check ingredient and allergen labels. No confirmed formula or yield yet.",
+      "ingredients": [],
+      "steps": [],
+      "yield": null,
+      "unit": "pieces"
     }
   ]
 }
