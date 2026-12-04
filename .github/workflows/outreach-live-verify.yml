@@ -37,6 +37,20 @@ jobs:
             head -c 110 /tmp/page.html | tr '\n' ' '
             echo
           done
+      - name: Verify original Acquisition exports are publicly served
+        shell: bash
+        run: |
+          set -euo pipefail
+          for url in 'https://levimunk.com/levios-outreach/' 'https://levimunk.com/levios-outreach/app.js?v=acquisition-export-v20'; do
+            echo "CHECK $url"
+            curl -fsSL --max-time 15 "$url" > /tmp/acquisition-page
+            python3 - <<'PY'
+          from pathlib import Path
+          data=Path('/tmp/acquisition-page').read_text()
+          print('bytes',len(data),'export button:', 'data-action="exportdrafts"' in data or "action==='exportdrafts'" in data,'version:', 'acquisition-export-v20' in data)
+          print('title:',data[:140].replace("\n"," "))
+          PY
+          done
       - name: Check served CRM script freshness
         shell: bash
         run: |
