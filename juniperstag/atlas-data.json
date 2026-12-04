@@ -189,6 +189,27 @@
         }
       ],
       "edgeLabel": "Chocolate filling"
+    },
+    {
+      "id": "almond",
+      "title": "Marzipan remonce (no jam)",
+      "kind": "filling",
+      "notes": "Butter, sugar and almond paste; existing white remonce ratio. No cinnamon or jam.",
+      "link": "",
+      "photo": "",
+      "children": [
+        {
+          "id": "tebirkes",
+          "title": "Tebirkes / Københavnerbirkes",
+          "kind": "pastry",
+          "recipeFill": "almond",
+          "edgeLabel": "Fold thirds → cut rectangles",
+          "notes": "Same master Wienerbrødsdej. Marzipan remonce only. Fold lengthwise in thirds, cut 5–6 cm portions, egg wash tops, dip gently into blue poppy seeds, place seam down, proof and bake. Initial trial: check proof at 45–60 min; 400°F, check at 15 min, approximately 15–20 min. Poppy seeds to coat; measure actual amount and yield. Not yet tested.",
+          "link": "",
+          "photo": "",
+          "children": []
+        }
+      ]
     }
   ],
   "standalone": [
@@ -875,11 +896,11 @@
     },
     {
       "id": "celebration-mini-snegle",
-      "title": "Celebration Snegle (mini cinnamon spirals)",
+      "title": "Mini Snegle Snails",
       "category": "Scandinavian pastries",
       "status": "Idea",
       "source": "",
-      "notes": "Kid-friendly party pastry concept: miniature Kanelsnegle with vanilla icing and colorful sprinkles. Develop a smaller portion size using the master Wienerbrødsdej and cinnamon remonce. Test yield, proof, bake time, icing and decoration before offering. Check ingredient and allergen labels. No confirmed formula or yield yet.",
+      "notes": "Mini cinnamon spirals shaped like actual cute snails, with a little head/body and two eyestalks with eyes. Develop using master dough and cinnamon remonce; test shaping, yield and baking. Name provisional.",
       "ingredients": [],
       "steps": [],
       "yield": null,
