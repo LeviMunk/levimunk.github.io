@@ -48,7 +48,7 @@ jobs:
             curl -LsS -o /tmp/outreach_script.js -w 'status=%{http_code} bytes=%{size_download}\n' "$url"
             head -c 240 /tmp/outreach_script.js | tr '\n' ' '
             echo
-            grep -o 'const URL=\|const SUPABASE_URL=' /tmp/outreach_script.js | head -3
+            grep -o 'const URL=\|const SUPABASE_URL=' /tmp/outreach_script.js | head -3 || true
           done
       - name: Inspect Pages publishing configuration
         env:
@@ -60,6 +60,15 @@ jobs:
             --header "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/pages" \
             | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps({k:d.get(k) for k in ["status","html_url","build_type","source","https_certificate","https_enforced"]},indent=2))'
+      - name: Read latest Pages build status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          curl --silent --show-error --fail \
+             -H "Authorization: Bearer $GH_TOKEN" \
+             "https://api.github.com/repos/${{ github.repository }}/pages/builds/latest" \
+             | python3 -c 'import json,sys; d=json.load(sys.stdin); print("PAGES", {k:d.get(k) for k in ("status","error","commit","created_at","updated_at","duration")})'
       - name: Check live CRM browser runtime
         shell: bash
         run: |
