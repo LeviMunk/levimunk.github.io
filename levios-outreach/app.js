@@ -1614,7 +1614,7 @@ async function saveStrategy(e){
       }
 
       notify('Imported '+count+' new business records, preserved '+attempts.length+' historical outreach attempts as unverified, and applied '+suppressed+' suppression(s). Encrypted vault unchanged.');
-      window.open('./crm.html','_blank','noopener,noreferrer');
+      window.open('/oakrivet/outreach/','_blank','noopener,noreferrer');
     }catch(error){notify('CRM migration: '+error.message);}
   }
   window.LeviOutreachTrackedEmails=()=>state?[...new Set(state.records.filter(r=>r.email&&isSent(r)).map(r=>r.email))]:[];
