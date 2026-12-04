@@ -165,7 +165,7 @@ function followupCopy(r,step){
 }
 async function makeDraft(id){
  const r=records.find(x=>x.id===id);if(!r||r.opted_out||r.last_reply_at)throw Error('Do not draft for an opted-out or replied prospect.');
- if(!validEmail(r.email))throw Error('Verify the prospect email before creating a draft.');
+ if(!validEmail(r.email)||!r.contact_verified||!r.source_url?.startsWith('https://'))throw Error('Verify the contact email and save its official source URL first.');
  if(!gmail.connected)throw Error('Gmail is not connected. Open Settings to connect.');
  const signature=(settingsRecord.signature||'').trim();if(!signature||!signature.includes('\n'))throw Error('Configure your compliance signature in Settings before creating drafts.');
  const prior=messageSteps(r);
