@@ -14,7 +14,7 @@ input,textarea{background:#302d28!important;border-color:#554c41!important;font-
 .nav button.active{background:#43392b!important;color:#f6dcb2!important}
 .eyebrow{color:#d7b98b!important}.brand{font-size:19px!important;letter-spacing:.06em!important}
 .detail-box{background:#25231e!important}.detail-box .top{background:#25231e!important}
-</style></head>
+.notice:not([hidden]){position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;width:min(620px,calc(100% - 24px));box-shadow:0 14px 38px #0008}.login .panel{position:relative}</style></head>
 <body>
 <div id="notice" class="notice" hidden role="status" aria-live="polite"></div>
 <section id="login" class="login"><form id="loginForm" class="panel"><div class="eyebrow">Private operations</div><div class="brand">OAK <span>&amp;</span> RIVET</div><h1 style="margin-top:30px">One system.<br>Every conversation.</h1><p class="muted">Sign in to your private, cloud-backed outreach database using your private business account.</p><label>Email<input id="loginEmail" type="email" autocomplete="username" value="levivanstap@gmail.com" required></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label><button class="btn primary" style="width:100%;margin-top:10px">Enter command center</button><button class="btn" type="button" id="emailLogin" style="width:100%;margin-top:9px">Email me a sign-in link</button><p class="muted" style="margin-top:12px">Use your LeviOS account password, not the older encrypted vault passphrase.</p><p class="muted" style="margin-top:20px">Previously encrypted local data is preserved in the <a href="/levios-outreach/legacy.html">legacy workspace</a>.</p></form></section>
@@ -25,5 +25,5 @@ input,textarea{background:#302d28!important;border-color:#554c41!important;font-
 </main></div>
 <div class="detail" id="detail" hidden><div class="detail-box"><div class="top"><div><div class="eyebrow">PROSPECT RECORD</div><h2 id="detailTitle"></h2></div><button class="btn" data-act="close">Close ✕</button></div><div id="detailContent"></div></div></div>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0"></script>
-<script defer src="/levios-outreach/crm.js?v=oak-login-recovery-v7-20261204"></script>
+<script defer src="/levios-outreach/crm.js?v=oak-login-recovery-v8-20261204"></script>
 </body></html>
