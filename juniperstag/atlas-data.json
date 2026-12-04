@@ -36,6 +36,19 @@
               "photo": "https://i0.wp.com/skandibaking.com/wp-content/uploads/2021/06/DSC_0073.jpg?fit=1200%2C1678&ssl=1",
               "children": [],
               "edgeLabel": "¾ cuts / alternate left & right"
+            },
+            {
+              "id": "kanelkrans",
+              "title": "Kanelkrans (cinnamon wreath)",
+              "kind": "pastry",
+              "recipeFill": "cin",
+              "edgeLabel": "Join ends → partial cuts → fan",
+              "notes": "Use the same cinnamon-filled rolled log. Join and seal ends into a ring before making angled partial scissor cuts, leaving the base connected. Fan the sections around the wreath; proof and bake. Trial shaping; yield and bake time not established.",
+              "recipeMethod": "Join and seal the ends of the cinnamon-filled log into a ring.\nMake angled partial scissor cuts without cutting through the base; fan sections around the ring.\nProof until puffy; egg wash and bake. Record timing and yield.",
+              "recipeUnit": "loaves",
+              "link": "",
+              "photo": "",
+              "children": []
             }
           ],
           "edgeLabel": "Spread and roll"
