@@ -177,6 +177,13 @@ function followupCopy(r,step){
   if(step===1)return 'Hi'+(r.person?' '+r.person.split(' ')[0]:'')+',\n\nJust following up on my earlier note about '+service+'. One of the services I offer is a practical way to make that process more consistent without adding another complicated system.\n\nIf you’re interested, I’d be happy to send over a short, two-minute video showing you how it works.';
   return 'Hi'+(r.person?' '+r.person.split(' ')[0]:'')+',\n\nI wanted to follow up one final time regarding '+service+'. If it could be useful down the road, you can always revisit the idea.\n\nIf you’re interested, I’d be happy to send over a short, two-minute video showing you how it works.';
 }
+function richOutreachHtml(message,signature){
+ const encode=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+ const paragraphs=String(message).split(/\\n\\s*\\n/).filter(Boolean).map(p=>'<p style="margin:0 0 14px">'+encode(p).replace(/\\n/g,'<br>')+'</p>').join('');
+ return '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#202124">'+paragraphs+
+ '<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.4;font-style:italic;color:#5f6368;margin-top:18px">'+encode(signature).replace(/\\n/g,'<br>')+'</div></div>';
+}
+
 async function makeDraft(id){
  const r=records.find(x=>x.id===id);if(!r||r.opted_out||r.last_reply_at)throw Error('Do not draft for an opted-out or replied prospect.');
  if(protectedWisconsin(r.location))throw Error('Wisconsin is protected territory; experimental outreach drafting is disabled.');
@@ -204,7 +211,7 @@ async function makeDraft(id){
  const fullSig=signature.trim();
  const cleaned=body.trim().replace(/\n\nThanks,\s*\n[\s\S]*$/i,'').trim();
  const complete=(cleaned.includes(fullSig)?cleaned:cleaned+'\n\n'+fullSig);
- const payload={recordId:r.id+'-step-'+step,to:r.email,subject,body:complete};
+ const payload={recordId:r.id+'-step-'+step,to:r.email,subject,body:complete,htmlBody:richOutreachHtml(cleaned,fullSig)};
  const response=step===0?await gmailCall('draft',payload):await gmailCall('crmThreadedDraft',{...payload,threadId:prev.gmail_thread_id,parentMessageId:prev.gmail_message_id});
  const now=new Date().toISOString();
  const {error}=await server.from('outreach_crm_messages').insert({owner_id:user.id,prospect_id:r.id,sequence_step:step,subject,body:complete,cta:r.cta||'',status:'draft',gmail_draft_id:response.draftId,gmail_message_id:response.messageId,gmail_thread_id:response.threadId||null,drafted_at:now});
