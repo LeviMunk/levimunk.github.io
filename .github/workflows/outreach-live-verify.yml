@@ -1,0 +1,39 @@
+name: Verify outreach public routes
+on:
+  push:
+    paths:
+      - ".github/workflows/outreach-live-verify.yml"
+      - "oakrivet/outreach/**"
+      - "levios-outreach/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check DNS and published pages
+        shell: bash
+        run: |
+          set +e
+          echo "DNS record checks:"
+          getent hosts levimunk.com
+          getent hosts www.levimunk.com
+          getent hosts levimunk.github.io
+          echo "HTTP route checks:"
+          for url in \
+            'https://levimunk.com/' \
+            'https://levimunk.com/oakrivet/' \
+            'https://levimunk.com/oakrivet/outreach/' \
+            'https://levimunk.com/oakrivet/outreach/legacy.html' \
+            'https://levimunk.com/levios-outreach/' \
+            'https://levimunk.com/levios-outreach/legacy.html' \
+            'https://levimunk.github.io/oakrivet/outreach/'; do
+            echo ">>> $url"
+            curl --location --silent --show-error --max-time 12 \
+                 --output /tmp/page.html \
+                 --write-out 'HTTP=%{http_code} effective=%{url_effective} bytes=%{size_download} type=%{content_type}\n' "$url"
+            head -c 110 /tmp/page.html | tr '\n' ' '
+            echo
+          done
