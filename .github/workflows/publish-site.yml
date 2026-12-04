@@ -1,0 +1,49 @@
+name: Publish Portfolio and Oak Rivet
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out full site source
+        uses: actions/checkout@v4
+      - name: Set Pages publishing mode to GitHub Actions
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error \
+            -X PUT \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -H "Content-Type: application/json" \
+            -d '{"build_type":"workflow"}' \
+            "https://api.github.com/repos/${{ github.repository }}/pages" \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin); print({k:d.get(k) for k in ("build_type","source","html_url")})'
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload website files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Confirm publishing outcome
+        shell: bash
+        run: |
+          echo "Deployed URL: ${{ steps.deployment.outputs.page_url }}"
