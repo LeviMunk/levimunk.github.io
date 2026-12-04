@@ -37,3 +37,32 @@ jobs:
             head -c 110 /tmp/page.html | tr '\n' ' '
             echo
           done
+      - name: Check live CRM browser runtime
+        shell: bash
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install chromium
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+          for(const url of ['https://levimunk.com/oakrivet/outreach/','https://levimunk.com/oakrivet/outreach/legacy.html']){
+            const page=await browser.newPage();
+            const errors=[];
+            page.on('pageerror',e=>errors.push('pageerror '+e.message));
+            page.on('console',m=>{if(m.type()==='error') errors.push('console '+m.text())});
+            page.on('requestfailed',req=>errors.push('request '+req.url()+' '+req.failure()?.errorText));
+            const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
+            await page.waitForTimeout(2200);
+            const info=await page.evaluate(()=>({
+              title:document.title,
+              login:document.querySelector('#login')?.hidden,
+              app:document.querySelector('#app')?.hidden,
+              notice:document.querySelector('#notice')?.textContent?.trim(),
+              client:typeof window.supabase,
+              content:document.body.innerText.slice(0,350)
+            }));
+            console.log('BROWSER '+url+' '+res.status()+' '+JSON.stringify(info)+' ERRORS '+JSON.stringify(errors));
+            await page.close();
+          }
+          await browser.close();
+          JS
