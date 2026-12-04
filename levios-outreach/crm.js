@@ -1,13 +1,13 @@
 /* LeviOS Outreach CRM v2: owner-only cloud data; drafts only; no automatic sends. */
 (() => {
 'use strict';
-const URL='https://yfqtyuynsumvwhnmnswk.supabase.co';
+const SUPABASE_URL='https://yfqtyuynsumvwhnmnswk.supabase.co';
 const KEY='sb_publishable_-l-qx8tIGXMvcQc9pcBq0w_nB2dEFQm';
 const OWNER='levivanstap@gmail.com';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stamp=v=>v?new Date(v).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'—';
-const server=window.supabase.createClient(URL,KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const server=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let user=null,records=[],messages=[],events=[],filter='all',selected=null,gmail={connected:false,authorizationReady:false};
 let busy=false, settingsRecord={signature:'',first_followup_business_days:4,final_followup_business_days:7,auto_create_followup_drafts:false};
 const footerKey='levios.crm.signature.v1';
