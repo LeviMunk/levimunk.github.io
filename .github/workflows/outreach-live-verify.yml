@@ -37,6 +37,16 @@ jobs:
             head -c 110 /tmp/page.html | tr '\n' ' '
             echo
           done
+      - name: Inspect Pages publishing configuration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          curl --silent --show-error --fail \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages" \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps({k:d.get(k) for k in ["status","html_url","build_type","source","https_certificate","https_enforced"]},indent=2))'
       - name: Check live CRM browser runtime
         shell: bash
         run: |
