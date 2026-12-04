@@ -238,6 +238,28 @@
       }
       state.acquisitionFocusedCTAV12=true;await writeVault();
     }
+    // Existing and future unsent Business drafts rely on the sender's Gmail signature.
+    function stripBusinessSignatureFooter(body){
+      return String(body||'')
+        .replace(/\n\s*\nThanks,?\s*\nLevi\s*\n\s*\nIf you prefer not to (?:receive further emails|hear from me), just let me know\.\s*$/i,'')
+        .replace(/\n\s*\nThanks,?\s*\nLevi\s*$/i,'')
+        .replace(/\n\s*\nIf you prefer not to (?:receive further emails|hear from me), just let me know\.\s*$/i,'')
+        .trimEnd();
+    }
+    if(!state.acquisitionSignatureFooterV14){
+      let cleaned=0;
+      for(const rec of state.records){
+        if(rec.type!=='Business'||isSent(rec)||isReply(rec)||rec.acquisitionArchived)continue;
+        const before=String(rec.draft||'');
+        const after=stripBusinessSignatureFooter(before);
+        if(before===after)continue;
+        rec.draft=after;
+        rec.messageApprovedAt='';rec.approvedDraft='';rec.approvedSubject='';rec.approvedDestination='';rec.approvedCc='';
+        rec.updatedAt=new Date().toISOString();cleaned++;
+      }
+      state.acquisitionSignatureFooterV14=true;await writeVault();
+      if(cleaned)console.info('Updated '+cleaned+' unsent acquisition drafts to use the saved signature.');
+    }
     // Refresh only untouched, unsent legacy auto-drafts. Preserve all edited/approved/sent copy.
     let updatedCleaningDrafts=0;
     for(const rec of state.records){
@@ -438,7 +460,7 @@
     const name=String(rec.name||'').trim(),greeting=firstName(rec.person)?'Hey '+firstName(rec.person)+',':name?'Hi '+name+' team,':'Hello,',angle=acquisitionAngle(rec);
     if(!angle)return {subject:'',draft:''};
     const subject=angle.key==='calls'&&angle.sector==='snow removal companies'?'Capturing more snow removal jobs':angle.subject;
-    return {subject,draft:greeting+'\n\nI’m a business technology consultant based in Appleton, Wisconsin.\n\nOne of the services I offer is '+(/^[aeiou]/i.test(angle.service)?'an ':'a ')+angle.service+(angle.key==='reminder'?' system':' service')+' for '+angle.sector+' '+angle.copy+'.\n\nIf you’re interested, I’d be happy to send over a short, two-minute video showing you how it works.\n\nThanks,\nLevi\n\nIf you prefer not to receive further emails, just let me know.'};
+    return {subject,draft:greeting+'\n\nI’m a business technology consultant based in Appleton, Wisconsin.\n\nOne of the services I offer is '+(/^[aeiou]/i.test(angle.service)?'an ':'a ')+angle.service+(angle.key==='reminder'?' system':' service')+' for '+angle.sector+' '+angle.copy+'.\n\nIf you’re interested, I’d be happy to send over a short, two-minute video showing you how it works.'};
   }
   function businessSocialDraft(rec){
     const p=businessPitch(rec);
@@ -627,7 +649,7 @@
     const angle=acquisitionAngle(r);if(!angle)return notify('Research a specific opportunity before preparing follow-up.');
     const greeting=firstName(r.person)?'Hi '+firstName(r.person)+',':'Hi '+r.name+' team,';
     r.subject='Following up with '+r.name;
-    r.draft=greeting+'\n\n'+(n===1?'Just following up on my note about '+angle.service+'. If you are interested in learning more, I would be happy to send over a short, two-minute video showing you how it works.':'I will leave it there for now. If '+angle.service+' is something you would like to explore in the future, feel free to reach out.')+'\n\nThanks,\nLevi\n\nIf you prefer not to hear from me, just let me know.';
+    r.draft=greeting+'\n\n'+(n===1?'Just following up on my note about '+angle.service+'. If you are interested in learning more, I would be happy to send over a short, two-minute video showing you how it works.':'I will leave it there for now. If '+angle.service+' is something you would like to explore in the future, feel free to reach out.')+'';
     r.messageApprovedAt='';r.updatedAt=new Date().toISOString();activity(r.id,'followup-draft','Follow-up '+n+' prepared for review');await persist();editRecord(id);
   }
   function workspace(view){
