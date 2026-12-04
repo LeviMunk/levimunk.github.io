@@ -67,6 +67,19 @@ jobs:
           assert "levios.outreach.encrypted.v1" in t
           print('PASS: Direct export page published with correct vault keys')
           PY
+      - name: Verify live recovery export control
+        shell: bash
+        run: |
+          curl --fail-with-body --silent --show-error --location \
+            'https://levimunk.com/oakrivet/outreach/legacy.html' \
+            -o /tmp/recovery.html
+          python3 - <<'PY'
+          from pathlib import Path
+          d=Path('/tmp/recovery.html').read_text()
+          print('Recovery export button visible:', 'id="oak-direct-export"' in d)
+          print('Recovery export function visible:', 'jobos-trusted-device-v1' in d)
+          assert 'id="oak-direct-export"' in d and "levios.outreach.encrypted.v1" in d
+          PY
       - name: Check served CRM script freshness
         shell: bash
         run: |
