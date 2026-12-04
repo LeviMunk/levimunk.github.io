@@ -129,8 +129,16 @@ async function login(e){
  e.preventDefault();
  const email=$('loginEmail').value.trim().toLowerCase(),password=$('loginPassword').value;
  if(email!==OWNER)throw Error('Only the approved owner account can sign in.');
- const {error}=await server.auth.signInWithPassword({email,password});if(error)throw error;
+ const {error}=await server.auth.signInWithPassword({email,password});if(error)throw Error(error.message+' Use the LeviOS account password, not the encrypted vault passphrase. You can also request an email sign-in link.');
  await auth();
+}
+async function emailSignIn(){
+ const email=$('loginEmail').value.trim().toLowerCase();
+ if(email!==OWNER)throw Error('Use the owner account email shown above.');
+ const destination=location.origin+(location.pathname.startsWith('/oakrivet/outreach')?'/oakrivet/outreach/':'/levios-outreach/');
+ const {error}=await server.auth.signInWithOtp({email,options:{emailRedirectTo:destination,shouldCreateUser:false}});
+ if(error)throw error;
+ notify('Sign-in email requested. Open the link from '+email+' on this same device. If the link redirects elsewhere, return to this page.');
 }
 async function save(id){
  const r=records.find(x=>x.id===id);if(!r)return;
@@ -289,6 +297,7 @@ async function action(e){
  }catch(err){notify(err.message||String(err),true)}finally{busy=false;}
 }
 $('loginForm').addEventListener('submit',e=>login(e).catch(err=>notify(err.message,true)));
+$('emailLogin').addEventListener('click',()=>emailSignIn().catch(err=>notify('Email login: '+err.message,true)));
 document.addEventListener('click',action);
 $('nav').addEventListener('click',e=>{const el=e.target.closest('[data-view]');if(!el)return;selected=null;$('detail').hidden=true;filter=el.dataset.view;shell();});
 $('search').addEventListener('input',render);
