@@ -112,18 +112,92 @@ async function importResearch(){
  for(let i=0;i<items.length;i+=50){const {error}=await server.from('outreach_crm_prospects').insert(items.slice(i,i+50));if(error)throw error;}
  notify('Imported '+items.length+' prospects. Research batches were left unchanged.');await refresh();
 }
+function businessDayDue(value,days){
+  const pieces=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(value)).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));
+  const date=new Date(Date.UTC(pieces.year,pieces.month-1,pieces.day,18));
+  for(let i=0;i<days;){date.setUTCDate(date.getUTCDate()+1);if(date.getUTCDay()!==0&&date.getUTCDay()!==6)i++;}
+  return date.toISOString();
+}
+function followupCopy(r,step){
+  const service=r.offer_module||'the follow-up process';
+  if(step===1)return 'Hi'+(r.person?' '+r.person.split(' ')[0]:'')+',\n\nJust following up on my earlier note about '+service+'. One of the services I offer is a practical way to make that process more consistent without adding another complicated system.\n\nIf you’re interested, I’d be happy to send over a short, two-minute video showing you how it works.';
+  return 'Hi'+(r.person?' '+r.person.split(' ')[0]:'')+',\n\nI wanted to follow up one final time regarding '+service+'. If it could be useful down the road, you can always revisit the idea.\n\nIf you’re interested, I’d be happy to send over a short, two-minute video showing you how it works.';
+}
 async function makeDraft(id){
  const r=records.find(x=>x.id===id);if(!r||r.opted_out||r.last_reply_at)throw Error('Do not draft for an opted-out or replied prospect.');
- if(!validEmail(r.email)||!r.subject?.trim()||!r.draft?.trim())throw Error('Verify recipient, subject and message first.');
+ if(!validEmail(r.email))throw Error('Verify the prospect email before creating a draft.');
  if(!gmail.connected)throw Error('Gmail is not connected. Open Settings to connect.');
- const signature=(settingsRecord.signature||'').trim();if(!signature||!signature.includes('\n'))throw Error('Set a complete, compliant signature in Settings first.');
- const prior=messageSteps(r),step=prior.length?Math.max(...prior.map(x=>x.sequence_step))+1:0;
- if(step>2)throw Error('Sequence already has three steps.');
- if(step>0&&!prior.some(x=>x.sequence_step===step-1&&x.status==='sent'))throw Error('Previous message is not verified sent.');
- const full=r.draft.trim()+'\n\n'+signature;
- const response=await gmailCall('draft',{recordId:r.id+'-step-'+step,to:r.email,subject:r.subject,body:full});
- const {data,error}=await server.from('outreach_crm_messages').upsert({owner_id:user.id,prospect_id:r.id,sequence_step:step,subject:r.subject,body:full,cta:r.cta||'',status:'draft',gmail_draft_id:response.draftId,gmail_message_id:response.messageId,drafted_at:new Date().toISOString()},{onConflict:'owner_id,prospect_id,sequence_step'}).select();if(error)throw error;
- notify('Gmail draft created. Review the full signature in Gmail. No email sent.');await refresh();
+ const signature=(settingsRecord.signature||'').trim();if(!signature||!signature.includes('\n'))throw Error('Configure your compliance signature in Settings before creating drafts.');
+ const prior=messageSteps(r);
+ if(prior.some(m=>m.status==='draft'))throw Error('An unsent draft already exists. Send or resolve that draft before continuing.');
+ const prev=prior.at(-1);
+ const step=prev?prev.sequence_step+1:0;
+ if(step>2)throw Error('The three-email sequence is already complete.');
+ if(step>0){
+   if(prev.status!=='sent'||!prev.sent_at||!prev.gmail_message_id||!prev.gmail_thread_id)throw Error('The previous message must be confirmed in Gmail Sent.');
+   if(!prev.last_checked_at||Date.now()-Date.parse(prev.last_checked_at)>3600000)throw Error('Check Gmail for replies before preparing the next follow-up.');
+   const delay=step===1?settingsRecord.first_followup_business_days:settingsRecord.final_followup_business_days;
+   if(Date.now()<Date.parse(businessDayDue(prev.sent_at,delay)))throw Error('Follow-up is not due yet.');
+ }
+ const subject=step===0?r.subject:'Re: '+(prior[0]?.subject||r.subject).replace(/^Re:\s*/i,'');
+ const body=step===0?r.draft:followupCopy(r,step);
+ if(!subject?.trim()||!body?.trim())throw Error('Save an approved subject and body first.');
+ const complete=body.trim()+'\n\n'+signature;
+ const payload={recordId:r.id+'-step-'+step,to:r.email,subject,body:complete};
+ const response=step===0?await gmailCall('draft',payload):await gmailCall('crmThreadedDraft',{...payload,threadId:prev.gmail_thread_id,parentMessageId:prev.gmail_message_id});
+ const now=new Date().toISOString();
+ const {error}=await server.from('outreach_crm_messages').insert({owner_id:user.id,prospect_id:r.id,sequence_step:step,subject,body:complete,cta:r.cta||'',status:'draft',gmail_draft_id:response.draftId,gmail_message_id:response.messageId,gmail_thread_id:response.threadId||null,drafted_at:now});
+ if(error)throw Error('Gmail draft exists but CRM tracking failed: '+error.message);
+ await server.from('outreach_crm_prospects').update({stage:'Draft Ready',updated_at:now}).eq('id',id);
+ notify('Gmail '+['initial','first follow-up','final follow-up'][step]+' draft created. Verify the full signature and send it yourself.');await refresh();
+}
+async function reconcile(recordsToCheck=records){
+ if(!gmail.connected)throw Error('Connect Gmail in Settings first.');
+ let sentCount=0,replyCount=0,checked=0;
+ for(let offset=0;offset<recordsToCheck.length;offset+=8){
+  const candidates=recordsToCheck.slice(offset,offset+8).filter(r=>validEmail(r.email)&&messageSteps(r).length>0&&!r.opted_out);
+  if(!candidates.length)continue;
+  const input=candidates.map(r=>({id:r.id,email:r.email,steps:messageSteps(r).map(m=>({step:m.sequence_step,subject:m.subject,draftedAt:m.drafted_at||m.created_at,threadId:m.status==='sent'?m.gmail_thread_id:null}))}));
+  const response=await gmailCall('crmReconcile',{records:input});
+  for(const result of response.records||[]){
+   const r=records.find(x=>x.id===result.recordId);if(!r)continue;
+   const now=new Date().toISOString();
+   const steps=messageSteps(r);
+   let latest=null;
+   for(const match of result.sentMatches||[]){
+    const row=steps.find(m=>m.sequence_step===match.step);if(!row)continue;
+    if(row.status!=='sent'||row.gmail_message_id!==match.messageId){
+      const {error}=await server.from('outreach_crm_messages').update({status:'sent',gmail_message_id:match.messageId,gmail_thread_id:match.threadId,sent_at:match.sentAt,last_checked_at:now}).eq('id',row.id);
+      if(error)throw error;
+      if(row.status!=='sent'){
+        sentCount++;
+        await server.from('outreach_crm_events').insert({owner_id:user.id,prospect_id:r.id,message_id:row.id,event_type:'gmail_sent_verified',details:{gmailMessageId:match.messageId,threadId:match.threadId,sentAt:match.sentAt}});
+      }
+    }else{
+      await server.from('outreach_crm_messages').update({last_checked_at:now}).eq('id',row.id);
+    }
+    if(!latest||Date.parse(match.sentAt)>Date.parse(latest.sentAt))latest=match;
+   }
+   const reply=(result.replyCandidates||[]).sort((a,b)=>Date.parse(a.receivedAt)-Date.parse(b.receivedAt))[0];
+   if(reply&&!r.last_reply_at){
+     const {error}=await server.from('outreach_crm_prospects').update({last_reply_at:reply.receivedAt,stage:'Replied',next_followup_at:null,updated_at:now}).eq('id',r.id);if(error)throw error;
+     replyCount++;
+     await server.from('outreach_crm_events').insert({owner_id:user.id,prospect_id:r.id,event_type:'gmail_reply_detected',details:{gmailMessageId:reply.messageId,threadId:reply.threadId,receivedAt:reply.receivedAt}});
+   }else if(latest&&!r.last_reply_at){
+     const step=steps.find(m=>m.sequence_step===latest.step);
+     const delay=latest.step===0?settingsRecord.first_followup_business_days:settingsRecord.final_followup_business_days;
+     const nextDue=latest.step===2?null:businessDayDue(latest.sentAt,delay);
+     await server.from('outreach_crm_prospects').update({last_sent_at:latest.sentAt,stage:latest.step===2?'Sequence Complete':'Contacted',next_followup_at:nextDue,updated_at:now}).eq('id',r.id);
+   }
+   checked++;
+  }
+ }
+ await refresh();
+ if(settingsRecord.auto_create_followup_drafts){
+   const due=records.filter(r=>!r.opted_out&&!r.last_reply_at&&r.next_followup_at&&Date.parse(r.next_followup_at)<=Date.now()&&messageSteps(r).every(m=>m.status==='sent'));
+   for(const r of due){try{await makeDraft(r.id);}catch(err){console.warn('Could not prepare due follow-up for '+r.id,err.message);}}
+ }
+ notify('Gmail checked '+checked+' prospect conversations: '+sentCount+' newly verified sends, '+replyCount+' new replies. No emails sent automatically.');
 }
 async function inspectEmail(id){
  const r=records.find(x=>x.id===id);if(!r?.email)throw Error('Prospect needs a verified email.');
@@ -155,7 +229,8 @@ async function action(e){
  if(a==='new')await createProspect();
  if(a==='import-research')await importResearch();
  if(a==='draft')await makeDraft(id);
- if(a==='check')await inspectEmail(id);
+ if(a==='check')await reconcile(records.filter(r=>r.id===id));
+ if(a==='sync-gmail')await reconcile();
  if(a==='optout')await optout(id);
  if(a==='refresh'){await refresh();notify('Cloud records refreshed.');}
  if(a==='gmail-status'){gmail=await gmailCall('status');settings();notify(gmail.connected?'Gmail connected.':'Gmail setup required.');}
