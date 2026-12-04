@@ -106,7 +106,7 @@ function detail(id){
  selected=id;const r=records.find(x=>x.id===id);if(!r)return;
  const seq=messageSteps(r);
  $('detail').hidden=false;$('detailTitle').textContent=r.name;
- $('detailContent').innerHTML='<div class="detail-grid"><div><label>Industry<input id="r-industry" value="'+esc(r.industry)+'"></label><label>Location<input id="r-location" value="'+esc(r.location)+'"></label><label>Contact<input id="r-person" value="'+esc(r.person)+'"></label><label>Email<input id="r-email" value="'+esc(r.email)+'"></label><label>Official source URL<input id="r-source" value="'+esc(r.source_url)+'"></label><label><input id="r-verified" type="checkbox" style="width:auto" '+(r.contact_verified?'checked':'')+'> Email verified on official business website</label><label>Offer module<input id="r-offer" value="'+esc(r.offer_module)+'"></label><label>Evidence / hypothesis<textarea id="r-hypothesis" rows="3">'+esc(r.pain_hypothesis)+'</textarea></label><label>Notes<textarea id="r-notes" rows="3">'+esc(r.notes)+'</textarea></label>'+button('Save prospect','save',r.id,'primary')+' '+button(r.opted_out?'Remove opt-out (review first)':'Mark do not contact','optout',r.id,'')+'</div><div><h3>Message and sequence</h3><label>Subject<input id="r-subject" value="'+esc(r.subject)+'"></label><label>Message body<textarea rows="10" id="r-draft">'+esc(r.draft)+'</textarea></label><label>CTA<input id="r-cta" value="'+esc(r.cta)+'"></label>'+button('Save text','save',r.id)+' '+button('Generate industry draft','generate',r.id)+' '+button('Create Gmail draft','draft',r.id,'primary')+' '+button('Check Gmail activity','check',r.id)+'<p class="muted">Creating a draft does not mark it sent. Historical Acquisition draft opens are unverified and should be reconciled against Gmail Sent before any follow-up is drafted.</p><h4>Sequence history</h4>'+(seq.length?seq.map(m=>'<details class="step"><summary><b>'+['Initial','Follow-up 1','Final'][m.sequence_step]+'</b> · '+esc(m.status)+'<small>Drafted '+stamp(m.drafted_at)+' · Sent '+stamp(m.sent_at)+'</small></summary><p class="muted">'+esc(m.subject)+' | CTA: '+esc(m.cta||'Not recorded')+'</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px">'+esc(m.body)+'</pre></details>').join(''):'<p class="muted">No recorded messages yet.</p>')+'</div></div>';
+ $('detailContent').innerHTML='<div class="detail-grid"><div><label>Industry<input id="r-industry" value="'+esc(r.industry)+'"></label><label>Location<input id="r-location" value="'+esc(r.location)+'"></label><label>Contact<input id="r-person" value="'+esc(r.person)+'"></label><label>Email<input id="r-email" value="'+esc(r.email)+'"></label><label>Official source URL<input id="r-source" value="'+esc(r.source_url)+'"></label><label><input id="r-verified" type="checkbox" style="width:auto" '+(r.contact_verified?'checked':'')+'> Email verified on official business website</label><label>Offer module<input id="r-offer" value="'+esc(r.offer_module)+'"></label><label>Evidence / hypothesis<textarea id="r-hypothesis" rows="3">'+esc(r.pain_hypothesis)+'</textarea></label><label>Notes<textarea id="r-notes" rows="3">'+esc(r.notes)+'</textarea></label>'+button('Save prospect','save',r.id,'primary')+' '+button(r.opted_out?'Permanently blocked':'Permanently block contact','optout',r.id,'')+'</div><div><h3>Message and sequence</h3><label>Subject<input id="r-subject" value="'+esc(r.subject)+'"></label><label>Message body<textarea rows="10" id="r-draft">'+esc(r.draft)+'</textarea></label><label>CTA<input id="r-cta" value="'+esc(r.cta)+'"></label>'+button('Save text','save',r.id)+' '+button('Generate industry draft','generate',r.id)+' '+button('Create Gmail draft','draft',r.id,'primary')+' '+button('Check Gmail activity','check',r.id)+'<p class="muted">Creating a draft does not mark it sent. Historical Acquisition draft opens are unverified and should be reconciled against Gmail Sent before any follow-up is drafted.</p><h4>Sequence history</h4>'+(seq.length?seq.map(m=>'<details class="step"><summary><b>'+['Initial','Follow-up 1','Final'][m.sequence_step]+'</b> · '+esc(m.status)+'<small>Drafted '+stamp(m.drafted_at)+' · Sent '+stamp(m.sent_at)+'</small></summary><p class="muted">'+esc(m.subject)+' | CTA: '+esc(m.cta||'Not recorded')+'</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px">'+esc(m.body)+'</pre></details>').join(''):'<p class="muted">No recorded messages yet.</p>')+'</div></div>';
 }
 async function refresh(){
  owner();
@@ -182,6 +182,9 @@ async function makeDraft(id){
  if(protectedWisconsin(r.location))throw Error('Wisconsin is protected territory; experimental outreach drafting is disabled.');
  if(!validEmail(r.email)||!r.contact_verified||!r.source_url?.startsWith('https://'))throw Error('Verify the contact email and save its official source URL first.');
  if(!gmail.connected)throw Error('Gmail is not connected. Open Settings to connect.');
+ const {data:suppressed,error:suppressionError}=await server.from('outreach_crm_suppression').select('email').eq('email',r.email.trim().toLowerCase()).maybeSingle();
+ if(suppressionError)throw suppressionError;
+ if(suppressed)throw Error('Permanently suppressed contact. No draft will be created.');
  const signature=(settingsRecord.signature||'').trim();if(!signature||!signature.includes('\n')||!/\b\d{5}(?:-\d{4})?\b/.test(signature)||!/\b(opt\s*out|unsubscribe|stop (?:email|contact)|do not (?:email|contact))\b/i.test(signature))throw Error('Settings needs a complete outreach signature containing a valid postal address with ZIP and clear opt-out wording. Gmail API drafts do not inherit your web signature.');
  const prior=messageSteps(r);
  if(prior.some(m=>m.status==='draft'))throw Error('An unsent draft already exists. Send or resolve that draft before continuing.');
@@ -198,14 +201,16 @@ async function makeDraft(id){
  const subject=step===0?r.subject:'Re: '+(prior[0]?.subject||r.subject).replace(/^Re:\s*/i,'');
  const body=step===0?r.draft:followupCopy(r,step);
  if(!subject?.trim()||!body?.trim())throw Error('Save an approved subject and body first.');
- const complete=body.trim(); // User prefers Gmail drafts without an inserted signature; verify signature before manual send.
+ const fullSig=signature.trim();
+ const cleaned=body.trim().replace(/\n\nThanks,\s*\n[\s\S]*$/i,'').trim();
+ const complete=(cleaned.includes(fullSig)?cleaned:cleaned+'\n\n'+fullSig);
  const payload={recordId:r.id+'-step-'+step,to:r.email,subject,body:complete};
  const response=step===0?await gmailCall('draft',payload):await gmailCall('crmThreadedDraft',{...payload,threadId:prev.gmail_thread_id,parentMessageId:prev.gmail_message_id});
  const now=new Date().toISOString();
  const {error}=await server.from('outreach_crm_messages').insert({owner_id:user.id,prospect_id:r.id,sequence_step:step,subject,body:complete,cta:r.cta||'',status:'draft',gmail_draft_id:response.draftId,gmail_message_id:response.messageId,gmail_thread_id:response.threadId||null,drafted_at:now});
  if(error)throw Error('Gmail draft exists but CRM tracking failed: '+error.message);
  await server.from('outreach_crm_prospects').update({stage:'Draft Ready',updated_at:now}).eq('id',id);
- notify('Gmail '+['initial','first follow-up','final follow-up'][step]+' draft created without an inserted signature. Add or verify your Gmail signature, postal address and opt-out footer before sending.');await refresh();
+ notify('Gmail '+['initial','first follow-up','final follow-up'][step]+' draft created with your saved signature. Review before manually sending.');await refresh();
 }
 async function reconcile(recordsToCheck=records){
  if(!gmail.connected)throw Error('Connect Gmail in Settings first.');
@@ -271,9 +276,12 @@ async function inspectEmail(id){
 }
 async function optout(id){
  const r=records.find(x=>x.id===id);if(!r)return;
- if(!confirm(r.opted_out?'Remove suppression? This should only happen after verifying the request was reversed.':'Suppress all future outreach to this contact?'))return;
- const next=!r.opted_out;const {error}=await server.from('outreach_crm_prospects').update({opted_out:next,stage:next?'Do not contact':'Researched',updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;
- await refresh();notify(next?'Contact suppressed.':'Suppression removed after review.');
+ if(r.opted_out)throw Error('This address is permanently suppressed. It cannot be reactivated through the CRM button.');
+ if(!r.email?.includes('@'))throw Error('Recipient email missing.');
+ if(!confirm('Permanently block future outreach to '+r.email+'? This also blocks newly imported records and future drafts.'))return;
+ const {error}=await server.from('outreach_crm_suppression').insert({owner_id:user.id,email:r.email.trim().toLowerCase(),reason:'Manual do not contact',source:'Oak & Rivet CRM'});
+ if(error&&error.code!=='23505')throw error;
+ await refresh();notify('Permanent do-not-contact suppression recorded for '+r.email+'. Do not send any old Gmail drafts to this address.');
 }
 async function action(e){
  const el=e.target.closest('[data-act]');if(!el||busy)return;
