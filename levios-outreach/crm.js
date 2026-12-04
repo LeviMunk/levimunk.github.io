@@ -145,7 +145,7 @@ async function importResearch(){
  const items=[];for(const batch of data){for(const x of batch.payload?.records||[]){
    if(x.type!=='Business'||!x.name||!validEmail(x.email)||x.verification!=='official-site'||x.contactVerified!=='official')continue;
    const key=x.name.trim().toLowerCase()+'|'+x.email.trim().toLowerCase();if(existing.has(key))continue;existing.add(key);
-   items.push({id:makeId(),owner_id:user.id,name:x.name,industry:x.industry||'',location:x.location||'',person:x.person||'',email:x.email,website:x.website||'',source_url:x.sourceUrl||'',contact_source:x.contactSource||'',pain_evidence_url:x.painEvidenceUrl||'',offer_module:x.offerModule||'',pain_hypothesis:x.painHypothesis||'',angle:x.angle||'',channel:'Email',stage:'Researched',original_record:{...x,source_batch:batch.batch_key}});
+   items.push({id:makeId(),owner_id:user.id,name:x.name,industry:x.industry||'',location:x.location||'',person:x.person||'',email:x.email,contact_verified:true,verified_at:new Date().toISOString(),website:x.website||'',source_url:x.sourceUrl||'',contact_source:x.contactSource||'',pain_evidence_url:x.painEvidenceUrl||'',offer_module:x.offerModule||'',pain_hypothesis:x.painHypothesis||'',angle:x.angle||'',channel:'Email',stage:'Researched',original_record:{...x,source_batch:batch.batch_key}});
  }}
  if(!items.length)return notify('No new verified research records found.');
  if(!confirm('Import '+items.length+' verified research records into the private CRM? This does not send emails.'))return;
