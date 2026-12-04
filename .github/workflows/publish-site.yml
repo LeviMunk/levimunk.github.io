@@ -5,30 +5,51 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
   group: github-pages
   cancel-in-progress: false
 jobs:
-  publish:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out full static website
+        uses: actions/checkout@v4
+      - name: Set up GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: '.'
+  deploy:
+    needs: build
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out full site source
-        uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Upload website files
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-      - name: Deploy website
-        id: deployment
-        uses: actions/deploy-pages@v4
-      - name: Confirm publishing outcome
+      - name: Confirm Pages artifact is discoverable
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          echo "Deployed URL: ${{ steps.deployment.outputs.page_url }}"
+          set -euo pipefail
+          for attempt in $(seq 1 20); do
+            count=$(curl --fail-with-body --silent --show-error \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+              | python3 -c 'import json,sys; print(sum(a["name"] == "github-pages" for a in json.load(sys.stdin).get("artifacts",[])))')
+            echo "Pages artifact count: $count (attempt $attempt)"
+            if [ "$count" = "1" ]; then exit 0; fi
+            sleep 3
+          done
+          echo "::error::Pages artifact never appeared in GitHub Actions API"
+          exit 1
+      - name: Deploy Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v5
+      - name: Print published URL
+        run: echo "Deployed site ${{ steps.deployment.outputs.page_url }}"
