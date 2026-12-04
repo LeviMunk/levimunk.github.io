@@ -79,3 +79,13 @@ main p{font-size:17px;line-height:1.7}main strong{font-weight:650;color:var(--fo
 @media(max-width:720px){.home-process-grid:before{top:52px}.phase-drawing{margin-bottom:10px}.home-process-grid article{padding-inline:4px}.home-process-grid h3{font-size:clamp(17px,4.6vw,28px)}.assessment-layout{grid-template-columns:1fr;gap:28px}.assessment-copy p{max-width:none}.assessment-sheet{padding:22px}.sheet-metrics strong{font-size:36px}}
 @media(max-width:360px){.home-process-grid:before{display:none}.phase-drawing{width:145px}.home-process-grid article{padding:18px 0}}
 @media(prefers-reduced-motion:reduce){.sheet-chart b,.phase-drawing .draft-line{transition:none!important;transform:none!important;opacity:1!important}}
+
+/* Portfolio: curated project features rather than a generic card grid. */
+.selected-work .work-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:36px}
+.selected-work .work-grid>article{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(24px,6vw,82px);border:0;border-top:1px solid var(--linen);padding:clamp(28px,5vw,65px) 0;background:none;box-shadow:none;border-radius:0}
+.selected-work .work-grid>article:last-child{border-bottom:1px solid var(--linen)}
+.selected-work .work-grid>article:nth-child(even) .work-visual{order:2}
+.selected-work .work-grid .work-visual{min-height:clamp(220px,30vw,360px);height:auto;display:grid;place-items:center;margin:0;background:#e4e6e2;border:1px solid #d8dad6;overflow:hidden}
+.selected-work .work-visual svg{width:84%;max-width:440px;height:auto;max-height:none}
+.work-editorial-copy{min-width:0}.work-editorial-copy h3{font-size:clamp(30px,4vw,49px);font-weight:400;margin:12px 0 20px}.work-editorial-copy .number{font-size:11px;letter-spacing:.1em}.work-editorial-copy p{max-width:48ch}.work-editorial-copy .quiet-link{display:inline-block;margin-top:12px}
+@media(max-width:720px){.selected-work .work-grid>article{grid-template-columns:1fr;gap:22px}.selected-work .work-grid>article:nth-child(even) .work-visual{order:0}.selected-work .work-grid .work-visual{min-height:200px}}
