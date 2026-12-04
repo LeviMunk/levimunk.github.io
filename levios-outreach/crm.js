@@ -9,7 +9,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const stamp=v=>v?new Date(v).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'—';
 const server=window.supabase.createClient(URL,KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let user=null,records=[],messages=[],events=[],filter='all',selected=null,gmail={connected:false,authorizationReady:false};
-let busy=false;
+let busy=false, settingsRecord={signature:'',first_followup_business_days:4,final_followup_business_days:7,auto_create_followup_drafts:false};
 const footerKey='levios.crm.signature.v1';
 const notify=(message,err=false)=>{$('notice').textContent=message;$('notice').className=err?'notice error':'notice';$('notice').hidden=false;};
 const ensure=(res)=>{if(res.error)throw res.error;return res.data;};
@@ -49,8 +49,8 @@ function analytics(){
  $('content').innerHTML='<div class="panel"><h3>Industry performance</h3><p class="muted">These are counts from the private cloud database, not estimates. An email is only a verified send when Gmail evidence has been reconciled.</p><div class="table-wrap"><table><thead><tr><th>Industry</th><th>Prospects</th><th>Sent</th><th>Replied</th><th>Reply rate (sent prospects)</th></tr></thead><tbody>'+Object.entries(by).sort((a,b)=>b[1].prospects-a[1].prospects).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+v.prospects+'</td><td>'+v.sent+'</td><td>'+v.replies+'</td><td>'+(v.sent?Math.round(v.replies/v.sent*100)+'%':'—')+'</td></tr>').join('')+'</tbody></table></div></div>';
 }
 function settings(){
- const sig=localStorage.getItem(footerKey)||'';
- $('content').innerHTML='<div class="columns"><div class="panel"><h3>Gmail connection</h3><p class="muted">'+(gmail.connected?'Connected to '+esc(gmail.address||OWNER):'Not connected. Gmail requires authorization before draft creation and status checks.')+'</p>'+button('Check Gmail','gmail-status','','primary')+' '+button('Connect Gmail','gmail-authorize','')+'<p class="muted">Drafts do not automatically inherit Gmail’s web signature. Add an explicit signature below before generating Gmail drafts.</p></div><div class="panel"><h3>Compliance signature</h3><textarea id="signature" rows="7" placeholder="Name, business, registered mailing address, opt-out wording...">'+esc(sig)+'</textarea>'+button('Save signature on this device','signature-save','','primary')+'<p class="muted">Signature is stored only on this device until a secure synced settings record is added. Check before making drafts on another device.</p></div></div><div class="panel"><h3>Migration & protections</h3><p>Owner-only Supabase tables use Row Level Security. Historical browser vault remains available through the <a href="./legacy.html">legacy encrypted workspace</a>.</p><p>Use the migration button in the legacy workspace after unlocking it to import unsent business records. Imported records are deduplicated by original ID. Nothing is deleted from the old vault.</p>'+button('Import queued research batches','import-research','','primary')+'</div>';
+ const sig=settingsRecord.signature||'';
+ $('content').innerHTML='<div class="columns"><div class="panel"><h3>Gmail connection</h3><p class="muted">'+(gmail.connected?'Connected to '+esc(gmail.address||OWNER):'Not connected. Gmail requires authorization before draft creation and status checks.')+'</p>'+button('Check Gmail','gmail-status','','primary')+' '+button('Connect Gmail','gmail-authorize','')+'<p class="muted">Drafts do not automatically inherit Gmail’s web signature. Add an explicit signature below before generating Gmail drafts.</p></div><div class="panel"><h3>Compliance signature</h3><textarea id="signature" rows="7" placeholder="Name, business, registered mailing address, opt-out wording...">'+esc(sig)+'</textarea>'+button('Save signature on this device','signature-save','','primary')+'<p class="muted">Signature is stored privately in Supabase and available on every authorized device.</p></div></div><div class="panel"><h3>Migration & protections</h3><p>Owner-only Supabase tables use Row Level Security. Historical browser vault remains available through the <a href="./legacy.html">legacy encrypted workspace</a>.</p><p>Use the migration button in the legacy workspace after unlocking it to import unsent business records. Imported records are deduplicated by original ID. Nothing is deleted from the old vault.</p>'+button('Import queued research batches','import-research','','primary')+'</div>';
 }
 function render(){if(filter==='analytics')analytics();else if(filter==='settings')settings();else listView();if(selected)detail(selected);}
 function messageSteps(r){return messages.filter(m=>m.prospect_id===r.id).sort((a,b)=>a.sequence_step-b.sequence_step);}
@@ -62,12 +62,12 @@ function detail(id){
 }
 async function refresh(){
  owner();
- const [a,b,c]=await Promise.all([
+ const [a,b,c,d]=await Promise.all([
   server.from('outreach_crm_prospects').select('*').order('updated_at',{ascending:false}).limit(2000),
   server.from('outreach_crm_messages').select('*').order('created_at',{ascending:false}).limit(3000),
   server.from('outreach_crm_events').select('*').order('occurred_at',{ascending:false}).limit(3000)
  ]);
- records=ensure(a);messages=ensure(b);events=ensure(c);
+ records=ensure(a);messages=ensure(b);events=ensure(c);settingsRecord=ensure(d)||settingsRecord;
  shell();
 }
 async function auth(){
@@ -113,7 +113,7 @@ async function makeDraft(id){
  const r=records.find(x=>x.id===id);if(!r||r.opted_out||r.last_reply_at)throw Error('Do not draft for an opted-out or replied prospect.');
  if(!validEmail(r.email)||!r.subject?.trim()||!r.draft?.trim())throw Error('Verify recipient, subject and message first.');
  if(!gmail.connected)throw Error('Gmail is not connected. Open Settings to connect.');
- const signature=(localStorage.getItem(footerKey)||'').trim();if(!signature||!signature.includes('\n'))throw Error('Set a complete, compliant signature in Settings first.');
+ const signature=(settingsRecord.signature||'').trim();if(!signature||!signature.includes('\n'))throw Error('Set a complete, compliant signature in Settings first.');
  const prior=messageSteps(r),step=prior.length?Math.max(...prior.map(x=>x.sequence_step))+1:0;
  if(step>2)throw Error('Sequence already has three steps.');
  if(step>0&&!prior.some(x=>x.sequence_step===step-1&&x.status==='sent'))throw Error('Previous message is not verified sent.');
@@ -157,7 +157,7 @@ async function action(e){
  if(a==='refresh'){await refresh();notify('Cloud records refreshed.');}
  if(a==='gmail-status'){gmail=await gmailCall('status');settings();notify(gmail.connected?'Gmail connected.':'Gmail setup required.');}
  if(a==='gmail-authorize'){const v=await gmailCall('authorize');location.assign(v.authorizeUrl);}
- if(a==='signature-save'){localStorage.setItem(footerKey,$('signature').value.trim());notify('Signature saved on this device.');}
+ if(a==='signature-save'){const sig=$('signature').value.trim();const {error}=await server.from('outreach_crm_settings').upsert({owner_id:user.id,signature:sig,updated_at:new Date().toISOString()},{onConflict:'owner_id'});if(error)throw error;settingsRecord.signature=sig;notify('Signature saved securely for all your devices.');}
  if(a==='logout'){await server.auth.signOut();user=null;$('app').hidden=true;$('login').hidden=false;}
  }catch(err){notify(err.message||String(err),true)}finally{busy=false;}
 }
