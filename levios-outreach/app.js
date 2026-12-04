@@ -598,13 +598,22 @@
   async function openAcquisitionEmail(id){
     const r=findRecord(id);if(!r||r.type!=='Business'||r.acquisitionArchived||!isActive(r)||isReply(r)||r.channel!=='Email'||r.contactVerified!=='official'||!validMail(r.email)||!isApproved(r)||!r.draft?.trim()||!r.subject?.trim())return notify('Review the verified recipient and saved message first.');
     const n=acquisitionSends(r);if(n>=3||(n>0&&(!r.followup||r.followup>today()||state.activities.find(a=>a.recordId===r.id&&['sent','followup-draft'].includes(a.kind))?.kind!=='followup-draft')))return notify('No prepared outreach is due.');
-    const url='https://mail.google.com/mail/u/levivanstap@gmail.com/?authuser=levivanstap%40gmail.com&view=cm&fs=1&to='+encodeURIComponent(r.email)+'&su='+encodeURIComponent(r.subject)+'&body='+encodeURIComponent(r.draft)+(r.cc?'&cc='+encodeURIComponent(r.cc):'');
+    // Gmail compose URLs with a populated body can suppress the account's configured signature.
+    // Copy the approved message and open a signature-friendly blank Gmail compose instead.
+    const url='https://mail.google.com/mail/u/levivanstap@gmail.com/?authuser=levivanstap%40gmail.com&view=cm&fs=1&to='+encodeURIComponent(r.email)+'&su='+encodeURIComponent(r.subject)+(r.cc?'&cc='+encodeURIComponent(r.cc):'');
     const win=window.open('about:blank','_blank');
     if(!win)return notify('Gmail popup blocked. No send recorded.');
+    try{
+      await navigator.clipboard.writeText(r.draft);
+    }catch(e){
+      win.close();
+      return notify('Clipboard access was blocked. Copy the saved draft manually before opening Gmail. No send recorded.');
+    }
     try{win.opener=null;win.location.href=url;}catch(e){win.close();return notify('Unable to open Gmail. No send recorded.');}
-    recordAcquisitionOpen(r);
+    // Opening the composer is not evidence the message was sent.
+    activity(r.id,'draft-opened','Approved acquisition draft copied; Gmail opened without a body','',{recipient:r.email,subject:r.subject,verifiedDelivery:false,signatureExpected:true});
     await persist();
-    notify('Draft opened and logged as sent by your convention.');
+    notify('Message copied. In Gmail, paste ABOVE your signature, verify the full footer, then Send. Opening does not mark this as sent.');
   }
   function acquisitionCTA(body){
     const paragraphs=String(body||'').split(/\n\s*\n/);
@@ -1288,7 +1297,7 @@ async function saveStrategy(e){
     await persist();
     notify('Draft opened. Outreach moved to Sent and follow-up tracking started.');
   }
-  function openVerifiedOutreachEmail(id){
+  async function openVerifiedOutreachEmail(id){
     const r=findRecord(id);
     if(!r||r.optedOut||isPassed(r))return;
     if(!validMail(r.email)||(r.type==='Career Outreach'&&r.contactVerified!=='official'))
@@ -1299,9 +1308,12 @@ async function saveStrategy(e){
     const useSaved=r.channel==='Email'&&!!r.draft?.trim();
     const subject=useSaved?r.subject||proposal.subject:proposal.subject;
     const body=useSaved?r.draft:proposal.draft;
-    const url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(r.email)+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    window.open(url,'_blank','noopener,noreferrer');
-    notify('Email draft opened with the verified recipient. Nothing was sent or marked as sent.');
+    const url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(r.email)+'&su='+encodeURIComponent(subject);
+    const win=window.open('about:blank','_blank');
+    if(!win)return notify('Gmail popup blocked. No email was sent.');
+    try{await navigator.clipboard.writeText(body);}catch(e){win.close();return notify('Clipboard blocked. Copy your outreach text manually before opening Gmail.');}
+    try{win.opener=null;win.location.href=url;}catch(e){win.close();return notify('Gmail could not be opened.');}
+    notify('Message copied. Paste above the Gmail signature and verify it before sending. Nothing marked sent.');
   }
   async function confirmExternalSend(id){
     const r=findRecord(id);if(!r||isPassed(r)||r.optedOut)return;
