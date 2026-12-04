@@ -1582,7 +1582,38 @@ async function saveStrategy(e){
         if(error)throw Error('After '+count+' records: '+error.message);
         count+=Math.min(25,records.length-i);
       }
-      notify('Imported '+count+' business records into cloud CRM. Historical send events preserved for verification. Your encrypted vault is unchanged.');
+
+      // Preserve up to three previous outreach attempts as pending Gmail verification.
+      // Open Draft historically counted as sent; never trust it without Gmail Sent evidence.
+      const checkable=new Map((known||[]).map(r=>[r.id,r.id]));
+      for(const rec of records)checkable.set(rec.id,rec.id);
+      const attempts=[];
+      let suppressed=0;
+      for(const old of state.records.filter(r=>r.type==='Business'&&r.id&&r.name)){
+        const key=String(old.name).trim().toLowerCase()+'|'+String(old.email||'').trim().toLowerCase();
+        const originalMatch=(known||[]).find(x=>(x.name||'').trim().toLowerCase()+'|'+(x.email||'').trim().toLowerCase()===key);
+        const target=checkable.get(old.id)||originalMatch?.id;
+        if(!target)continue;
+        if(old.optedOut){
+          const {error}=await client.from('outreach_crm_prospects').update({opted_out:true,stage:'Do not contact'}).eq('id',target);
+          if(error)throw error;
+          suppressed++;
+        }
+        const sends=state.activities.filter(a=>a.recordId===old.id&&a.kind==='sent'&&a.at).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)).slice(0,3);
+        sends.forEach((a,step)=>attempts.push({
+          owner_id,prospect_id:target,sequence_step:step,
+          subject:String(a.meta?.subject||old.subject||'Historical outreach').slice(0,200),
+          body:String(a.snapshot||old.draft||'Historical message, verify in Gmail').slice(0,9000),
+          cta:String(a.meta?.cta||'').slice(0,500),
+          status:'planned',drafted_at:a.at,created_at:a.at
+        }));
+      }
+      for(let i=0;i<attempts.length;i+=30){
+        const {error}=await client.from('outreach_crm_messages').upsert(attempts.slice(i,i+30),{onConflict:'owner_id,prospect_id,sequence_step',ignoreDuplicates:true});
+        if(error)throw Error('Historical attempts import: '+error.message);
+      }
+
+      notify('Imported '+count+' new business records, preserved '+attempts.length+' historical outreach attempts as unverified, and applied '+suppressed+' suppression(s). Encrypted vault unchanged.');
       window.open('./crm.html','_blank','noopener,noreferrer');
     }catch(error){notify('CRM migration: '+error.message);}
   }
