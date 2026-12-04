@@ -73,27 +73,32 @@ function messageSteps(r){return messages.filter(m=>m.prospect_id===r.id).sort((a
 
 const VIDEO_CTA="If you're interested, I'd be happy to send over a short, two-minute video showing you how it works.";
 function proposal(r){
+ // Problem-first outreach: ask about a relevant workflow, explain one concrete
+ // improvement, and invite permission to share a short demo.
+ // These are hypotheses; do not assert that the recipient has a deficiency.
  const label=(r.industry+' '+r.offer_module).toLowerCase();
  const offers=[
- [/hvac|heating|air conditioning/,['Missed-call recovery for service inquiries','missed-call text-back and callback recovery','help return new service inquiries promptly before callers move to another provider']],
- [/dental|dentist/,['Helping patients rebook routine visits','patient follow-up and routine rebooking','help patients remember and schedule their next routine visit']],
- [/gym|fitness|training studio/,['Re-engaging inactive members','inactive-member re-engagement','help reconnect with inactive members before they cancel']],
- [/law|attorney|legal/,['Responding quickly to new inquiries','rapid inquiry acknowledgment and staff alerts','make sure new inquiries receive a timely administrative acknowledgment without providing legal advice']],
- [/restaurant|cafe|dining/,['Building more genuine reviews','honest post-visit review requests','make it easier to invite all customers to share genuine feedback without review gating']],
- [/realt|real estate/,['Following up on listings and showings','listing and showing follow-up','keep conversations moving after a showing or listing inquiry']],
- [/med spa|aesthetic|beauty clinic/,['Recovering missed appointments','appointment recovery after cancellations or no-shows','help refill available appointment times with consent-based reminders']],
- [/landscap|construction|contractor/,['Following up on estimates','estimate follow-up','help interested customers revisit estimates and book work']],
- [/auto repair|mechanic/,['Keeping service reminders organized','vehicle service reminders','help customers remember upcoming maintenance']],
- [/baker|coffee shop/,['Encouraging repeat visits','digital loyalty','give returning customers a simple reason to visit again']],
- [/clean/,['Reactivating past customers','customer reactivation','help previous customers schedule another service']]
+  [/hvac|heating|air conditioning/,['When service calls go unanswered','When someone calls for service while your crew is on another job, how do they get a response?','I help HVAC teams set up a simple missed-call acknowledgment and callback request process so inquiries are easier to recover.']],
+  [/dental|dentist/,['Routine patient rebooking','How does your team handle routine rebooking when a patient leaves without scheduling the next visit?','I help practices streamline consent-based administrative reminders and rebooking requests, without changing clinical workflows.']],
+  [/gym|fitness|training studio/,['Reconnecting with inactive members','How do you reconnect with members who haven’t visited in a while?','I help gyms set up simple, permission-based check-ins that make it easier for inactive members to return.']],
+  [/law|attorney|legal/,['Following up on new client inquiries','How does your team acknowledge new inquiries when everyone is busy with clients?','I help firms set up an administrative acknowledgment and staff notification workflow, without handling legal advice or confidential case details.']],
+  [/restaurant|cafe|dining/,['Inviting more genuine guest reviews','How do you currently invite guests to share an honest review after their visit?','I help restaurants make that invitation consistent for all guests, without burdening staff or selectively soliciting positive reviews.']],
+  [/realt|real estate/,['Following up after a showing','After a showing or buyer inquiry, how do you keep the follow-up organized?','I help real estate teams build a lightweight reminder and follow-up process so interested buyers are easier to stay in touch with.']],
+  [/med spa|aesthetic|beauty clinic/,['Filling cancelled appointment slots','When someone cancels an appointment, how do you let interested clients know a time has opened up?','I help teams create consent-based notifications and a straightforward rebooking workflow.']],
+  [/landscap|construction|contractor/,['Following up on open estimates','How does your team follow up on estimates when the schedule gets busy?','I help service businesses organize a simple estimate follow-up process so interested customers can take the next step.']],
+  [/auto repair|mechanic/,['Keeping customers on schedule','How do customers know when it is time to return for maintenance?','I help shops organize permission-based maintenance reminders that make repeat visits easier to schedule.']],
+  [/baker|coffee shop/,['Encouraging repeat visits','Do you have a straightforward way to recognize guests who come back regularly?','I help independent shops create simple, optional loyalty and repeat-visit workflows.']],
+  [/clean/,['Following up with past clients','How do you keep in touch with clients who might be ready to book another cleaning?','I help cleaning businesses set up straightforward, permission-based rebooking reminders.']]
  ];
  const match=offers.find(([re])=>re.test(label));
  if(!match)throw Error('Choose a supported industry or service module before generating.');
- const [subject,service,outcome]=match[1];
+ const [subject,question,solution]=match[1];
  const first=r.person?.trim().split(/\s+/)[0];
  const greet=first?'Hi '+first+',':'Hi '+r.name+' team,';
- return {subject,draft:greet+'\n\nI’m a business technology consultant based in Appleton, Wisconsin.\n\nOne of the services I offer is '+(/^[aeiou]/.test(service)?'an ':'a ')+service+' service designed to '+outcome+'.\n\n'+VIDEO_CTA,cta:VIDEO_CTA};
+ const ask='Would it be useful if I sent over a short, two-minute walkthrough of the idea?';
+ return {subject,draft:greet+'\n\n'+question+'\n\n'+solution+'\n\n'+ask,cta:ask};
 }
+
 async function generate(id){
  const r=records.find(x=>x.id===id);if(!r)return;
  if((r.draft||r.subject)&&!confirm('Replace the current UNSENT prospect draft and subject? This will not modify existing Gmail drafts or sent messages.'))return;
