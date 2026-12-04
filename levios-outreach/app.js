@@ -581,7 +581,7 @@
     const card=(r,kind)=>{
       const latest=state.activities.find(a=>a.recordId===r.id&&['sent','followup-draft'].includes(a.kind));
       const show=kind==='new'||(kind==='due'&&latest?.kind==='followup-draft');
-      const actions=kind==='conversation'?btn(r,'edit','Add note'):show?btn(r,'acqopen','Open draft',true)+btn(r,'edit','Edit message'):btn(r,'acqfollowup','Prepare follow-up',true);
+      const actions=kind==='conversation'?btn(r,'edit','Add note'):show?btn(r,'acqopen','Copy + Open Gmail',true)+btn(r,'confirmsent','Confirm sent')+btn(r,'edit','Edit message'):btn(r,'acqfollowup','Prepare follow-up',true);
       return '<article class="acq-message"><div class="acq-message-head"><h3>'+escapeHtml(r.name)+'</h3><span>'+escapeHtml(acquisitionPhaseLabel(r)+(kind==='due'?' · '+(acquisitionSends(r)===1?'First follow-up due':'Final follow-up due'):''))+'</span></div>'+
       (show?'<div class="acq-to">To: '+escapeHtml(r.email||'')+'</div><strong class="acq-subject">'+escapeHtml(r.subject||'')+'</strong><div class="acq-body">'+escapeHtml(r.draft||'').replace(/(^|\n)(If you prefer not to (?:receive further emails|hear from me), just let me know\.)(?=\s*$)/i,'$1<em>$2</em>')+'</div>':'')+
       '<div class="acq-actions">'+actions+(kind==='due'?btn(r,'reply','Record reply'):'')+(kind==='new'?btn(r,'passlead','Pass'):'')+'</div>'+
