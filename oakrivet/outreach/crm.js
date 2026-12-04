@@ -198,14 +198,14 @@ async function makeDraft(id){
  const subject=step===0?r.subject:'Re: '+(prior[0]?.subject||r.subject).replace(/^Re:\s*/i,'');
  const body=step===0?r.draft:followupCopy(r,step);
  if(!subject?.trim()||!body?.trim())throw Error('Save an approved subject and body first.');
- const complete=body.trim()+'\n\n'+signature;
+ const complete=body.trim(); // User prefers Gmail drafts without an inserted signature; verify signature before manual send.
  const payload={recordId:r.id+'-step-'+step,to:r.email,subject,body:complete};
  const response=step===0?await gmailCall('draft',payload):await gmailCall('crmThreadedDraft',{...payload,threadId:prev.gmail_thread_id,parentMessageId:prev.gmail_message_id});
  const now=new Date().toISOString();
  const {error}=await server.from('outreach_crm_messages').insert({owner_id:user.id,prospect_id:r.id,sequence_step:step,subject,body:complete,cta:r.cta||'',status:'draft',gmail_draft_id:response.draftId,gmail_message_id:response.messageId,gmail_thread_id:response.threadId||null,drafted_at:now});
  if(error)throw Error('Gmail draft exists but CRM tracking failed: '+error.message);
  await server.from('outreach_crm_prospects').update({stage:'Draft Ready',updated_at:now}).eq('id',id);
- notify('Gmail '+['initial','first follow-up','final follow-up'][step]+' draft created. Verify the full signature and send it yourself.');await refresh();
+ notify('Gmail '+['initial','first follow-up','final follow-up'][step]+' draft created without an inserted signature. Add or verify your Gmail signature, postal address and opt-out footer before sending.');await refresh();
 }
 async function reconcile(recordsToCheck=records){
  if(!gmail.connected)throw Error('Connect Gmail in Settings first.');
