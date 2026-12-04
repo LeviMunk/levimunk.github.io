@@ -28,6 +28,7 @@ jobs:
             'https://levimunk.com/oakrivet/outreach/' \
             'https://levimunk.com/oakrivet/outreach/legacy.html' \
             'https://levimunk.com/levios-outreach/' \
+            'https://levimunk.com/levios-outreach/export-drafts.html' \
             'https://levimunk.com/levios-outreach/legacy.html' \
             'https://levimunk.github.io/oakrivet/outreach/'; do
             echo ">>> $url"
@@ -51,6 +52,21 @@ jobs:
           print('title:',data[:140].replace("\n"," "))
           PY
           done
+      - name: Verify direct draft export page is served
+        shell: bash
+        run: |
+          curl --fail-with-body --silent --show-error --location \
+            'https://levimunk.com/levios-outreach/export-drafts.html' \
+            -o /tmp/standalone-export.html
+          python3 - <<'PY'
+          from pathlib import Path
+          t=Path('/tmp/standalone-export.html').read_text()
+          print('Standalone export page bytes',len(t))
+          assert 'Download Drafts JSON' in t
+          assert "jobos-trusted-device-v1" in t
+          assert "levios.outreach.encrypted.v1" in t
+          print('PASS: Direct export page published with correct vault keys')
+          PY
       - name: Check served CRM script freshness
         shell: bash
         run: |
