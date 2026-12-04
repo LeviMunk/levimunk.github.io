@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Acquisition · Export Drafts</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#0b121b;color:#f5f8fb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0,#243a30,transparent 55%),#0b121b}
+main{max-width:650px;width:100%;padding:clamp(24px,5vw,44px);border:1px solid #3c544b;border-radius:18px;background:#111e26}
+small{color:#b5cc9b;text-transform:uppercase;letter-spacing:1.7px;font-weight:700}h1{font-size:clamp(30px,5vw,42px);margin:12px 0}p{color:#b8c9d2;line-height:1.65}button,a{font:inherit;border-radius:10px;padding:13px 17px;font-weight:700;cursor:pointer}button{background:#caff67;color:#12201b;border:0}button:disabled{opacity:.5;cursor:default}a{color:#caff67;display:inline-block;margin-left:8px}input{width:100%;border:1px solid #52635c;background:#192830;border-radius:8px;padding:14px;color:#fff;font:inherit;margin:10px 0 16px}#status{padding:12px;border-radius:9px;border:1px solid #40594e;background:#203328;color:#e4f7df}#status.error{border-color:#934747;background:#391e21;color:#ffd6d6}[hidden]{display:none!important}#details{font-size:14px}
+</style></head>
+<body><main>
+<small>Acquisition · Private recovery</small>
+<h1>Export your outreach drafts.</h1>
+<p>This reads your existing encrypted Acquisition data <strong>in this browser</strong> and downloads the Business prospects, full draft messages, subject lines, and activity history. Nothing is uploaded or changed.</p>
+<div id="status" role="status" aria-live="polite">Checking your remembered Acquisition vault…</div>
+<div id="details" hidden></div>
+<div id="passbox" hidden><label for="pass">Existing Acquisition vault passphrase</label><input id="pass" type="password" autocomplete="current-password" placeholder="Your original vault passphrase"><button type="button" id="unlock">Unlock for export</button></div>
+<div style="margin-top:20px"><button id="export" disabled type="button">Download Drafts JSON</button><a href="/levios-outreach/">Back to Acquisition</a></div>
+<p style="font-size:13px;margin-top:22px">The downloaded file is unencrypted and contains private contact details. Keep it somewhere secure. Historical “sent” activities are not proof of email delivery.</p>
+</main>
+<script>
+(()=>{
+'use strict';
+const STORAGE_KEY='levios.outreach.encrypted.v1',TRUSTED_DB='jobos-trusted-device-v1',TRUSTED_STORE='keys';
+const $=id=>document.getElementById(id);
+let payload=null;
+const text=new TextDecoder(),enc=new TextEncoder();
+const bytes=base64=>Uint8Array.from(atob(base64),x=>x.charCodeAt(0));
+const status=(message,error=false)=>{$('status').textContent=message;$('status').className=error?'error':'';};
+const date=()=>new Date().toISOString().slice(0,10);
+function trustedKey(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(TRUSTED_DB,1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(TRUSTED_STORE))req.result.createObjectStore(TRUSTED_STORE);};
+  req.onerror=()=>reject(req.error||Error('Remembered vault storage unavailable'));
+  req.onsuccess=()=>{
+   const db=req.result;
+   const transaction=db.transaction(TRUSTED_STORE,'readonly');
+   const get=transaction.objectStore(TRUSTED_STORE).get('vault');
+   get.onsuccess=()=>{resolve(get.result||null);db.close();};
+   get.onerror=()=>{reject(get.error||Error('Unable to access remembered key'));db.close();};
+  };
+ });
+}
+async function decodeVault(passphrase){
+ const raw=localStorage.getItem(STORAGE_KEY);
+ if(!raw)throw Error('No old Acquisition vault found in this browser profile. Use the same browser and hostname where it unlocks automatically.');
+ const saved=JSON.parse(raw);
+ if(saved.version!==1||!saved.salt||!saved.iv||!saved.ciphertext)throw Error('Vault format not recognized.');
+ let key;
+ if(passphrase){
+  const base=await crypto.subtle.importKey('raw',enc.encode(passphrase),'PBKDF2',false,['deriveKey']);
+  key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(saved.salt),iterations:saved.iterations||320000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ }else{
+  const trusted=await trustedKey();
+  if(!trusted||trusted.version!==1||trusted.salt!==saved.salt||!trusted.key)throw Error('Remembered unlock not found. Enter your existing Acquisition passphrase.');
+  key=trusted.key;
+ }
+ let decoded;
+ try{decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(saved.iv)},key,bytes(saved.ciphertext));}
+ catch{throw Error('Could not decrypt your vault. Check the passphrase and the browser profile.');}
+ const vault=JSON.parse(text.decode(decoded));
+ if(!Array.isArray(vault.records)||!Array.isArray(vault.activities))throw Error('Vault does not contain the expected prospect records.');
+ const records=vault.records.filter(r=>r&&r.type==='Business');
+ const ids=new Set(records.map(r=>r.id));
+ const activities=vault.activities.filter(a=>ids.has(a.recordId));
+ return {
+  format:'levios-acquisition-business-export',version:1,exportedAt:new Date().toISOString(),
+  source:'Browser-local encrypted Acquisition vault',
+  notice:'Historical sent/open activity is not proof of delivery. Verify Gmail Sent before follow-ups.',
+  counts:{businesses:records.length,withDraft:records.filter(r=>String(r.draft||'').trim()).length,activities:activities.length},
+  records,activities
+ };
+}
+async function unlock(passphrase){
+ try{
+  $('export').disabled=true;
+  payload=await decodeVault(passphrase);
+  $('details').hidden=false;
+  $('details').textContent=payload.counts.businesses+' business records · '+payload.counts.withDraft+' current drafts · '+payload.counts.activities+' history events';
+  $('export').disabled=false;$('passbox').hidden=true;
+  status('Your existing Acquisition vault is ready to export.');
+ }catch(e){status(e.message,true);$('passbox').hidden=false;$('export').disabled=true;}
+}
+$('unlock').addEventListener('click',()=>unlock($('pass').value));
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock(e.currentTarget.value)});
+$('export').addEventListener('click',()=>{
+ if(!payload)return;
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download='acquisition-drafts-'+date()+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ status('Export downloaded. Attach the JSON file to ChatGPT to migrate the drafts into Oak & Rivet.');
+});
+unlock('').catch(e=>status(e.message,true));
+})();
+</script></body></html>
