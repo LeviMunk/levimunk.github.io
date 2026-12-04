@@ -45,8 +45,15 @@ function listView(){
  $('content').innerHTML=rows.length?'<div class="table-wrap"><table><thead><tr><th>Business</th><th>Industry / area</th><th>Offer</th><th>Current status</th><th>Last sent</th><th></th></tr></thead><tbody>'+rows.map(r=>'<tr><td><strong>'+esc(r.name)+'</strong><small>'+esc(r.email||'Email not verified')+'</small></td><td>'+esc(r.industry)+'<small>'+esc(r.location)+'</small></td><td>'+esc(r.offer_module)+'</td><td><span class="pill">'+esc(stageOf(r))+'</span></td><td>'+stamp(r.last_sent_at)+'</td><td>'+button('Open','open',r.id)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No matching prospects yet. Import research or add a business to begin.</div>';
 }
 function analytics(){
- const by={};for(const r of records){const k=r.industry||'Uncategorized';(by[k]??={prospects:0,sent:0,replies:0}).prospects++;if(r.last_sent_at)by[k].sent++;if(r.last_reply_at)by[k].replies++;}
- $('content').innerHTML='<div class="panel"><h3>Industry performance</h3><p class="muted">These are counts from the private cloud database, not estimates. An email is only a verified send when Gmail evidence has been reconciled.</p><div class="table-wrap"><table><thead><tr><th>Industry</th><th>Prospects</th><th>Sent</th><th>Replied</th><th>Reply rate (sent prospects)</th></tr></thead><tbody>'+Object.entries(by).sort((a,b)=>b[1].prospects-a[1].prospects).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+v.prospects+'</td><td>'+v.sent+'</td><td>'+v.replies+'</td><td>'+(v.sent?Math.round(v.replies/v.sent*100)+'%':'—')+'</td></tr>').join('')+'</tbody></table></div></div>';
+ const by={},subject={};
+ for(const r of records){
+  const k=r.industry||'Uncategorized';
+  (by[k]??={prospects:0,sent:0,replies:0}).prospects++;
+  if(r.last_sent_at)by[k].sent++;if(r.last_reply_at)by[k].replies++;
+  if(r.subject){const s=(subject[r.subject]??={prospects:0,sent:0,replies:0});s.prospects++;if(r.last_sent_at)s.sent++;if(r.last_reply_at)s.replies++;}
+ }
+ const table=(rows,name)=>'<div class="panel"><h3>'+name+'</h3><div class="table-wrap"><table><thead><tr><th>'+name.slice(0,-12)+'</th><th>Prospects</th><th>Sent</th><th>Replied</th><th>Reply rate</th></tr></thead><tbody>'+Object.entries(rows).sort((a,b)=>b[1].prospects-a[1].prospects).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+v.prospects+'</td><td>'+v.sent+'</td><td>'+v.replies+'</td><td>'+(v.sent?Math.round(v.replies/v.sent*100)+'%':'—')+'</td></tr>').join('')+'</tbody></table></div></div>';
+ $('content').innerHTML='<p class="muted">Measured from CRM records and Gmail-verified sent messages. These are observational rates, not statistically validated causal effects.</p>'+table(by,'Industry breakdown')+table(subject,'Subject line results');
 }
 function settings(){
  const sig=settingsRecord.signature||'';
@@ -57,11 +64,43 @@ function settings(){
 }
 function render(){if(filter==='analytics')analytics();else if(filter==='settings')settings();else listView();if(selected)detail(selected);}
 function messageSteps(r){return messages.filter(m=>m.prospect_id===r.id).sort((a,b)=>a.sequence_step-b.sequence_step);}
+
+const VIDEO_CTA="If you're interested, I'd be happy to send over a short, two-minute video showing you how it works.";
+function proposal(r){
+ const label=(r.industry+' '+r.offer_module).toLowerCase();
+ const offers=[
+ [/hvac|heating|air conditioning/,['Missed-call recovery for service inquiries','missed-call text-back and callback recovery','help return new service inquiries promptly before callers move to another provider']],
+ [/dental|dentist/,['Helping patients rebook routine visits','patient follow-up and routine rebooking','help patients remember and schedule their next routine visit']],
+ [/gym|fitness|training studio/,['Re-engaging inactive members','inactive-member re-engagement','help reconnect with inactive members before they cancel']],
+ [/law|attorney|legal/,['Responding quickly to new inquiries','rapid inquiry acknowledgment and staff alerts','make sure new inquiries receive a timely administrative acknowledgment without providing legal advice']],
+ [/restaurant|cafe|dining/,['Building more genuine reviews','honest post-visit review requests','make it easier to invite all customers to share genuine feedback without review gating']],
+ [/realt|real estate/,['Following up on listings and showings','listing and showing follow-up','keep conversations moving after a showing or listing inquiry']],
+ [/med spa|aesthetic|beauty clinic/,['Recovering missed appointments','appointment recovery after cancellations or no-shows','help refill available appointment times with consent-based reminders']],
+ [/landscap|construction|contractor/,['Following up on estimates','estimate follow-up','help interested customers revisit estimates and book work']],
+ [/auto repair|mechanic/,['Keeping service reminders organized','vehicle service reminders','help customers remember upcoming maintenance']],
+ [/baker|coffee shop/,['Encouraging repeat visits','digital loyalty','give returning customers a simple reason to visit again']],
+ [/clean/,['Reactivating past customers','customer reactivation','help previous customers schedule another service']]
+ ];
+ const match=offers.find(([re])=>re.test(label));
+ if(!match)throw Error('Choose a supported industry or service module before generating.');
+ const [subject,service,outcome]=match[1];
+ const first=r.person?.trim().split(/\s+/)[0];
+ const greet=first?'Hi '+first+',':'Hi '+r.name+' team,';
+ return {subject,draft:greet+'\n\nI’m a business technology consultant based in Appleton, Wisconsin.\n\nOne of the services I offer is '+(/^[aeiou]/.test(service)?'an ':'a ')+service+' service designed to '+outcome+'.\n\n'+VIDEO_CTA,cta:VIDEO_CTA};
+}
+async function generate(id){
+ const r=records.find(x=>x.id===id);if(!r)return;
+ if((r.draft||r.subject)&&!confirm('Replace the current UNSENT prospect draft and subject? This will not modify existing Gmail drafts or sent messages.'))return;
+ const item=proposal(r);
+ const {error}=await server.from('outreach_crm_prospects').update({...item,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;
+ await refresh();notify('Draft generated from the industry offer. Review accuracy before creating Gmail draft.');
+}
+
 function detail(id){
  selected=id;const r=records.find(x=>x.id===id);if(!r)return;
  const seq=messageSteps(r);
  $('detail').hidden=false;$('detailTitle').textContent=r.name;
- $('detailContent').innerHTML='<div class="detail-grid"><div><label>Industry<input id="r-industry" value="'+esc(r.industry)+'"></label><label>Location<input id="r-location" value="'+esc(r.location)+'"></label><label>Contact<input id="r-person" value="'+esc(r.person)+'"></label><label>Email<input id="r-email" value="'+esc(r.email)+'"></label><label>Offer module<input id="r-offer" value="'+esc(r.offer_module)+'"></label><label>Evidence / hypothesis<textarea id="r-hypothesis" rows="3">'+esc(r.pain_hypothesis)+'</textarea></label><label>Notes<textarea id="r-notes" rows="3">'+esc(r.notes)+'</textarea></label>'+button('Save prospect','save',r.id,'primary')+' '+button(r.opted_out?'Remove opt-out (review first)':'Mark do not contact','optout',r.id,'')+'</div><div><h3>Message and sequence</h3><label>Subject<input id="r-subject" value="'+esc(r.subject)+'"></label><label>Message body<textarea rows="10" id="r-draft">'+esc(r.draft)+'</textarea></label><label>CTA<input id="r-cta" value="'+esc(r.cta)+'"></label>'+button('Save text','save',r.id)+' '+button('Create Gmail draft','draft',r.id,'primary')+' '+button('Check Gmail activity','check',r.id)+'<p class="muted">Creating a draft does not mark it sent. Confirm messages in Gmail Sent before recording a verified send.</p><h4>Sequence history</h4>'+(seq.length?seq.map(m=>'<div class="step"><b>'+['Initial','Follow-up 1','Final'][m.sequence_step]+'</b> · '+esc(m.status)+'<small>Drafted '+stamp(m.drafted_at)+' · Sent '+stamp(m.sent_at)+'</small></div>').join(''):'<p class="muted">No recorded messages yet.</p>')+'</div></div>';
+ $('detailContent').innerHTML='<div class="detail-grid"><div><label>Industry<input id="r-industry" value="'+esc(r.industry)+'"></label><label>Location<input id="r-location" value="'+esc(r.location)+'"></label><label>Contact<input id="r-person" value="'+esc(r.person)+'"></label><label>Email<input id="r-email" value="'+esc(r.email)+'"></label><label>Offer module<input id="r-offer" value="'+esc(r.offer_module)+'"></label><label>Evidence / hypothesis<textarea id="r-hypothesis" rows="3">'+esc(r.pain_hypothesis)+'</textarea></label><label>Notes<textarea id="r-notes" rows="3">'+esc(r.notes)+'</textarea></label>'+button('Save prospect','save',r.id,'primary')+' '+button(r.opted_out?'Remove opt-out (review first)':'Mark do not contact','optout',r.id,'')+'</div><div><h3>Message and sequence</h3><label>Subject<input id="r-subject" value="'+esc(r.subject)+'"></label><label>Message body<textarea rows="10" id="r-draft">'+esc(r.draft)+'</textarea></label><label>CTA<input id="r-cta" value="'+esc(r.cta)+'"></label>'+button('Save text','save',r.id)+' '+button('Generate industry draft','generate',r.id)+' '+button('Create Gmail draft','draft',r.id,'primary')+' '+button('Check Gmail activity','check',r.id)+'<p class="muted">Creating a draft does not mark it sent. Confirm messages in Gmail Sent before recording a verified send.</p><h4>Sequence history</h4>'+(seq.length?seq.map(m=>'<div class="step"><b>'+['Initial','Follow-up 1','Final'][m.sequence_step]+'</b> · '+esc(m.status)+'<small>Drafted '+stamp(m.drafted_at)+' · Sent '+stamp(m.sent_at)+'</small></div>').join(''):'<p class="muted">No recorded messages yet.</p>')+'</div></div>';
 }
 async function refresh(){
  owner();
@@ -228,6 +267,7 @@ async function action(e){
  if(a==='save')await save(id);
  if(a==='new')await createProspect();
  if(a==='import-research')await importResearch();
+ if(a==='generate')await generate(id);
  if(a==='draft')await makeDraft(id);
  if(a==='check')await reconcile(records.filter(r=>r.id===id));
  if(a==='sync-gmail')await reconcile();
