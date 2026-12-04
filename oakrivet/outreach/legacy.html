@@ -20,7 +20,7 @@
 <body>
 <div id="or-recovery" style="position:relative;z-index:1000;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px max(18px,3vw);background:#2b241d;border-bottom:1px solid #9c805d;color:#fff0dd;font-family:system-ui,-apple-system,sans-serif">
   <div><strong style="font-size:15px">Oak &amp; Rivet · Recover existing outreach</strong><div style="font-size:13px;line-height:1.45;margin-top:4px;color:#e4d4bd">This is your original Acquisition vault. Unlock your existing records below, then import your drafts into the new CRM. Do not create a new vault if you expect existing drafts.</div></div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="button button-primary button-small" data-action="crm-migrate" type="button" style="background:#d7b98b;color:#241c13;border-color:#d7b98b">Import my existing drafts</button><a class="button button-secondary button-small" style="color:#fff0dd;border:1px solid #867259;text-decoration:none" href="/oakrivet/outreach/">Back to Oak &amp; Rivet CRM</a></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="button button-primary button-small" id="oak-direct-export" type="button" style="background:#caff67;color:#101b14;border-color:#caff67">⬇ Download all drafts</button><button class="button button-primary button-small" data-action="crm-migrate" type="button" style="background:#d7b98b;color:#241c13;border-color:#d7b98b">Import my existing drafts</button><a class="button button-secondary button-small" style="color:#fff0dd;border:1px solid #867259;text-decoration:none" href="/oakrivet/outreach/">Back to Oak &amp; Rivet CRM</a></div>
 </div>
 
   <div id="app-shell" class="shell acquisition-only" hidden>
@@ -93,5 +93,60 @@
   <dialog id="strategy-modal" class="modal"><form id="strategy-form"><div class="modal-head"><div><div class="eyebrow">OUTREACH / EXPERIMENT</div><h2 id="strategy-title">Experiment</h2></div><button type="button" class="close-modal" data-close="strategy-modal">×</button></div><div class="form-grid"><label class="field">Experiment name<input name="name" maxlength="120" required></label><label class="field">Status<select name="status"><option value="planned">Planned</option><option value="active">Active</option><option value="paused">Paused</option><option value="archived">Archived</option></select></label><label class="field full-field">Hypothesis<textarea name="question" rows="2" maxlength="400" required></textarea></label><label class="field">Variant A<textarea name="a" rows="3" maxlength="500" required></textarea></label><label class="field">Variant B<textarea name="b" rows="3" maxlength="500" required></textarea></label><label class="field full-field">Notes and findings<textarea name="notes" rows="3" maxlength="1500"></textarea></label></div><div id="strategy-error" class="error" role="alert"></div><div class="modal-actions"><button type="button" class="button button-secondary" data-close="strategy-modal">Cancel</button><button type="submit" class="button button-primary">Save experiment</button></div></form></dialog>
     <dialog id="confirm-modal" class="modal modal-compact"><div class="modal-head"><div><div class="eyebrow">CONFIRM THE ACTION</div><h2>Did you send it?</h2></div><button type="button" class="close-modal" data-close="confirm-modal" aria-label="Close">×</button></div><p id="confirm-desc">LeviOS does not automatically know whether a message was sent.</p><div class="modal-actions"><button id="confirm-not-sent" class="button button-secondary">Not yet</button><button id="confirm-sent" class="button button-primary">Yes, I sent it</button></div></dialog>
   <input id="import-file" type="file" accept=".json,.csv,application/json,text/csv" hidden>
+<p id="oak-export-message" role="status" style="position:fixed;bottom:8px;left:8px;z-index:9999;color:#caff67;background:#102019;border-radius:8px;padding:8px 12px;font:13px system-ui"></p>
+<script>
+(()=>{
+ 'use strict';
+ const btn=document.getElementById('oak-direct-export');
+ const keyname='levios.outreach.encrypted.v1';
+ const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+ const say=msg=>{const el=document.getElementById('oak-export-message');if(el)el.textContent=msg};
+ async function remembered(){
+   return new Promise((resolve,reject)=>{
+     const q=indexedDB.open('jobos-trusted-device-v1',1);
+     q.onerror=()=>reject(q.error||Error('Remembered device unavailable'));
+     q.onsuccess=()=>{
+       const db=q.result;
+       if(!db.objectStoreNames.contains('keys')){db.close();resolve(null);return}
+       const get=db.transaction('keys','readonly').objectStore('keys').get('vault');
+       get.onsuccess=()=>{resolve(get.result);db.close()};
+       get.onerror=()=>{reject(get.error);db.close()};
+     };
+   });
+ }
+ async function exportNow(){
+   const raw=localStorage.getItem(keyname);
+   if(!raw)throw Error('No Acquisition vault on this browser profile. Open this link in the same browser and hostname as the auto-unlocked Acquisition page.');
+   const x=JSON.parse(raw);
+   if(!x.salt||!x.iv||!x.ciphertext)throw Error('Vault is not in the expected format.');
+   const trusted=await remembered().catch(()=>null);
+   let key=trusted?.salt===x.salt?trusted.key:null;
+   if(!key){
+     const pass=prompt('Enter your existing Acquisition vault passphrase to export the drafts:');
+     if(!pass)return;
+     const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+     key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(x.salt),iterations:x.iterations||320000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+   }
+   const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(x.iv)},key,b64(x.ciphertext));
+   const data=JSON.parse(new TextDecoder().decode(bytes));
+   if(!Array.isArray(data.records)||!Array.isArray(data.activities))throw Error('No expected records found in this vault.');
+   const records=data.records.filter(r=>r.type==='Business');
+   const ids=new Set(records.map(r=>r.id));
+   const activities=data.activities.filter(a=>ids.has(a.recordId));
+   const payload={format:'levios-acquisition-business-export',version:1,exportedAt:new Date().toISOString(),records,activities,
+    counts:{businesses:records.length,withDraft:records.filter(r=>String(r.draft||'').trim()).length,activities:activities.length},
+    notice:'Historical sent/open events are unverified until matched with Gmail Sent'};
+   const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}));
+   const a=document.createElement('a');a.href=url;a.download='acquisition-drafts-'+new Date().toISOString().slice(0,10)+'.json';
+   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+   say('Downloaded '+payload.counts.withDraft+' drafts across '+records.length+' business records.');
+ }
+ if(btn)btn.addEventListener('click',async()=>{
+  btn.disabled=true;
+  try{await exportNow()}catch(err){say(err.message);alert('Draft export: '+err.message)}
+  finally{btn.disabled=false}
+ });
+})();
+</script>
 </body>
 </html>
