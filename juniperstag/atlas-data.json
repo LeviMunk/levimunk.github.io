@@ -223,6 +223,27 @@
           "children": []
         }
       ]
+    },
+    {
+      "id": "sweet",
+      "title": "Butter-sugar remonce",
+      "kind": "filling",
+      "notes": "Plain softened butter and sugar. Ratio pending first trial.",
+      "link": "",
+      "photo": "",
+      "children": [
+        {
+          "id": "frosnapper",
+          "title": "Frøsnapper",
+          "kind": "pastry",
+          "recipeFill": "sweet",
+          "edgeLabel": "Fold → wide cuts → seeds → twist twice",
+          "notes": "Observed shaping: fold dough around butter-sugar filling, cut broad rectangles, egg wash, coat top with blue poppy seeds and scatter sesame seeds, gently twist approximately twice, proof and bake. Filling ratio, topping quantities, yield and bake timing untested.",
+          "link": "",
+          "photo": "",
+          "children": []
+        }
+      ]
     }
   ],
   "standalone": [
