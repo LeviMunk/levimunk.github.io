@@ -113,7 +113,8 @@ async function refresh(){
  const [a,b,c,d]=await Promise.all([
   server.from('outreach_crm_prospects').select('*').order('updated_at',{ascending:false}).limit(2000),
   server.from('outreach_crm_messages').select('*').order('created_at',{ascending:false}).limit(3000),
-  server.from('outreach_crm_events').select('*').order('occurred_at',{ascending:false}).limit(3000)
+  server.from('outreach_crm_events').select('*').order('occurred_at',{ascending:false}).limit(3000),
+  server.from('outreach_crm_settings').select('*').eq('owner_id',user.id).maybeSingle()
  ]);
  records=ensure(a);messages=ensure(b);events=ensure(c);settingsRecord=ensure(d)||settingsRecord;
  shell();
