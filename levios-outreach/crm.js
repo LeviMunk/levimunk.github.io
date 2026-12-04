@@ -128,7 +128,7 @@ async function login(e){
 }
 async function save(id){
  const r=records.find(x=>x.id===id);if(!r)return;
- const update={industry:$('r-industry').value.trim(),location:$('r-location').value.trim(),person:$('r-person').value.trim(),email:$('r-email').value.trim(),offer_module:$('r-offer').value.trim(),pain_hypothesis:$('r-hypothesis').value.trim(),notes:$('r-notes').value.trim(),subject:$('r-subject').value.trim(),draft:$('r-draft').value.trim(),cta:$('r-cta').value.trim(),updated_at:new Date().toISOString()};
+ const update={industry:$('r-industry').value.trim(),location:$('r-location').value.trim(),person:$('r-person').value.trim(),email:$('r-email').value.trim(),source_url:$('r-source').value.trim(),contact_verified:$('r-verified').checked,verified_at:$('r-verified').checked?new Date().toISOString():null,offer_module:$('r-offer').value.trim(),pain_hypothesis:$('r-hypothesis').value.trim(),notes:$('r-notes').value.trim(),subject:$('r-subject').value.trim(),draft:$('r-draft').value.trim(),cta:$('r-cta').value.trim(),updated_at:new Date().toISOString()};
  if(update.email&&!validEmail(update.email))throw Error('Invalid business email');
  const {error}=await server.from('outreach_crm_prospects').update(update).eq('id',id);if(error)throw error;
  notify('Prospect saved to your private cloud database.');await refresh();
