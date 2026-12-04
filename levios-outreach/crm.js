@@ -14,6 +14,11 @@ const footerKey='levios.crm.signature.v1';
 const notify=(message,err=false)=>{$('notice').textContent=message;$('notice').className=err?'notice error':'notice';$('notice').hidden=false;};
 const ensure=(res)=>{if(res.error)throw res.error;return res.data;};
 function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||'');}
+function protectedWisconsin(location){
+ const loc=String(location||"");
+ return /(?:\bWisconsin\b|,\s*WI\b|\bAppleton\b|\bKimberly\b|\bLittle Chute\b|\bCombined Locks\b|\bKaukauna\b|\bNeenah\b|\bMenasha\b|\bGreenville\b|\bOshkosh\b|\bGreen Bay\b|\bFox Valley\b|\bFox Cities\b)/i.test(loc);
+}
+
 function owner(){if(!user||user.email?.toLowerCase()!==OWNER)throw Error('This private workspace requires the owner account.');}
 function makeId(){return 'crm-'+crypto.randomUUID();}
 async function gmailCall(action,values={}){owner();const {data,error}=await server.functions.invoke('gmail-bridge',{body:{action,...values}});if(error)throw Error(data?.error||error.message);if(data?.error)throw Error(data.error);return data;}
@@ -143,7 +148,7 @@ async function importResearch(){
  const {data,error}=await server.from('outreach_research_batches').select('batch_key,payload,status').order('created_at',{ascending:false}).limit(100);if(error)throw error;
  const existing=new Set(records.map(r=>r.name.trim().toLowerCase()+'|'+r.email.trim().toLowerCase()));
  const items=[];for(const batch of data){for(const x of batch.payload?.records||[]){
-   if(x.type!=='Business'||!x.name||!validEmail(x.email)||x.verification!=='official-site'||x.contactVerified!=='official')continue;
+   if(x.type!=='Business'||!x.name||!validEmail(x.email)||protectedWisconsin(x.location)||x.verification!=='official-site'||x.contactVerified!=='official')continue;
    const key=x.name.trim().toLowerCase()+'|'+x.email.trim().toLowerCase();if(existing.has(key))continue;existing.add(key);
    items.push({id:makeId(),owner_id:user.id,name:x.name,industry:x.industry||'',location:x.location||'',person:x.person||'',email:x.email,contact_verified:true,verified_at:new Date().toISOString(),website:x.website||'',source_url:x.sourceUrl||'',contact_source:x.contactSource||'',pain_evidence_url:x.painEvidenceUrl||'',offer_module:x.offerModule||'',pain_hypothesis:x.painHypothesis||'',angle:x.angle||'',channel:'Email',stage:'Researched',original_record:{...x,source_batch:batch.batch_key}});
  }}
@@ -165,6 +170,7 @@ function followupCopy(r,step){
 }
 async function makeDraft(id){
  const r=records.find(x=>x.id===id);if(!r||r.opted_out||r.last_reply_at)throw Error('Do not draft for an opted-out or replied prospect.');
+ if(protectedWisconsin(r.location))throw Error('Wisconsin is protected territory; experimental outreach drafting is disabled.');
  if(!validEmail(r.email)||!r.contact_verified||!r.source_url?.startsWith('https://'))throw Error('Verify the contact email and save its official source URL first.');
  if(!gmail.connected)throw Error('Gmail is not connected. Open Settings to connect.');
  const signature=(settingsRecord.signature||'').trim();if(!signature||!signature.includes('\n'))throw Error('Configure your compliance signature in Settings before creating drafts.');
