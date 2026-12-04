@@ -581,7 +581,7 @@
     const card=(r,kind)=>{
       const latest=state.activities.find(a=>a.recordId===r.id&&['sent','followup-draft'].includes(a.kind));
       const show=kind==='new'||(kind==='due'&&latest?.kind==='followup-draft');
-      const actions=kind==='conversation'?btn(r,'edit','Add note'):show?btn(r,'acqopen','Copy + Open Gmail',true)+btn(r,'confirmsent','Confirm sent')+btn(r,'edit','Edit message'):btn(r,'acqfollowup','Prepare follow-up',true);
+      const actions=kind==='conversation'?btn(r,'edit','Add note'):show?btn(r,'acqopen','Open draft',true)+btn(r,'edit','Edit message'):btn(r,'acqfollowup','Prepare follow-up',true);
       return '<article class="acq-message"><div class="acq-message-head"><h3>'+escapeHtml(r.name)+'</h3><span>'+escapeHtml(acquisitionPhaseLabel(r)+(kind==='due'?' · '+(acquisitionSends(r)===1?'First follow-up due':'Final follow-up due'):''))+'</span></div>'+
       (show?'<div class="acq-to">To: '+escapeHtml(r.email||'')+'</div><strong class="acq-subject">'+escapeHtml(r.subject||'')+'</strong><div class="acq-body">'+escapeHtml(r.draft||'').replace(/(^|\n)(If you prefer not to (?:receive further emails|hear from me), just let me know\.)(?=\s*$)/i,'$1<em>$2</em>')+'</div>':'')+
       '<div class="acq-actions">'+actions+(kind==='due'?btn(r,'reply','Record reply'):'')+(kind==='new'?btn(r,'passlead','Pass'):'')+'</div>'+
@@ -592,28 +592,19 @@
     const completedPanel='<details class="acq-settings"><summary>Phase 1C · Outreach completed ('+completed.length+')</summary>'+completed.map(r=>'<div class="lead-row"><div class="lead-info"><strong>'+escapeHtml(r.name)+'</strong><div class="lead-meta">Final follow-up sent · No further outreach</div></div>'+btn(r,'reply','Record reply')+btn(r,'acqundo','Undo last send')+'</div>').join('')+'</details>';
     const preview=window.JobOSResearchPreview;
     const pending=(preview?.records||[]).filter(r=>r.type==='Business').length;
-    const syncBar='<div class="acq-actions"><button class="button button-primary button-small" data-action="exportdrafts">⬇ Export all business drafts (JSON)</button><button class="button button-secondary button-small" data-action="researchsync">Refresh inbox</button><button class="button button-secondary button-small" data-action="researchsetup">Cloud sync</button><span class="small subtle">'+escapeHtml((pending?pending+' prospect(s) awaiting import · ':'')+(preview?.message||'Checking cloud connection'))+'</span></div>';
-    return '<div class="acq-inbox">'+syncBar+section('Phase 0 · Ready to send',ready,'new','No prepared emails yet.')+section('Follow-ups due',due,'due','Nothing due today.')+section('Phase 2 · Responses',conversations,'conversation','No responses yet.')+completedPanel+'<details class="acq-settings"><summary>Settings &amp; history</summary><div class="acq-actions"><button class="button button-secondary button-small" data-action="new" data-type="Business">Add prospect</button><button class="button button-secondary button-small" data-action="researchsync">Sync research</button><button class="button button-secondary button-small" data-action="import">Import research</button><button class="button button-secondary button-small" data-action="researchsetup">Mailbox settings</button><button class="button button-secondary button-small" data-action="scanreplies">Check replies</button><button class="button button-secondary button-small" data-action="backup">Encrypted backup</button><button class="button button-primary button-small" data-action="crm-migrate">Migrate to cloud CRM</button><a class="button button-secondary button-small" href="./crm.html">Open new CRM</a><button class="button button-primary button-small" data-action="exportdrafts">Export all drafts (JSON)</button><button class="button button-secondary button-small" data-action="acqledger">Export outreach log (CSV)</button></div>'+replyReviewPanel()+'<h3>Other prospects · '+other.length+'</h3>'+other.map(r=>'<div class="lead-row"><div class="lead-info"><strong>'+escapeHtml(r.name)+'</strong><div class="lead-meta">'+escapeHtml(r.optedOut?'Opted out':isPassed(r)?'Passed':r.stage==='Closed'?'Closed':isSent(r)&&!acquisitionSends(r)?'Previous send unconfirmed':r.followup?'Next follow-up '+formatted(r.followup):'Research or draft review needed')+'</div></div>'+btn(r,'edit','Review')+(acquisitionSends(r)>0&&!isReply(r)&&!r.optedOut?btn(r,'reply','Record reply')+btn(r,'acqundo','Undo last send'):'')+'</div>').join('')+'</details></div>';
+    const syncBar='<div class="acq-actions"><button class="button button-secondary button-small" data-action="researchsync">Refresh inbox</button><button class="button button-secondary button-small" data-action="researchsetup">Cloud sync</button><span class="small subtle">'+escapeHtml((pending?pending+' prospect(s) awaiting import · ':'')+(preview?.message||'Checking cloud connection'))+'</span></div>';
+    return '<div class="acq-inbox">'+syncBar+section('Phase 0 · Ready to send',ready,'new','No prepared emails yet.')+section('Follow-ups due',due,'due','Nothing due today.')+section('Phase 2 · Responses',conversations,'conversation','No responses yet.')+completedPanel+'<details class="acq-settings"><summary>Settings &amp; history</summary><div class="acq-actions"><button class="button button-secondary button-small" data-action="new" data-type="Business">Add prospect</button><button class="button button-secondary button-small" data-action="researchsync">Sync research</button><button class="button button-secondary button-small" data-action="import">Import research</button><button class="button button-secondary button-small" data-action="researchsetup">Mailbox settings</button><button class="button button-secondary button-small" data-action="scanreplies">Check replies</button><button class="button button-secondary button-small" data-action="backup">Encrypted backup</button><button class="button button-secondary button-small" data-action="acqledger">Export outreach log (CSV)</button></div>'+replyReviewPanel()+'<h3>Other prospects · '+other.length+'</h3>'+other.map(r=>'<div class="lead-row"><div class="lead-info"><strong>'+escapeHtml(r.name)+'</strong><div class="lead-meta">'+escapeHtml(r.optedOut?'Opted out':isPassed(r)?'Passed':r.stage==='Closed'?'Closed':isSent(r)&&!acquisitionSends(r)?'Previous send unconfirmed':r.followup?'Next follow-up '+formatted(r.followup):'Research or draft review needed')+'</div></div>'+btn(r,'edit','Review')+(acquisitionSends(r)>0&&!isReply(r)&&!r.optedOut?btn(r,'reply','Record reply')+btn(r,'acqundo','Undo last send'):'')+'</div>').join('')+'</details></div>';
   }
   async function openAcquisitionEmail(id){
     const r=findRecord(id);if(!r||r.type!=='Business'||r.acquisitionArchived||!isActive(r)||isReply(r)||r.channel!=='Email'||r.contactVerified!=='official'||!validMail(r.email)||!isApproved(r)||!r.draft?.trim()||!r.subject?.trim())return notify('Review the verified recipient and saved message first.');
     const n=acquisitionSends(r);if(n>=3||(n>0&&(!r.followup||r.followup>today()||state.activities.find(a=>a.recordId===r.id&&['sent','followup-draft'].includes(a.kind))?.kind!=='followup-draft')))return notify('No prepared outreach is due.');
-    // Gmail compose URLs with a populated body can suppress the account's configured signature.
-    // Copy the approved message and open a signature-friendly blank Gmail compose instead.
-    const url='https://mail.google.com/mail/u/levivanstap@gmail.com/?authuser=levivanstap%40gmail.com&view=cm&fs=1&to='+encodeURIComponent(r.email)+'&su='+encodeURIComponent(r.subject)+(r.cc?'&cc='+encodeURIComponent(r.cc):'');
+    const url='https://mail.google.com/mail/u/levivanstap@gmail.com/?authuser=levivanstap%40gmail.com&view=cm&fs=1&to='+encodeURIComponent(r.email)+'&su='+encodeURIComponent(r.subject)+'&body='+encodeURIComponent(r.draft)+(r.cc?'&cc='+encodeURIComponent(r.cc):'');
     const win=window.open('about:blank','_blank');
     if(!win)return notify('Gmail popup blocked. No send recorded.');
-    try{
-      await navigator.clipboard.writeText(r.draft);
-    }catch(e){
-      win.close();
-      return notify('Clipboard access was blocked. Copy the saved draft manually before opening Gmail. No send recorded.');
-    }
     try{win.opener=null;win.location.href=url;}catch(e){win.close();return notify('Unable to open Gmail. No send recorded.');}
-    // Opening the composer is not evidence the message was sent.
-    activity(r.id,'draft-opened','Approved acquisition draft copied; Gmail opened without a body','',{recipient:r.email,subject:r.subject,verifiedDelivery:false,signatureExpected:true});
+    recordAcquisitionOpen(r);
     await persist();
-    notify('Message copied. In Gmail, paste ABOVE your signature, verify the full footer, then Send. Opening does not mark this as sent.');
+    notify('Draft opened and logged as sent by your convention.');
   }
   function acquisitionCTA(body){
     const paragraphs=String(body||'').split(/\n\s*\n/);
@@ -1297,7 +1288,7 @@ async function saveStrategy(e){
     await persist();
     notify('Draft opened. Outreach moved to Sent and follow-up tracking started.');
   }
-  async function openVerifiedOutreachEmail(id){
+  function openVerifiedOutreachEmail(id){
     const r=findRecord(id);
     if(!r||r.optedOut||isPassed(r))return;
     if(!validMail(r.email)||(r.type==='Career Outreach'&&r.contactVerified!=='official'))
@@ -1308,12 +1299,9 @@ async function saveStrategy(e){
     const useSaved=r.channel==='Email'&&!!r.draft?.trim();
     const subject=useSaved?r.subject||proposal.subject:proposal.subject;
     const body=useSaved?r.draft:proposal.draft;
-    const url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(r.email)+'&su='+encodeURIComponent(subject);
-    const win=window.open('about:blank','_blank');
-    if(!win)return notify('Gmail popup blocked. No email was sent.');
-    try{await navigator.clipboard.writeText(body);}catch(e){win.close();return notify('Clipboard blocked. Copy your outreach text manually before opening Gmail.');}
-    try{win.opener=null;win.location.href=url;}catch(e){win.close();return notify('Gmail could not be opened.');}
-    notify('Message copied. Paste above the Gmail signature and verify it before sending. Nothing marked sent.');
+    const url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(r.email)+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    window.open(url,'_blank','noopener,noreferrer');
+    notify('Email draft opened with the verified recipient. Nothing was sent or marked as sent.');
   }
   async function confirmExternalSend(id){
     const r=findRecord(id);if(!r||isPassed(r)||r.optedOut)return;
@@ -1399,41 +1387,6 @@ async function saveStrategy(e){
   async function markReply(id){showReplyModal(id);}
   async function snooze(id){const r=findRecord(id);if(!r||!r.followup)return;r.followup=workdaysFrom(r.followup>today()?r.followup:today(),5);r.updatedAt=new Date().toISOString();activity(r.id,'followup','Follow-up rescheduled');await persist();notify('Follow-up moved five business days.');}
   const download=(filename,blob)=>{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-  function exportAcquisitionDrafts(){
-    if(!state||!Array.isArray(state.records)||!Array.isArray(state.activities))return notify('Unlock Acquisition first to export your drafts.');
-    const businesses=state.records.filter(r=>r.type==='Business');
-    if(!businesses.length)return notify('No Business records to export from this browser vault.');
-    if(!confirm('Download your Business prospects, draft messages and outreach activity as an UNENCRYPTED JSON file? It may contain private contact details. Keep the file private.'))return;
-    const ids=new Set(businesses.map(r=>r.id));
-    const rows=businesses.map(r=>({
-      id:r.id,name:r.name||'',type:r.type,industry:r.industry||'',location:r.location||'',
-      person:r.person||'',email:r.email||'',website:r.website||'',channel:r.channel||'Email',
-      stage:r.stage||'',subject:r.subject||'',draft:r.draft||'',cta:r.cta||'',
-      angle:r.angle||'',concept:r.concept||'',offerModule:r.offerModule||'',
-      painHypothesis:r.painHypothesis||'',painEvidenceUrl:r.painEvidenceUrl||'',
-      sourceUrl:r.sourceUrl||'',contactSource:r.contactSource||'',contactVerified:r.contactVerified||'',
-      verification:r.verification||'',followup:r.followup||'',notes:r.notes||'',
-      optedOut:!!r.optedOut,createdAt:r.createdAt||'',updatedAt:r.updatedAt||'',
-      originalRecord:r
-    }));
-    const history=state.activities.filter(a=>ids.has(a.recordId)).map(a=>({
-      id:a.id,recordId:a.recordId,kind:a.kind,summary:a.summary,
-      snapshot:a.snapshot||'',meta:a.meta||null,at:a.at
-    }));
-    const payload={
-      format:'levios-acquisition-business-export',
-      version:1,
-      exportedAt:new Date().toISOString(),
-      provenance:'Browser-local unlocked Acquisition vault',
-      warning:'Legacy sent/open activity is NOT proof Gmail sent the message; verify all sends before scheduling follow-ups.',
-      counts:{businesses:rows.length,withDraft:rows.filter(r=>r.draft.trim()).length,historyEvents:history.length},
-      records:rows,
-      activities:history
-    };
-    const filename='acquisition-business-drafts-'+today()+'.json';
-    download(filename,new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}));
-    notify('Exported '+rows.length+' business records, '+payload.counts.withDraft+' message drafts and '+history.length+' history events. File: '+filename);
-  }
   function encryptedBackup(){const encrypted=localStorage.getItem(STORAGE_KEY);if(!encrypted)return;download(`levios-outreach-encrypted-${today()}.json`,new Blob([encrypted],{type:'application/json'}));notify('Encrypted vault backup downloaded.');}
   function exportCsv(){if(!confirm('CSV is plain text and will contain private contact information. Export an unencrypted CSV?'))return;const keys=['name','type','industry','location','person','channel','email','website','profile','stage','followup','concept','angle','subject','draft','notes','jobTitle','jobUrl','salary','appliedDate','sourceUrl','researchDate','resumeUrl','coverLetterUrl','applicationFriction','contactVerified','offerModule','painEvidenceUrl','painHypothesis','packageNotes','locationBucket','distanceMiles','remoteWisconsinEligible','roleFit','compensationFit','employmentPitch'];const esc = v=>{let s=String(v??'');if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};const rows=[keys.map(esc).join(','),...state.records.map(r=>keys.map(k=>esc(r[k])).join(','))].join('\r\n');download(`levios-outreach-${today()}.csv`,new Blob([rows],{type:'text/csv;charset=utf-8'}));notify('Plain-text CSV exported. Keep it private.');}
   function parseCsv(text){const lines=[];let row=[],cell='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++;}else quoted=!quoted;}else if(c===','&&!quoted){row.push(cell);cell='';}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(Boolean))lines.push(row);row=[];cell='';}else cell+=c;}if(quoted)throw Error('Unterminated CSV quoted field.');if(cell||row.length){row.push(cell);lines.push(row);}const header=lines.shift()?.map(v=>v.trim())||[];if(!header.includes('name'))throw Error('CSV needs a name column.');return lines.map(cols=>Object.fromEntries(header.map((key,i)=>[key,cols[i]||''])));}
@@ -1477,7 +1430,7 @@ async function saveStrategy(e){
     notify(proposed.length+' prospects and '+addedStrategies.length+' strategies imported. No email sent.');
     return report;
   }
-  function handleAction(el){const action=el.dataset.action,id=el.dataset.id;if(action==='exportdrafts')return exportAcquisitionDrafts();if(action==='crm-migrate')return migrateLegacyBusinessesToCRM();if(action==='acqledger')return exportAcquisitionLedger();if(action==='acqopen')return openAcquisitionEmail(id);if(action==='acqundo')return undoAcquisitionOpen(id);if(action==='acqfollowup')return prepareAcquisitionFollowup(id);if(action==='applysmartgenerate')return generateApplySmart();if(action==='applysmartcopy')return copyApplySmart();if(action==='applysmartsave')return saveApplySmart();if(action==='applycopyprofile')return copyApplyProfile();if(action==='applyclearprivate')return clearApplyPrivate();if(action==='applyremoveentry')return removeApplyEntry(el.dataset.kind,Number(el.dataset.index));if(action==='applyeditentry')return editApplyEntry(el.dataset.kind,Number(el.dataset.index));if(action==='applyremoveanswer')return removeApplyAnswer(Number(el.dataset.index));if(action==='opensocial')return openBusinessSocial(id);if(action==='downloadkit')return downloadApplicationKit(id);if(action==='pdfresume')return downloadJobPDF(id,'Resume');if(action==='pdfcover')return downloadJobPDF(id,'Cover_Letter');if(action==='copyrecruiter')return copyRecruiterNote(id);if(action==='emailrecruiter')return openRecruiterEmail(id);if(action==='opendetail'){detailReturnView=activeView;selectedRecordId=id;return navigate('detail');}if(action==='detailback')return navigate(detailReturnView);if(action==='savedraft')return saveSuggestedDraft(id);if(action==='copydraft')return copyDraft(id);if(action==='retryjobfeed')return retryJobFeed();if(action==='scancareerinbox')return scanCareerInbox();if(action==='opencompose')return openGmailComposer(id);if(action==='emailoutreach')return openVerifiedOutreachEmail(id);if(action==='confirmsent')return confirmExternalSend(id);if(action==='approvequick')return approveMessage(id);if(action==='prepareats')return prepareATS(id);if(action==='recruiterdraft')return prepareRecruiterMessage(id);if(action==='researchsetup')return (document.getElementById('cloud-open')||document.getElementById('cloud-before-unlock'))?.click();if(action==='researchsync'){if(window.LeviCloud?.refreshResearch)return window.LeviCloud.refreshResearch().catch(e=>notify('Research inbox: '+e.message));return document.getElementById('cloud-open')?.click();}if(action==='passlead')return passLead(id,el.closest('.intake-item,.package-row')?.querySelector('[data-pass-reason]')?.value||'Not a fit');if(action==='approvelead')return approveLead(id);if(action==='rejectlead')return rejectLead(id);if(action==='approvemessage')return approveMessage(id);if(action==='applied')return markApplied(id);if(action==='scanreplies')return scanReplies();if(action==='classifyreply')return showReplyModal(id,el.dataset.message||'');if(action==='strategynew')return editStrategy();if(action==='strategyedit')return editStrategy(id);if(action==='new')return editRecord(null,el.dataset.type||null);if(action==='edit')return editRecord(id);if(action==='copyopen')return copyAndOpen(id);if(action==='gmaildraft'){const r=findRecord(id);if(r&&isPassed(r))return notify('Passed opportunities cannot be contacted.');if(!r||!isApproved(r)||!messageIsApproved(r))return notify('Approve the opportunity and current message in Intake first.');if(r?.optedOut)return notify('Do not contact: this prospect opted out.');if(!window.LeviCloud)return notify('Cloud integration unavailable.');window.LeviCloud.createDraft(r).then(()=>notify('Gmail draft created, not sent. Check Gmail Drafts.')).catch(e=>alert('Gmail draft was not created: '+e.message));return;}if(action==='reply')return findRecord(id)?.type==='Business'?showReplyModal(id):markReply(id);if(action==='snooze')return snooze(id);if(action==='backup')return encryptedBackup();if(action==='csv')return exportCsv();if(action==='import')return $('import-file').click();}
+  function handleAction(el){const action=el.dataset.action,id=el.dataset.id;if(action==='acqledger')return exportAcquisitionLedger();if(action==='acqopen')return openAcquisitionEmail(id);if(action==='acqundo')return undoAcquisitionOpen(id);if(action==='acqfollowup')return prepareAcquisitionFollowup(id);if(action==='applysmartgenerate')return generateApplySmart();if(action==='applysmartcopy')return copyApplySmart();if(action==='applysmartsave')return saveApplySmart();if(action==='applycopyprofile')return copyApplyProfile();if(action==='applyclearprivate')return clearApplyPrivate();if(action==='applyremoveentry')return removeApplyEntry(el.dataset.kind,Number(el.dataset.index));if(action==='applyeditentry')return editApplyEntry(el.dataset.kind,Number(el.dataset.index));if(action==='applyremoveanswer')return removeApplyAnswer(Number(el.dataset.index));if(action==='opensocial')return openBusinessSocial(id);if(action==='downloadkit')return downloadApplicationKit(id);if(action==='pdfresume')return downloadJobPDF(id,'Resume');if(action==='pdfcover')return downloadJobPDF(id,'Cover_Letter');if(action==='copyrecruiter')return copyRecruiterNote(id);if(action==='emailrecruiter')return openRecruiterEmail(id);if(action==='opendetail'){detailReturnView=activeView;selectedRecordId=id;return navigate('detail');}if(action==='detailback')return navigate(detailReturnView);if(action==='savedraft')return saveSuggestedDraft(id);if(action==='copydraft')return copyDraft(id);if(action==='retryjobfeed')return retryJobFeed();if(action==='scancareerinbox')return scanCareerInbox();if(action==='opencompose')return openGmailComposer(id);if(action==='emailoutreach')return openVerifiedOutreachEmail(id);if(action==='confirmsent')return confirmExternalSend(id);if(action==='approvequick')return approveMessage(id);if(action==='prepareats')return prepareATS(id);if(action==='recruiterdraft')return prepareRecruiterMessage(id);if(action==='researchsetup')return (document.getElementById('cloud-open')||document.getElementById('cloud-before-unlock'))?.click();if(action==='researchsync'){if(window.LeviCloud?.refreshResearch)return window.LeviCloud.refreshResearch().catch(e=>notify('Research inbox: '+e.message));return document.getElementById('cloud-open')?.click();}if(action==='passlead')return passLead(id,el.closest('.intake-item,.package-row')?.querySelector('[data-pass-reason]')?.value||'Not a fit');if(action==='approvelead')return approveLead(id);if(action==='rejectlead')return rejectLead(id);if(action==='approvemessage')return approveMessage(id);if(action==='applied')return markApplied(id);if(action==='scanreplies')return scanReplies();if(action==='classifyreply')return showReplyModal(id,el.dataset.message||'');if(action==='strategynew')return editStrategy();if(action==='strategyedit')return editStrategy(id);if(action==='new')return editRecord(null,el.dataset.type||null);if(action==='edit')return editRecord(id);if(action==='copyopen')return copyAndOpen(id);if(action==='gmaildraft'){const r=findRecord(id);if(r&&isPassed(r))return notify('Passed opportunities cannot be contacted.');if(!r||!isApproved(r)||!messageIsApproved(r))return notify('Approve the opportunity and current message in Intake first.');if(r?.optedOut)return notify('Do not contact: this prospect opted out.');if(!window.LeviCloud)return notify('Cloud integration unavailable.');window.LeviCloud.createDraft(r).then(()=>notify('Gmail draft created, not sent. Check Gmail Drafts.')).catch(e=>alert('Gmail draft was not created: '+e.message));return;}if(action==='reply')return findRecord(id)?.type==='Business'?showReplyModal(id):markReply(id);if(action==='snooze')return snooze(id);if(action==='backup')return encryptedBackup();if(action==='csv')return exportCsv();if(action==='import')return $('import-file').click();}
   document.addEventListener('pointerdown',()=>lastActivityAt=Date.now(),{passive:true});document.addEventListener('keydown',()=>lastActivityAt=Date.now());
   document.addEventListener('click',e=>{const nav=e.target.closest('[data-nav],[data-view]');if(nav&&!nav.disabled){navigate(nav.dataset.nav||nav.dataset.view);return;}const close=e.target.closest('[data-close]');if(close){$(close.dataset.close).close();return;}const action=e.target.closest('[data-action]');if(action&&!action.disabled)handleAction(action);});
   document.addEventListener('input',e=>{if(e.target.id==='search-input'){filter.query=e.target.value;const pos=e.target.selectionStart;render();const input=$('search-input');if(input){input.focus();input.setSelectionRange(pos,pos);}}});
@@ -1575,83 +1528,6 @@ async function saveStrategy(e){
     }
     return out;
   };
-
-  // One-time, user-triggered migration from the unlocked browser vault into the private CRM.
-  // Original encrypted vault and historical activities are retained unchanged.
-  async function migrateLegacyBusinessesToCRM(){
-    if(!state||!Array.isArray(state.records))return notify('Unlock your legacy vault first.');
-    if(!confirm('Import your existing Business records into the private cloud CRM? This does not send emails, delete records, or mark historical draft opens as verified sends.'))return;
-    if(!window.supabase?.createClient)return notify('Cloud client not loaded. Refresh the page.');
-    const client=window.supabase.createClient('https://yfqtyuynsumvwhnmnswk.supabase.co','sb_publishable_-l-qx8tIGXMvcQc9pcBq0w_nB2dEFQm');
-    try{
-      const {data:identity,error:authError}=await client.auth.getUser();
-      if(authError||identity?.user?.email?.toLowerCase()!=='levivanstap@gmail.com')throw Error('Sign into the new CRM with your LeviOS account first, then return here to import.');
-      const owner_id=identity.user.id;
-      const {data:known,error:readError}=await client.from('outreach_crm_prospects').select('id,name,email').limit(3000);
-      if(readError)throw readError;
-      const existingIds=new Set((known||[]).map(r=>r.id));
-      const keys=new Set((known||[]).map(r=>(r.name||'').trim().toLowerCase()+'|'+(r.email||'').trim().toLowerCase()));
-      const records=[];
-      for(const old of state.records){
-        if(old.type!=='Business'||!old.id||!old.name)continue;
-        const key=String(old.name).trim().toLowerCase()+'|'+String(old.email||'').trim().toLowerCase();
-        if(existingIds.has(old.id)||keys.has(key))continue;
-        existingIds.add(old.id);keys.add(key);
-        const historical=state.activities.filter(a=>a.recordId===old.id).map(a=>({kind:a.kind,at:a.at,summary:a.summary,snapshot:a.snapshot,meta:a.meta}));
-        records.push({
-          id:String(old.id).slice(0,150),owner_id,name:old.name,industry:old.industry||'',location:old.location||'',
-          person:old.person||'',email:old.email||'',contact_verified:old.verification==='official-site'&&old.contactVerified==='official',verified_at:old.verification==='official-site'&&old.contactVerified==='official'?new Date().toISOString():null,website:old.website||'',source_url:old.sourceUrl||'',
-          contact_source:old.contactSource||'',pain_evidence_url:old.painEvidenceUrl||'',offer_module:old.offerModule||'',
-          pain_hypothesis:old.painHypothesis||'',angle:old.angle||'',channel:old.channel||'Email',
-          stage:old.optedOut?'Do not contact':old.stage||'Researched',
-          subject:old.subject||'',draft:old.draft||'',cta:'',
-          notes:(old.notes||'')+(historical.some(a=>a.kind==='sent')?'\nLegacy sent/open events require Gmail verification; not counted as verified sends.':''),
-          opted_out:!!old.optedOut,
-          original_record:{...old,legacyActivities:historical},
-          created_at:old.createdAt||new Date().toISOString(),updated_at:new Date().toISOString()
-        });
-      }
-      let count=0;
-      for(let i=0;i<records.length;i+=25){
-        const {error}=await client.from('outreach_crm_prospects').insert(records.slice(i,i+25));
-        if(error)throw Error('After '+count+' records: '+error.message);
-        count+=Math.min(25,records.length-i);
-      }
-
-      // Preserve up to three previous outreach attempts as pending Gmail verification.
-      // Open Draft historically counted as sent; never trust it without Gmail Sent evidence.
-      const checkable=new Map((known||[]).map(r=>[r.id,r.id]));
-      for(const rec of records)checkable.set(rec.id,rec.id);
-      const attempts=[];
-      let suppressed=0;
-      for(const old of state.records.filter(r=>r.type==='Business'&&r.id&&r.name)){
-        const key=String(old.name).trim().toLowerCase()+'|'+String(old.email||'').trim().toLowerCase();
-        const originalMatch=(known||[]).find(x=>(x.name||'').trim().toLowerCase()+'|'+(x.email||'').trim().toLowerCase()===key);
-        const target=checkable.get(old.id)||originalMatch?.id;
-        if(!target)continue;
-        if(old.optedOut){
-          const {error}=await client.from('outreach_crm_prospects').update({opted_out:true,stage:'Do not contact'}).eq('id',target);
-          if(error)throw error;
-          suppressed++;
-        }
-        const sends=state.activities.filter(a=>a.recordId===old.id&&a.kind==='sent'&&a.at).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)).slice(0,3);
-        sends.forEach((a,step)=>attempts.push({
-          owner_id,prospect_id:target,sequence_step:step,
-          subject:String(a.meta?.subject||old.subject||'Historical outreach').slice(0,200),
-          body:String(a.snapshot||old.draft||'Historical message, verify in Gmail').slice(0,9000),
-          cta:String(a.meta?.cta||'').slice(0,500),
-          status:'planned',drafted_at:a.at,created_at:a.at
-        }));
-      }
-      for(let i=0;i<attempts.length;i+=30){
-        const {error}=await client.from('outreach_crm_messages').upsert(attempts.slice(i,i+30),{onConflict:'owner_id,prospect_id,sequence_step',ignoreDuplicates:true});
-        if(error)throw Error('Historical attempts import: '+error.message);
-      }
-
-      notify('Imported '+count+' new business records, preserved '+attempts.length+' historical outreach attempts as unverified, and applied '+suppressed+' suppression(s). Encrypted vault unchanged.');
-      window.open('/oakrivet/outreach/','_blank','noopener,noreferrer');
-    }catch(error){notify('CRM migration: '+error.message);}
-  }
   window.LeviOutreachTrackedEmails=()=>state?[...new Set(state.records.filter(r=>r.email&&isSent(r)).map(r=>r.email))]:[];
   setAuthMode();
   autoUnlockTrustedBrowser();
