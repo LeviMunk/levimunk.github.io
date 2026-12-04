@@ -1565,7 +1565,7 @@ async function saveStrategy(e){
         const historical=state.activities.filter(a=>a.recordId===old.id).map(a=>({kind:a.kind,at:a.at,summary:a.summary,snapshot:a.snapshot,meta:a.meta}));
         records.push({
           id:String(old.id).slice(0,150),owner_id,name:old.name,industry:old.industry||'',location:old.location||'',
-          person:old.person||'',email:old.email||'',website:old.website||'',source_url:old.sourceUrl||'',
+          person:old.person||'',email:old.email||'',contact_verified:old.verification==='official-site'&&old.contactVerified==='official',verified_at:old.verification==='official-site'&&old.contactVerified==='official'?new Date().toISOString():null,website:old.website||'',source_url:old.sourceUrl||'',
           contact_source:old.contactSource||'',pain_evidence_url:old.painEvidenceUrl||'',offer_module:old.offerModule||'',
           pain_hypothesis:old.painHypothesis||'',angle:old.angle||'',channel:old.channel||'Email',
           stage:old.optedOut?'Do not contact':old.stage||'Researched',
