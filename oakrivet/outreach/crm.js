@@ -180,8 +180,14 @@ function followupCopy(r,step){
 function richOutreachHtml(message,signature){
  const encode=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
  const paragraphs=String(message).split(/\n\s*\n/).filter(Boolean).map(p=>'<p style="margin:0 0 14px">'+encode(p).replace(/\n/g,'<br>')+'</p>').join('');
+ const parts=String(signature).trim().split('\n');
+ const thanks=parts.shift()||'Thanks,';
+ while(parts.length&&!parts[0].trim())parts.shift();
+ const name=parts.shift()||'Levi Van Stappen';
+ const details=parts.join('\n').trim();
  return '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#202124">'+paragraphs+
- '<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.4;font-style:italic;color:#5f6368;margin-top:18px">'+encode(signature).replace(/\n/g,'<br>')+'</div></div>';
+ '<div style="font-size:14px;line-height:1.5;font-style:normal;color:#202124;margin-top:16px">'+encode(thanks)+'<br><br>'+encode(name)+'</div>'+
+ '<div style="font-size:11px;line-height:1.4;font-style:italic;color:#5f6368;margin-top:4px">'+encode(details).replace(/\n/g,'<br>')+'</div></div>';
 }
 
 async function makeDraft(id){
