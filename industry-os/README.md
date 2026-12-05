@@ -1,6 +1,12 @@
-# Industry OS | Remote working guide
+# Oak & Rivet Solution Library | Working guide
 
 This workspace lives in GitHub. You do not need the home ThinkCentre to edit HTML, CSS, JavaScript, research notes, or project plans.
+
+## Consolidated operating model (approved December 2026)
+
+Oak & Rivet is the sole consulting brand. AtlasOS, MunkOS, Industry OS and HAVEN are legacy development identities, not separate commercial offers. Discover identifies needs and recommends improvements independently; Construct draws on the library to implement scoped solutions; Onwards provides agreed ongoing support. The library is a public, fictional-data demonstration environment, not the private consulting OS.
+
+Canonical project decisions: [Oak & Rivet Project Bible](https://docs.google.com/document/d/1RJYfHndGOXukuQUQt2eS2Pu7uH-EFdBZrSWloSd3YG8/edit). Earlier blueprints remain historical references. Preserve existing app routes, storage keys and script contracts until compatibility tests pass. No real customer records or secrets belong in the public repository.
 
 ## Start here (any browser)
 
@@ -12,12 +18,12 @@ The public route has NOT been verified. If it returns 404, do not assume the sou
 
 ## Prototypes
 
-- Real Estate OS: `real-estate-os/index.html`
-- HVAC OS: `hvac-os/index.html`
-- Plumbing OS: `plumbing-os/index.html`
-- Landscaping OS: `landscaping-os/index.html`
-- Cleaning OS: `cleaning-os/index.html`
-- Contractor OS: `contractor-os/index.html`
+- Real Estate Business Systems: `real-estate-os/index.html`
+- HVAC Business Systems: `hvac-os/index.html`
+- Plumbing Business Systems: `plumbing-os/index.html`
+- Landscaping Business Systems: `landscaping-os/index.html`
+- Cleaning Business Systems: `cleaning-os/index.html`
+- Contractor Business Systems: `contractor-os/index.html`
 
 All numbers are synthetic demonstration data. No MLS, CRM, field-service or payment APIs are connected.
 
