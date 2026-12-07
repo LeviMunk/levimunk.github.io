@@ -12,7 +12,7 @@ let user=null,records=[],messages=[],events=[],suppressions=[],filter='all',sele
 let busy=false, settingsRecord={signature:'',first_followup_business_days:4,final_followup_business_days:7,auto_create_followup_drafts:false};
 const footerKey='levios.crm.signature.v1';
 const notify=(message,err=false)=>{$('notice').textContent=message;$('notice').className=err?'notice error':'notice';$('notice').hidden=false;};
-const ensure=(res)=>{if(res.error)throw res.error;return res.data;};
+const ensure=(res)=>{if(!res)throw Error('Missing database response. Reload and try again.');if(res.error)throw res.error;return res.data;};
 function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||'');}
 function protectedWisconsin(location){
  const loc=String(location||"");
@@ -119,7 +119,8 @@ async function refresh(){
   server.from('outreach_crm_prospects').select('*').order('updated_at',{ascending:false}).limit(2000),
   server.from('outreach_crm_messages').select('*').order('created_at',{ascending:false}).limit(3000),
   server.from('outreach_crm_events').select('*').order('occurred_at',{ascending:false}).limit(3000),
-  server.from('outreach_crm_settings').select('*').eq('owner_id',user.id).maybeSingle()
+  server.from('outreach_crm_settings').select('*').eq('owner_id',user.id).maybeSingle(),
+  server.from('outreach_crm_suppression').select('*').eq('owner_id',user.id)
  ]);
  records=ensure(a);messages=ensure(b);events=ensure(c);settingsRecord=ensure(d)||settingsRecord;suppressions=ensure(e);
  shell();
