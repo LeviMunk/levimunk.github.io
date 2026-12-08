@@ -1,249 +1,467 @@
 {
   "id": "root",
-  "title": "Wienerbrødsdej",
-  "notes": "Master laminated dough",
+  "title": "Juniper Stag Pastry Atlas",
+  "notes": "Three independent master dough families. Danish planner remains separate from experimental Swedish and French recipes.",
   "link": "",
   "photo": "",
   "children": [
     {
-      "id": "cin",
-      "title": "Cinnamon remonce",
-      "notes": "",
-      "link": "",
-      "photo": "",
+      "id": "md-danish",
+      "title": "Danish · Wienerbrødsdej v1.1",
+      "kind": "dough",
+      "notes": "Master laminated dough",
       "children": [
         {
-          "id": "log",
-          "title": "Roll into a log",
+          "id": "cin",
+          "title": "Cinnamon remonce",
           "notes": "",
           "link": "",
           "photo": "",
           "children": [
             {
-              "id": "snegle",
-              "title": "Kanelsnegles",
-              "notes": "slice fully → proof → bake\nReference image (spiral example; recipe uses enriched dough): https://skandibaking.com/kanelsnegle-danish-cinnamon-buns/",
-              "link": "https://skandibaking.com/kanelsnegle-danish-cinnamon-buns/",
-              "photo": "https://skandibaking.com/wp-content/uploads/2020/09/cinnamon-rolls-kanelsnegle-14.jpg",
-              "children": [],
-              "edgeLabel": "Full cuts"
-            },
-            {
-              "id": "stang",
-              "title": "Kanelstang",
-              "notes": "snip attached slices, alternate sides (trial)\nReference image (related cinnamon length; shaping may differ): https://skandibaking.com/kanelstang-cinnamon-danish/",
-              "link": "https://skandibaking.com/kanelstang-cinnamon-danish/",
-              "photo": "https://i0.wp.com/skandibaking.com/wp-content/uploads/2021/06/DSC_0073.jpg?fit=1200%2C1678&ssl=1",
-              "children": [],
-              "edgeLabel": "¾ cuts / alternate left & right"
-            },
-            {
-              "id": "kanelkrans",
-              "title": "Kanelkrans (cinnamon wreath)",
-              "kind": "pastry",
-              "recipeFill": "cin",
-              "edgeLabel": "Join ends → partial cuts → fan",
-              "notes": "Use the same cinnamon-filled rolled log. Join and seal ends into a ring before making angled partial scissor cuts, leaving the base connected. Fan the sections around the wreath; proof and bake. Trial shaping; yield and bake time not established.",
-              "recipeMethod": "Join and seal the ends of the cinnamon-filled log into a ring.\nMake angled partial scissor cuts without cutting through the base; fan sections around the ring.\nProof until puffy; egg wash and bake. Record timing and yield.",
-              "recipeUnit": "loaves",
+              "id": "log",
+              "title": "Roll into a log",
+              "notes": "",
               "link": "",
               "photo": "",
-              "children": []
+              "children": [
+                {
+                  "id": "snegle",
+                  "title": "Kanelsnegles",
+                  "notes": "slice fully → proof → bake\nReference image (spiral example; recipe uses enriched dough): https://skandibaking.com/kanelsnegle-danish-cinnamon-buns/",
+                  "link": "https://skandibaking.com/kanelsnegle-danish-cinnamon-buns/",
+                  "photo": "https://skandibaking.com/wp-content/uploads/2020/09/cinnamon-rolls-kanelsnegle-14.jpg",
+                  "children": [],
+                  "edgeLabel": "Full cuts"
+                },
+                {
+                  "id": "stang",
+                  "title": "Kanelstang",
+                  "notes": "snip attached slices, alternate sides (trial)\nReference image (related cinnamon length; shaping may differ): https://skandibaking.com/kanelstang-cinnamon-danish/",
+                  "link": "https://skandibaking.com/kanelstang-cinnamon-danish/",
+                  "photo": "https://i0.wp.com/skandibaking.com/wp-content/uploads/2021/06/DSC_0073.jpg?fit=1200%2C1678&ssl=1",
+                  "children": [],
+                  "edgeLabel": "¾ cuts / alternate left & right"
+                },
+                {
+                  "id": "kanelkrans",
+                  "title": "Kanelkrans (cinnamon wreath)",
+                  "kind": "pastry",
+                  "recipeFill": "cin",
+                  "edgeLabel": "Join ends → partial cuts → fan",
+                  "notes": "Use the same cinnamon-filled rolled log. Join and seal ends into a ring before making angled partial scissor cuts, leaving the base connected. Fan the sections around the wreath; proof and bake. Trial shaping; yield and bake time not established.",
+                  "recipeMethod": "Join and seal the ends of the cinnamon-filled log into a ring.\nMake angled partial scissor cuts without cutting through the base; fan sections around the ring.\nProof until puffy; egg wash and bake. Record timing and yield.",
+                  "recipeUnit": "loaves",
+                  "link": "",
+                  "photo": "",
+                  "children": []
+                }
+              ],
+              "edgeLabel": "Spread and roll"
+            },
+            {
+              "id": "strip",
+              "title": "Fill, fold, gently roll, cut strips",
+              "notes": "Yes These are laminated Danish adaptations, not traditional Swedish enriched-dough recipes.",
+              "link": "",
+              "photo": "",
+              "children": [
+                {
+                  "id": "three",
+                  "title": "Three-strand braid",
+                  "notes": "coil into bun\nReference image (braiding step): https://diyjoy.com/homemade-braided-cinnamon-buns-recipe/",
+                  "link": "https://www.youtube.com/shorts/R-M-5TOE--k",
+                  "photo": "https://sp-ao.shortpixel.ai/client/to_webp%2Cq_glossy%2Cret_img%2Cw_700%2Ch_700/https%3A/diyjoy.com/wp-content/uploads/2020/11/buns-2.jpg",
+                  "children": [],
+                  "edgeLabel": "Split 3 strands, braid, coil"
+                },
+                {
+                  "id": "band",
+                  "title": "Banded spirals",
+                  "notes": "technique to verify\nReference image (shared video thumbnail, may show multiple shapes): https://www.youtube.com/shorts/U4NGMxnl_eQ",
+                  "link": "https://www.youtube.com/shorts/U4NGMxnl_eQ",
+                  "photo": "https://i.ytimg.com/vi/U4NGMxnl_eQ/hqdefault.jpg",
+                  "children": [],
+                  "edgeLabel": "Coil + wrap (to verify)"
+                },
+                {
+                  "id": "rose",
+                  "title": "Rosette",
+                  "notes": "technique to verify\nReference image (shared video thumbnail, may show multiple shapes): https://www.youtube.com/shorts/U4NGMxnl_eQ",
+                  "link": "https://www.youtube.com/shorts/U4NGMxnl_eQ",
+                  "photo": "https://i.ytimg.com/vi/U4NGMxnl_eQ/hqdefault.jpg",
+                  "children": [],
+                  "edgeLabel": "Rosette shape (to verify)"
+                },
+                {
+                  "id": "woven",
+                  "title": "Woven knot",
+                  "notes": "technique to verify\nReference image (related knot appearance, not exact technique): https://meyers.dk/nyheder/bagning/kanelbollens-dag/",
+                  "link": "https://meyers.dk/nyheder/bagning/kanelbollens-dag/",
+                  "photo": "https://meyers.dk/media/12506/kanelsnurre_proces_close_up.jpg?anchor=center&mode=crop&quality=80&rnd=132143144170000000&width=610",
+                  "children": [],
+                  "edgeLabel": "Interlace (to verify)"
+                },
+                {
+                  "id": "finger",
+                  "title": "Two-finger twist",
+                  "notes": "Reference image (hand-wrapped shaping sequence): https://bo-bedre.no/mat/dessert/kanelsnurrer-laer-teknikken",
+                  "link": "https://bo-bedre.no/mat/dessert/kanelsnurrer-laer-teknikken",
+                  "photo": "https://images-bonnier.imgix.net/files/bob/production/2018/05/29144845/s139bob1411-jpg?auto=compress%2Cformat&w=1024",
+                  "children": [],
+                  "edgeLabel": "Twist, wrap around fingers"
+                },
+                {
+                  "id": "twist",
+                  "title": "Two-strand twist",
+                  "notes": "Reference image (two-strand shaping): https://www.einfachkochen.de/rezepte/kanelbullar-die-leckersten-schwedischen-zimtschnecken",
+                  "link": "https://www.einfachkochen.de/rezepte/kanelbullar-die-leckersten-schwedischen-zimtschnecken",
+                  "photo": "https://www.einfachkochen.de/sites/einfachkochen.de/files/2024-06/2024_kanelbullar_step2.jpg",
+                  "children": [],
+                  "edgeLabel": "Split 2 strands, twist & coil"
+                },
+                {
+                  "id": "babka",
+                  "title": "Mini babka knot",
+                  "notes": "Reference image (mini babka shape example with chocolate filling): https://picnic.app/de/rezepte/6800e435242a8c398780c5fe/mini-nutella-babka",
+                  "link": "https://picnic.app/de/rezepte/6800e435242a8c398780c5fe/mini-nutella-babka",
+                  "photo": "https://storefront-prod.de.picnicinternational.com/static/images/recipes/e720349759c157ccedc6f87bc7cc4631d318ee1c02b1e00253dedce437947813/filled-600x600.webp",
+                  "children": [],
+                  "edgeLabel": "Split log, twist exposed layers"
+                }
+              ],
+              "edgeLabel": "Fill, fold and slice"
+            },
+            {
+              "id": "finish",
+              "title": "Finish: egg wash + Swedish pearl sugar; or icing",
+              "notes": "",
+              "link": "",
+              "photo": "",
+              "children": [],
+              "edgeLabel": "Egg wash / pearl sugar or icing"
             }
           ],
-          "edgeLabel": "Spread and roll"
+          "edgeLabel": "Cinnamon filling"
         },
         {
-          "id": "strip",
-          "title": "Fill, fold, gently roll, cut strips",
-          "notes": "Yes",
+          "id": "jam",
+          "title": "Marzipan remonce + jam",
+          "notes": "",
           "link": "",
           "photo": "",
           "children": [
             {
-              "id": "three",
-              "title": "Three-strand braid",
-              "notes": "coil into bun\nReference image (braiding step): https://diyjoy.com/homemade-braided-cinnamon-buns-recipe/",
-              "link": "https://www.youtube.com/shorts/R-M-5TOE--k",
-              "photo": "https://sp-ao.shortpixel.ai/client/to_webp%2Cq_glossy%2Cret_img%2Cw_700%2Ch_700/https%3A/diyjoy.com/wp-content/uploads/2020/11/buns-2.jpg",
+              "id": "spandauer",
+              "title": "Spandauer",
+              "notes": "squares, fold corners, proof, add jam; no custard\nReference image (jam pastry example): https://www.konditor-bager.dk/haarby/wienerbrod-stykker/1917-spandauer-m-syltetoj-5711129000493.html",
+              "link": "https://www.konditor-bager.dk/haarby/wienerbrod-stykker/1917-spandauer-m-syltetoj-5711129000493.html",
+              "photo": "https://www.konditor-bager.dk/haarby/2299-large_default/spandauer-m-syltetoj.jpg",
               "children": [],
-              "edgeLabel": "Split 3 strands, braid, coil"
+              "edgeLabel": "Squares, fold corners, add jam"
             },
             {
-              "id": "band",
-              "title": "Banded spirals",
-              "notes": "technique to verify\nReference image (shared video thumbnail, may show multiple shapes): https://www.youtube.com/shorts/U4NGMxnl_eQ",
-              "link": "https://www.youtube.com/shorts/U4NGMxnl_eQ",
-              "photo": "https://i.ytimg.com/vi/U4NGMxnl_eQ/hqdefault.jpg",
+              "id": "eight",
+              "title": "Wieneråttor",
+              "notes": "figure-eight, jam-only adaptation",
+              "link": "",
+              "photo": "",
               "children": [],
-              "edgeLabel": "Coil + wrap (to verify)"
+              "edgeLabel": "Twist ribbon into figure eight"
+            }
+          ],
+          "edgeLabel": "Marzipan + jam"
+        },
+        {
+          "id": "choc",
+          "title": "Chocolate remonce (planned)",
+          "notes": "",
+          "link": "",
+          "photo": "",
+          "children": [
+            {
+              "id": "chocs",
+              "title": "Chocolate spiral",
+              "notes": "Reference image (chocolate spiral): https://skandibaking.com/chokoladesnegle-chocolate-snails-with-danish-pastry-dough/",
+              "link": "https://skandibaking.com/chokoladesnegle-chocolate-snails-with-danish-pastry-dough/",
+              "photo": "https://i0.wp.com/skandibaking.com/wp-content/uploads/2021/03/DSC_0664-e1615159592463.jpg?resize=1440%2C1134&ssl=1",
+              "children": [],
+              "edgeLabel": "Roll log, slice fully"
             },
             {
-              "id": "rose",
-              "title": "Rosette",
-              "notes": "technique to verify\nReference image (shared video thumbnail, may show multiple shapes): https://www.youtube.com/shorts/U4NGMxnl_eQ",
-              "link": "https://www.youtube.com/shorts/U4NGMxnl_eQ",
-              "photo": "https://i.ytimg.com/vi/U4NGMxnl_eQ/hqdefault.jpg",
-              "children": [],
-              "edgeLabel": "Rosette shape (to verify)"
-            },
-            {
-              "id": "woven",
-              "title": "Woven knot",
-              "notes": "technique to verify\nReference image (related knot appearance, not exact technique): https://meyers.dk/nyheder/bagning/kanelbollens-dag/",
-              "link": "https://meyers.dk/nyheder/bagning/kanelbollens-dag/",
-              "photo": "https://meyers.dk/media/12506/kanelsnurre_proces_close_up.jpg?anchor=center&mode=crop&quality=80&rnd=132143144170000000&width=610",
-              "children": [],
-              "edgeLabel": "Interlace (to verify)"
-            },
-            {
-              "id": "finger",
-              "title": "Two-finger twist",
-              "notes": "Reference image (hand-wrapped shaping sequence): https://bo-bedre.no/mat/dessert/kanelsnurrer-laer-teknikken",
-              "link": "https://bo-bedre.no/mat/dessert/kanelsnurrer-laer-teknikken",
-              "photo": "https://images-bonnier.imgix.net/files/bob/production/2018/05/29144845/s139bob1411-jpg?auto=compress%2Cformat&w=1024",
-              "children": [],
-              "edgeLabel": "Twist, wrap around fingers"
-            },
-            {
-              "id": "twist",
-              "title": "Two-strand twist",
-              "notes": "Reference image (two-strand shaping): https://www.einfachkochen.de/rezepte/kanelbullar-die-leckersten-schwedischen-zimtschnecken",
-              "link": "https://www.einfachkochen.de/rezepte/kanelbullar-die-leckersten-schwedischen-zimtschnecken",
-              "photo": "https://www.einfachkochen.de/sites/einfachkochen.de/files/2024-06/2024_kanelbullar_step2.jpg",
-              "children": [],
-              "edgeLabel": "Split 2 strands, twist & coil"
-            },
-            {
-              "id": "babka",
-              "title": "Mini babka knot",
-              "notes": "Reference image (mini babka shape example with chocolate filling): https://picnic.app/de/rezepte/6800e435242a8c398780c5fe/mini-nutella-babka",
+              "id": "chock",
+              "title": "Chocolate knots",
+              "notes": "Reference image (chocolate knot reference): https://picnic.app/de/rezepte/6800e435242a8c398780c5fe/mini-nutella-babka",
               "link": "https://picnic.app/de/rezepte/6800e435242a8c398780c5fe/mini-nutella-babka",
               "photo": "https://storefront-prod.de.picnicinternational.com/static/images/recipes/e720349759c157ccedc6f87bc7cc4631d318ee1c02b1e00253dedce437947813/filled-600x600.webp",
               "children": [],
-              "edgeLabel": "Split log, twist exposed layers"
+              "edgeLabel": "Fold strips, shape knots"
             }
           ],
-          "edgeLabel": "Fill, fold and slice"
+          "edgeLabel": "Chocolate filling"
         },
         {
-          "id": "cross",
-          "title": "Cross-strip braid",
-          "notes": "Kanellängd adaptation (trial)\nReference image (cross-strip braid process): https://sopiva-hokuou.com/?mode=f129",
-          "link": "https://sopiva-hokuou.com/?mode=f129",
-          "photo": "https://ditt-datt.heteml.net/sopiva-hokuou.com/images/Hokuo-Food/Cinnamonroll/Kanellangd-howto07.png",
-          "children": [],
-          "edgeLabel": "Cut sides, overlap strips"
-        },
-        {
-          "id": "finish",
-          "title": "Finish: egg wash + Swedish pearl sugar; or icing",
-          "notes": "",
+          "id": "almond",
+          "title": "Marzipan remonce (no jam)",
+          "kind": "filling",
+          "notes": "Butter, sugar and almond paste; existing white remonce ratio. No cinnamon or jam.",
           "link": "",
           "photo": "",
-          "children": [],
-          "edgeLabel": "Egg wash / pearl sugar or icing"
-        }
-      ],
-      "edgeLabel": "Cinnamon filling"
-    },
-    {
-      "id": "jam",
-      "title": "Marzipan remonce + jam",
-      "notes": "",
-      "link": "",
-      "photo": "",
-      "children": [
-        {
-          "id": "spandauer",
-          "title": "Spandauer",
-          "notes": "squares, fold corners, proof, add jam; no custard\nReference image (jam pastry example): https://www.konditor-bager.dk/haarby/wienerbrod-stykker/1917-spandauer-m-syltetoj-5711129000493.html",
-          "link": "https://www.konditor-bager.dk/haarby/wienerbrod-stykker/1917-spandauer-m-syltetoj-5711129000493.html",
-          "photo": "https://www.konditor-bager.dk/haarby/2299-large_default/spandauer-m-syltetoj.jpg",
-          "children": [],
-          "edgeLabel": "Squares, fold corners, add jam"
+          "children": [
+            {
+              "id": "tebirkes",
+              "title": "Tebirkes / Københavnerbirkes",
+              "kind": "pastry",
+              "recipeFill": "almond",
+              "edgeLabel": "Fold thirds → cut rectangles",
+              "notes": "Same master Wienerbrødsdej. Marzipan remonce only. Fold lengthwise in thirds, cut 5–6 cm portions, egg wash tops, dip gently into blue poppy seeds, place seam down, proof and bake. Initial trial: check proof at 45–60 min; 400°F, check at 15 min, approximately 15–20 min. Poppy seeds to coat; measure actual amount and yield. Not yet tested.\nReference photograph: HuskDesserten (linked source).",
+              "link": "https://huskdesserten.dk/en/cold-rise-tebirkes/",
+              "photo": "https://i0.wp.com/huskdesserten.dk/wp-content/uploads/2021/03/Thebirkes-1.jpg?fit=1828%2C1828&ssl=1",
+              "children": []
+            }
+          ]
         },
         {
-          "id": "eight",
-          "title": "Wieneråttor",
-          "notes": "figure-eight, jam-only adaptation",
+          "id": "sweet",
+          "title": "Butter-sugar remonce",
+          "kind": "filling",
+          "notes": "Plain softened butter and sugar. Ratio pending first trial.",
           "link": "",
           "photo": "",
-          "children": [],
-          "edgeLabel": "Twist ribbon into figure eight"
+          "children": [
+            {
+              "id": "frosnapper",
+              "title": "Frøsnapper",
+              "kind": "pastry",
+              "recipeFill": "sweet",
+              "edgeLabel": "Fold → wide cuts → seeds → twist twice",
+              "notes": "Observed shaping: fold dough around butter-sugar filling, cut broad rectangles, egg wash, coat top with blue poppy seeds and scatter sesame seeds, gently twist approximately twice, proof and bake. Filling ratio, topping quantities, yield and bake timing untested.\nReference photograph: KonditorBager Kastrup (linked source).",
+              "link": "https://www.konditor-bager.dk/kastrup/wienerbrod-stykker/3370-frosnapper-5711129000646.html",
+              "photo": "https://www.konditor-bager.dk/kastrup/1719-large_default/frosnapper.jpg",
+              "children": []
+            }
+          ]
         }
       ],
-      "edgeLabel": "Marzipan + jam"
+      "progress": "Refining",
+      "link": "",
+      "photo": ""
     },
     {
-      "id": "choc",
-      "title": "Chocolate remonce (planned)",
-      "notes": "",
-      "link": "",
-      "photo": "",
+      "id": "md-swedish",
+      "title": "Swedish · Vetebrödsdeg v1.0",
+      "kind": "dough",
+      "notes": "Experimental non-laminated enriched dough. Master formula in recipe book.",
       "children": [
         {
-          "id": "chocs",
-          "title": "Chocolate spiral",
-          "notes": "Reference image (chocolate spiral): https://skandibaking.com/chokoladesnegle-chocolate-snails-with-danish-pastry-dough/",
-          "link": "https://skandibaking.com/chokoladesnegle-chocolate-snails-with-danish-pastry-dough/",
-          "photo": "https://i0.wp.com/skandibaking.com/wp-content/uploads/2021/03/DSC_0664-e1615159592463.jpg?resize=1440%2C1134&ssl=1",
-          "children": [],
-          "edgeLabel": "Roll log, slice fully"
+          "id": "sw-card",
+          "title": "Cardamom filling",
+          "kind": "filling",
+          "notes": "Experimental filling; 100 g butter, 80 g sugar, 6 g cardamom, 1 g salt.",
+          "children": [
+            {
+              "id": "sw-knots",
+              "title": "Kardemummabullar",
+              "kind": "pastry",
+              "notes": "First validation bake; two-finger knots, syrup after baking; egg wash optional.",
+              "children": [],
+              "progress": "Researching",
+              "link": "",
+              "photo": ""
+            },
+            {
+              "id": "sw-wreath",
+              "title": "Kardemummakrans",
+              "kind": "pastry",
+              "notes": "Cardamom wreath.",
+              "children": [],
+              "progress": "Researching",
+              "link": "",
+              "photo": ""
+            }
+          ],
+          "progress": "Researching",
+          "link": "",
+          "photo": ""
         },
         {
-          "id": "chock",
-          "title": "Chocolate knots",
-          "notes": "Reference image (chocolate knot reference): https://picnic.app/de/rezepte/6800e435242a8c398780c5fe/mini-nutella-babka",
-          "link": "https://picnic.app/de/rezepte/6800e435242a8c398780c5fe/mini-nutella-babka",
-          "photo": "https://storefront-prod.de.picnicinternational.com/static/images/recipes/e720349759c157ccedc6f87bc7cc4631d318ee1c02b1e00253dedce437947813/filled-600x600.webp",
-          "children": [],
-          "edgeLabel": "Fold strips, shape knots"
+          "id": "sw-cin",
+          "title": "Cinnamon filling",
+          "kind": "filling",
+          "notes": "Swedish enriched dough filling; calibrate quantity.",
+          "children": [
+            {
+              "id": "sw-buns",
+              "title": "Kanelbullar",
+              "kind": "pastry",
+              "notes": "Traditional Swedish cinnamon buns.",
+              "children": [],
+              "progress": "Researching",
+              "link": "",
+              "photo": ""
+            },
+            {
+              "id": "sw-length",
+              "title": "Kanellängd",
+              "kind": "pastry",
+              "notes": "Cinnamon loaf or braid.",
+              "children": [
+                {
+                  "id": "cross",
+                  "title": "Cross-strip braid",
+                  "notes": "Kanellängd adaptation (trial)\nReference image (cross-strip braid process): https://sopiva-hokuou.com/?mode=f129 Swedish-style braid; previously listed as a Danish adaptation. Retain original reference and use Swedish dough for the traditional-style version.",
+                  "link": "https://sopiva-hokuou.com/?mode=f129",
+                  "photo": "https://ditt-datt.heteml.net/sopiva-hokuou.com/images/Hokuo-Food/Cinnamonroll/Kanellangd-howto07.png",
+                  "children": [],
+                  "edgeLabel": "Cut sides, overlap strips"
+                }
+              ],
+              "progress": "Researching",
+              "link": "",
+              "photo": ""
+            },
+            {
+              "id": "sw-butterkaka",
+              "title": "Butterkaka",
+              "kind": "pastry",
+              "notes": "Pull-apart bun arrangement.",
+              "children": [],
+              "progress": "Researching",
+              "link": "",
+              "photo": ""
+            }
+          ],
+          "progress": "Researching",
+          "link": "",
+          "photo": ""
+        },
+        {
+          "id": "sw-van",
+          "title": "Vanilla filling",
+          "kind": "filling",
+          "notes": "Research filling and shaping.",
+          "children": [
+            {
+              "id": "sw-vanbun",
+              "title": "Vaniljbullar",
+              "kind": "pastry",
+              "notes": "Vanilla buns.",
+              "children": [],
+              "progress": "Researching",
+              "link": "",
+              "photo": ""
+            },
+            {
+              "id": "sw-sol",
+              "title": "Solbullar",
+              "kind": "pastry",
+              "notes": "Custard buns.",
+              "children": [],
+              "progress": "Researching",
+              "link": "",
+              "photo": ""
+            }
+          ],
+          "progress": "Researching",
+          "link": "",
+          "photo": ""
+        },
+        {
+          "id": "sw-derivatives",
+          "title": "Specialized dough derivatives",
+          "kind": "technique",
+          "notes": "Require formula adaptations.",
+          "children": [
+            {
+              "id": "sw-semla",
+              "title": "Semlor",
+              "kind": "pastry",
+              "notes": "Specialized cardamom bun.",
+              "children": [],
+              "progress": "Researching",
+              "link": "",
+              "photo": ""
+            },
+            {
+              "id": "sw-lusse",
+              "title": "Lussekatter",
+              "kind": "pastry",
+              "notes": "Saffron dough derivative.",
+              "children": [],
+              "progress": "Researching",
+              "link": "",
+              "photo": ""
+            }
+          ],
+          "progress": "Researching",
+          "link": "",
+          "photo": ""
         }
       ],
-      "edgeLabel": "Chocolate filling"
+      "progress": "To explore",
+      "link": "",
+      "photo": ""
     },
     {
-      "id": "almond",
-      "title": "Marzipan remonce (no jam)",
-      "kind": "filling",
-      "notes": "Butter, sugar and almond paste; existing white remonce ratio. No cinnamon or jam.",
-      "link": "",
-      "photo": "",
+      "id": "md-french",
+      "title": "French · Pâte à croissants v0.1",
+      "kind": "dough",
+      "notes": "Draft formula; research and validate before baking.",
       "children": [
         {
-          "id": "tebirkes",
-          "title": "Tebirkes / Københavnerbirkes",
+          "id": "fr-plain",
+          "title": "Croissants",
           "kind": "pastry",
-          "recipeFill": "almond",
-          "edgeLabel": "Fold thirds → cut rectangles",
-          "notes": "Same master Wienerbrødsdej. Marzipan remonce only. Fold lengthwise in thirds, cut 5–6 cm portions, egg wash tops, dip gently into blue poppy seeds, place seam down, proof and bake. Initial trial: check proof at 45–60 min; 400°F, check at 15 min, approximately 15–20 min. Poppy seeds to coat; measure actual amount and yield. Not yet tested.\nReference photograph: HuskDesserten (linked source).",
-          "link": "https://huskdesserten.dk/en/cold-rise-tebirkes/",
-          "photo": "https://i0.wp.com/huskdesserten.dk/wp-content/uploads/2021/03/Thebirkes-1.jpg?fit=1828%2C1828&ssl=1",
-          "children": []
-        }
-      ]
-    },
-    {
-      "id": "sweet",
-      "title": "Butter-sugar remonce",
-      "kind": "filling",
-      "notes": "Plain softened butter and sugar. Ratio pending first trial.",
-      "link": "",
-      "photo": "",
-      "children": [
+          "notes": "Classic butter croissants.",
+          "children": [],
+          "progress": "Researching",
+          "link": "",
+          "photo": ""
+        },
         {
-          "id": "frosnapper",
-          "title": "Frøsnapper",
+          "id": "fr-choc",
+          "title": "Pain au chocolat",
           "kind": "pastry",
-          "recipeFill": "sweet",
-          "edgeLabel": "Fold → wide cuts → seeds → twist twice",
-          "notes": "Observed shaping: fold dough around butter-sugar filling, cut broad rectangles, egg wash, coat top with blue poppy seeds and scatter sesame seeds, gently twist approximately twice, proof and bake. Filling ratio, topping quantities, yield and bake timing untested.\nReference photograph: KonditorBager Kastrup (linked source).",
-          "link": "https://www.konditor-bager.dk/kastrup/wienerbrod-stykker/3370-frosnapper-5711129000646.html",
-          "photo": "https://www.konditor-bager.dk/kastrup/1719-large_default/frosnapper.jpg",
-          "children": []
+          "notes": "Chocolate batons.",
+          "children": [],
+          "progress": "Researching",
+          "link": "",
+          "photo": ""
+        },
+        {
+          "id": "fr-raisin",
+          "title": "Pain aux raisins",
+          "kind": "pastry",
+          "notes": "Custard and raisin spiral.",
+          "children": [],
+          "progress": "Researching",
+          "link": "",
+          "photo": ""
+        },
+        {
+          "id": "fr-almond",
+          "title": "Croissants aux amandes",
+          "kind": "pastry",
+          "notes": "Twice-baked almond croissants.",
+          "children": [],
+          "progress": "Researching",
+          "link": "",
+          "photo": ""
+        },
+        {
+          "id": "fr-twist",
+          "title": "Croissant twists",
+          "kind": "pastry",
+          "notes": "Modern adaptation.",
+          "children": [],
+          "progress": "Researching",
+          "link": "",
+          "photo": ""
         }
-      ]
+      ],
+      "progress": "Researching",
+      "link": "",
+      "photo": ""
     }
   ],
   "standalone": [
@@ -1058,5 +1276,6 @@
       "ingredients": [],
       "steps": []
     }
-  ]
+  ],
+  "kind": ""
 }
