@@ -939,6 +939,124 @@
       "steps": [],
       "yield": null,
       "unit": "pieces"
+    },
+    {
+      "id": "js-swedish-master-v1",
+      "title": "MD-002 · Swedish Vetebrödsdeg v1.0",
+      "category": "Scandinavian pastries",
+      "status": "Trial",
+      "source": "",
+      "notes": "Untested proposed master dough. 410 g flour reference. Non-laminated. For kardemummabullar, kanelbullar, vaniljbullar, kanellängd, butterkaka, solbullar and wreaths; semlor and saffron buns require adaptations. Use butter only if safely tolerated; oat milk substitution.",
+      "yield": null,
+      "unit": "batch",
+      "ingredients": [
+        [
+          410,
+          "g",
+          "All-purpose flour"
+        ],
+        [
+          65,
+          "g",
+          "Sugar"
+        ],
+        [
+          5,
+          "g",
+          "Salt"
+        ],
+        [
+          6,
+          "g",
+          "Instant yeast"
+        ],
+        [
+          5,
+          "g",
+          "Ground cardamom seeds"
+        ],
+        [
+          245,
+          "g",
+          "Oat milk"
+        ],
+        [
+          80,
+          "g",
+          "Softened butter"
+        ]
+      ],
+      "steps": [
+        "Tare KitchenAid bowl. Add flour, sugar, salt, yeast, cardamom and oat milk to cumulative readings 410, 475, 480, 486, 491 and 736 g.",
+        "Mix with dough hook on speed 2 for 3–4 minutes. Incorporate separately weighed softened butter gradually.",
+        "Knead until smooth and extensible; check periodically. Cover and rest until puffy, initially 45–60 minutes.",
+        "Roll out; rest 10–15 minutes if resistant. Continue with pastry-specific shaping and proofing."
+      ]
+    },
+    {
+      "id": "js-french-master-draft",
+      "title": "MD-003 · French Pâte à croissants v0.1",
+      "category": "French viennoiserie",
+      "status": "Idea",
+      "source": "",
+      "notes": "Proposed comparison formula only, not verified or tested. 410 g flour reference. Croissants, pain au chocolat, pain aux raisins and other compatible variations. Lamination and baking method pending research.",
+      "yield": null,
+      "unit": "batch",
+      "ingredients": [
+        [
+          410,
+          "g",
+          "Flour"
+        ],
+        [
+          40,
+          "g",
+          "Sugar"
+        ],
+        [
+          8,
+          "g",
+          "Salt"
+        ],
+        [
+          6,
+          "g",
+          "Instant yeast"
+        ],
+        [
+          120,
+          "g",
+          "Water"
+        ],
+        [
+          100,
+          "g",
+          "Oat milk"
+        ],
+        [
+          25,
+          "g",
+          "Butter in dough"
+        ],
+        [
+          200,
+          "g",
+          "Lamination butter"
+        ]
+      ],
+      "steps": []
+    },
+    {
+      "id": "js-master-dough-comparison",
+      "title": "Master dough families — development notes",
+      "category": "Scandinavian pastries",
+      "status": "Reference",
+      "source": "",
+      "notes": "MD-001 Danish Wienerbrødsdej v1.1: tested/refining; flour 410 g, sugar 32 g, salt 4.5 g, instant yeast 5.5 g, water 160 g, whole egg 73 g, lamination butter 227 g; total 912 g. Preserve existing recipe. MD-002 Swedish v1.0: untested, 816 g total. MD-003 French v0.1: proposed, 909 g total. All normalized to 410 g flour. Laminated cardamom knots experiment 001: poor extensibility, tight wrapping, minimal elongation, scorched tips, unidentified butter/filling leakage. Next trial: rest before shaping, longer strips, loose wrapping, omit egg wash and test post-bake syrup. Traditional Swedish knots belong to non-laminated enriched dough. Separate dough-aware planner support required before integrating new families into existing Danish tree.",
+      "yield": null,
+      "unit": "batch",
+      "ingredients": [],
+      "steps": []
     }
   ]
 }
