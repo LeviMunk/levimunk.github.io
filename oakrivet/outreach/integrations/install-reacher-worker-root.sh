@@ -6,15 +6,22 @@ set -euo pipefail
 source_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 env_file=/etc/oakrivet-reacher-worker.env
 password_file=/etc/oakrivet-reacher-worker.password
+reconfigure=false
+case "${1:-}" in
+  '') ;;
+  --reconfigure) reconfigure=true ;;
+  *) echo "Usage: $0 [--reconfigure]" >&2; exit 2 ;;
+esac
 install -d -o root -g root -m 0755 /opt/oakrivet-reacher-worker
 install -o root -g root -m 0755 "$source_dir/reacher-worker.mjs" /opt/oakrivet-reacher-worker/reacher-worker.mjs
 install -o root -g root -m 0644 "$source_dir/oakrivet-reacher-worker.service" /etc/systemd/system/oakrivet-reacher-worker.service
 install -o root -g root -m 0644 "$source_dir/oakrivet-reacher-worker.timer" /etc/systemd/system/oakrivet-reacher-worker.timer
 
-if [[ ! -e "$env_file" ]]; then
-  read -r -p "Oak & Rivet owner email [levivanstap@gmail.com]: " owner_email
+if [[ ! -e "$env_file" || "$reconfigure" == true ]]; then
+  read -r -p "Supabase account email (press Enter for levivanstap@gmail.com): " owner_email
   owner_email=${owner_email:-levivanstap@gmail.com}
-  read -r -s -p "Supabase password for $owner_email (stored locally, not printed): " owner_password
+  [[ "$owner_email" =~ ^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$ ]] || { echo "That is not an email address; no credential files were changed." >&2; exit 1; }
+  read -r -s -p "Supabase password for $owner_email (not your Gmail password; stored locally, not printed): " owner_password
   printf '\n'
   [[ -n "$owner_password" ]] || { echo "A password is required." >&2; exit 1; }
   publishable_key=$(sed -n "s/^const KEY='\\([^']*\\)';/\\1/p" "$source_dir/../crm.js" | head -n1)

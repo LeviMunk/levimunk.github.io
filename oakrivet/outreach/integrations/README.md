@@ -23,6 +23,10 @@ and creates `/etc/oakrivet-reacher-worker.env` plus
 `/etc/oakrivet-reacher-worker.password` (both mode `0600`, owner `levi`).
 Neither file belongs in Git or is printed by the installer.
 
+If the account details need correcting, rerun the installer with
+`--reconfigure`. It validates the account email before replacing the two
+local credential files.
+
 After an authorized self-mailbox check passes:
 
 ```bash
