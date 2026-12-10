@@ -7,9 +7,9 @@ const base=need('LEVIOS_SUPABASE_URL').replace(/\/+$/,'');
 const key=need('LEVIOS_PUBLISHABLE_KEY');
 const email=need('LEVIOS_EMAIL').trim().toLowerCase();
 const password=(await readFile(need('LEVIOS_PASSWORD_FILE'),'utf8')).trimEnd();
-// Reacher is deliberately bound only to loopback.  The deployed backend exposes
-// the stable v0 endpoint on host port 18080.
-const reacher=new URL(env.REACHER_URL||'http://127.0.0.1:18080/v0/check_email');
+// Reacher is deliberately bound only to loopback. The deployed backend supports
+// v1 on host port 18080, which honors its throttle/concurrency configuration.
+const reacher=new URL(env.REACHER_URL||'http://127.0.0.1:18080/v1/check_email');
 if(reacher.protocol!=='https:'&&!(reacher.protocol==='http:'&&['127.0.0.1','localhost','[::1]'].includes(reacher.hostname)))throw Error('Use local HTTP or HTTPS for Reacher');
 const limit=Math.min(25,Math.max(1,Number(env.REACHER_BATCH_SIZE)||5));
 const auth=await fetch(base+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email,password}),signal:AbortSignal.timeout(20000)});

@@ -26,7 +26,7 @@ if [[ ! -e "$env_file" ]]; then
     "LEVIOS_PUBLISHABLE_KEY=$publishable_key" \
     "LEVIOS_EMAIL=$owner_email" \
     "LEVIOS_PASSWORD_FILE=$password_file" \
-    'REACHER_URL=http://127.0.0.1:18080/v0/check_email' \
+    'REACHER_URL=http://127.0.0.1:18080/v1/check_email' \
     'REACHER_BATCH_SIZE=5' >"$env_file"
   chown levi:levi "$env_file" "$password_file"
   chmod 0600 "$env_file" "$password_file"
