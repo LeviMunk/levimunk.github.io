@@ -1,0 +1,34 @@
+name: ChessOS Stockfish
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: chessos-stockfish
+  cancel-in-progress: false
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CHESSOS_BRIDGE_URL: ${{ secrets.CHESSOS_BRIDGE_URL }}
+      CHESSOS_BRIDGE_TOKEN: ${{ secrets.CHESSOS_BRIDGE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install engine
+        if: env.CHESSOS_BRIDGE_URL != '' && env.CHESSOS_BRIDGE_TOKEN != ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y stockfish
+          python3 -m venv /tmp/chessos-venv
+          /tmp/chessos-venv/bin/pip install chess==1.11.2
+      - name: Analyze completed games
+        if: env.CHESSOS_BRIDGE_URL != '' && env.CHESSOS_BRIDGE_TOKEN != ''
+        run: /tmp/chessos-venv/bin/python scripts/chessos/worker.py
+      - name: Configuration notice
+        if: env.CHESSOS_BRIDGE_URL == '' || env.CHESSOS_BRIDGE_TOKEN == ''
+        run: echo 'ChessOS bridge secrets are not configured.'
