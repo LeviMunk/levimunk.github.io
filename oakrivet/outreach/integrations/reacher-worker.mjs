@@ -7,7 +7,9 @@ const base=need('LEVIOS_SUPABASE_URL').replace(/\/+$/,'');
 const key=need('LEVIOS_PUBLISHABLE_KEY');
 const email=need('LEVIOS_EMAIL').trim().toLowerCase();
 const password=(await readFile(need('LEVIOS_PASSWORD_FILE'),'utf8')).trimEnd();
-const reacher=new URL(env.REACHER_URL||'http://127.0.0.1:8080/v1/check_email');
+// Reacher is deliberately bound only to loopback.  The deployed backend exposes
+// the stable v0 endpoint on host port 18080.
+const reacher=new URL(env.REACHER_URL||'http://127.0.0.1:18080/v0/check_email');
 if(reacher.protocol!=='https:'&&!(reacher.protocol==='http:'&&['127.0.0.1','localhost','[::1]'].includes(reacher.hostname)))throw Error('Use local HTTP or HTTPS for Reacher');
 const limit=Math.min(25,Math.max(1,Number(env.REACHER_BATCH_SIZE)||5));
 const auth=await fetch(base+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email,password}),signal:AbortSignal.timeout(20000)});
@@ -24,9 +26,9 @@ async function rest(table,params,options={}){
 }
 const now=Date.now(), cutoff=new Date(now-30*86400000).toISOString(), retry=new Date(now-86400000).toISOString();
 const blocked=new Set((await rest('outreach_crm_suppression',{select:'email',owner_id:'eq.'+owner,limit:'10000'})).map(r=>r.email.trim().toLowerCase()));
-const candidates=await rest('outreach_crm_prospects',{select:'id,email,location,stage,reacher_status,reacher_checked_at,reacher_checked_email',owner_id:'eq.'+owner,contact_verified:'eq.true',opted_out:'not.is.true',last_reply_at:'is.null',last_sent_at:'is.null',order:'reacher_checked_at.asc.nullsfirst',limit:'2000'});
+const candidates=await rest('outreach_crm_prospects',{select:'id,email,location,source_url,stage,reacher_status,reacher_checked_at,reacher_checked_email',owner_id:'eq.'+owner,contact_verified:'eq.true',opted_out:'not.is.true',last_reply_at:'is.null',last_sent_at:'is.null',order:'reacher_checked_at.asc.nullsfirst',limit:'2000'});
 const protectedWI=s=>/\b(Wisconsin|WI|Appleton|Fox Valley|Fox Cities|Green Bay|Oshkosh|Madison|Milwaukee|Neenah|Menasha|Kaukauna)\b/i.test(s||'');
-const eligible=candidates.filter(r=>r.stage==='Researched'&&!protectedWI(r.location)&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email||'')&&!blocked.has(r.email.trim().toLowerCase())&&(!r.reacher_checked_at||r.reacher_checked_email!==r.email.trim().toLowerCase()||(r.reacher_status==='unknown'?r.reacher_checked_at<retry:r.reacher_checked_at<cutoff))).slice(0,limit);
+const eligible=candidates.filter(r=>r.stage==='Researched'&&!protectedWI(r.location)&&String(r.source_url||'').startsWith('https://')&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email||'')&&!blocked.has(r.email.trim().toLowerCase())&&(!r.reacher_checked_at||r.reacher_checked_email!==r.email.trim().toLowerCase()||(r.reacher_status==='unknown'?r.reacher_checked_at<retry:r.reacher_checked_at<cutoff))).slice(0,limit);
 let completed=0, counts={safe:0,risky:0,invalid:0,unknown:0};
 for(const r of eligible){
  const address=r.email.trim().toLowerCase();

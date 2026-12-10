@@ -1,0 +1,3 @@
+# Local Oak & Rivet Reacher worker credentials
+oakrivet/outreach/integrations/*.env
+oakrivet/outreach/integrations/*.password
