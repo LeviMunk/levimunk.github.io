@@ -1,0 +1,47 @@
+import { chromium } from 'playwright';
+
+const base=process.env.TEST_BASE_URL??'http://127.0.0.1:4173/';
+const browser=await chromium.launch({headless:true});
+const results=[];
+async function checkViewport(width,height){
+ const context=await browser.newContext({viewport:{width,height},isMobile:width<=900,hasTouch:width<=900});
+ const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(new URL('alien-rpg/gm.html',base).href,{waitUntil:'load',timeout:30000});
+ await page.locator('#sceneList .scene').first().waitFor({state:'attached',timeout:10000});
+ const metrics=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
+ if(metrics.scroll>width+1||metrics.body>width+1)throw new Error('Horizontal overflow at '+width+': '+JSON.stringify(metrics));
+ if(width<=900&&!await page.locator('.mobile-nav').isVisible())throw new Error('Mobile navigation missing at '+width);
+ if(width>900&&!await page.locator('.rail').isVisible())throw new Error('Desktop navigation missing at '+width);
+ if(errors.length)throw new Error('Browser errors at '+width+': '+errors.join(' | '));
+ results.push({width,overflow:false,errors:errors.length});
+ await context.close();
+}
+for(const v of [{w:320,h:720},{w:390,h:844},{w:768,h:1024},{w:1024,h:768},{w:1366,h:900}])await checkViewport(v.w,v.h);
+const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(new URL('alien-rpg/gm.html',base).href,{waitUntil:'load',timeout:30000});
+await page.locator('[data-section="sequence"]').first().click();
+const scenes=page.locator('#sceneList .scene');
+if(await scenes.count()!==14)throw new Error('Expected 14 scenario scenes, found '+await scenes.count());
+await scenes.filter({has:page.getByRole('heading',{name:'Hypersleep wake-up'})}).getByRole('button',{name:'Mark complete'}).click();
+if(!await page.evaluate(()=>JSON.parse(localStorage.getItem('alien-rpg-gm-console-v1')).done.includes('wake')))throw new Error('Scene completion did not persist');
+await page.locator('[data-section="crew"]').first().click();
+await page.locator('#crewList .crewrow').filter({hasText:'Cooper'}).locator('select').selectOption('Injured');
+if(!await page.evaluate(()=>JSON.parse(localStorage.getItem('alien-rpg-gm-console-v1')).npc.Cooper==='Injured'))throw new Error('NPC status did not persist');
+await page.locator('[data-section="countdown"]').first().click();
+await page.locator('#startTimer').click();
+await page.waitForTimeout(1100);
+const started=await page.locator('#timer').innerText();
+if(started==='10:00')throw new Error('Countdown did not advance');
+await page.locator('#pauseTimer').click();
+if(await page.locator('#timerStatus').innerText()!=='PAUSED')throw new Error('Countdown did not pause');
+await page.locator('#resetTimer').click();
+if(await page.locator('#timer').innerText()!=='10:00')throw new Error('Countdown reset failed');
+await page.locator('[data-section="notes"]').first().click();
+await page.locator('#gmNotes').fill('Playtest note');
+await page.reload({waitUntil:'load'});
+if(await page.locator('#gmNotes').inputValue()!=='Playtest note')throw new Error('GM notes did not persist after reload');
+if(errors.length)throw new Error('Interaction browser errors: '+errors.join(' | '));
+results.push({interactionChecks:'scene completion, NPC status, countdown start/pause/reset, note persistence',passed:true});
+console.log('ALIEN GM CONSOLE CHECK PASS '+JSON.stringify(results));
+await context.close();await browser.close();
