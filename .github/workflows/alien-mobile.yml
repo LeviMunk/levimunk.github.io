@@ -1,0 +1,46 @@
+name: Alien RPG mobile and tablet checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'alien-rpg/**'
+      - 'scripts/alien-mobile-smoke.mjs'
+      - '.github/workflows/alien-mobile.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  touch-layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          npx playwright install chromium
+      - name: Start local preview
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/alien-preview.log 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/alien-rpg/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/alien-preview.log
+          exit 1
+      - name: Test phones, tablets, navigation and character creation
+        run: node scripts/alien-mobile-smoke.mjs
+      - name: Upload mobile and tablet screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alien-mobile-tablet-preview
+          path: alien-mobile-results/
+          if-no-files-found: ignore
+          retention-days: 14
