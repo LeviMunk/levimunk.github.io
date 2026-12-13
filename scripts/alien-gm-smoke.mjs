@@ -30,7 +30,7 @@ await page.locator('#crewList .crewrow').filter({hasText:'Cooper'}).locator('sel
 if(!await page.evaluate(()=>JSON.parse(localStorage.getItem('alien-rpg-gm-console-v1')).npc.Cooper==='Injured'))throw new Error('NPC status did not persist');
 await page.locator('[data-section="countdown"]').first().click();
 await page.locator('#startTimer').click();
-await page.waitForFunction(()=>document.querySelector('#timer')?.innerText!=='10:00',{timeout:6000});
+await page.waitForFunction(()=>document.querySelector('#timer')?.innerText!=='10:00',null,{timeout:6000});
 const started=await page.locator('#timer').innerText();
 if(started==='10:00')throw new Error('Countdown did not advance');
 await page.locator('#pauseTimer').click();
