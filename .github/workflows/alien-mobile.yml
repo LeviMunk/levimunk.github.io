@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - 'alien-rpg/**'
-      - 'scripts/alien-mobile-smoke.mjs'
+      - 'scripts/alien-mobile-smoke.mjs'\n      - 'scripts/alien-gm-smoke.mjs'
       - '.github/workflows/alien-mobile.yml'
   workflow_dispatch:
 
@@ -36,7 +36,7 @@ jobs:
           exit 1
       - name: Test phones, tablets, navigation and character creation
         run: node scripts/alien-mobile-smoke.mjs
-      - name: Upload mobile and tablet screenshots
+      - name: Test Game Mother console layouts and controls\n        run: node scripts/alien-gm-smoke.mjs\n      - name: Upload mobile and tablet screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
