@@ -11,6 +11,8 @@ const pages = [
   ['studio-growth','projects/studio-growth.html'],
   ['tableos','projects/tableos.html'],
   ['levios-trading','levios-trading/index.html'],
+  ['alien-demo','alien-rpg/?demo=levi'],
+  ['alien-roster','alien-rpg/'],
 ];
 const targets = [
   ['android-chromium',chromium,devices['Pixel 7']],
@@ -33,6 +35,22 @@ for (const [browserName, browserType, device] of targets) {
         if (!response || !response.ok()) throw new Error(`Page HTTP ${response?.status() ?? 'unavailable'}`);
         await page.locator('h1').first().waitFor({state:'visible',timeout:10000});
         await page.waitForTimeout(400);
+        if(label==='alien-demo'){
+          await page.locator('#sheet').waitFor({state:'visible',timeout:10000});
+          if(!(await page.locator('#sheetName').textContent()).includes('Levi'))
+            result.problems.push('Levi demo character did not render');
+          if(!(await page.locator('#vitals').isVisible()))
+            result.problems.push('Demo character vitals are hidden');
+          if(!(await page.locator('#skills .skill').count()))
+            result.problems.push('Demo character skills did not render');
+          if(await page.locator('#directory').isVisible())
+            result.problems.push('Demo should open directly to the character sheet');
+        }
+        if(label==='alien-roster'){
+          await page.locator('#playerSlots a[href="?player=Jason"]').waitFor({state:'visible',timeout:10000});
+          if(await page.locator('#cards .card').count())
+            result.problems.push('Public saved-character directory should not be displayed');
+        }
         if(label==='levios-trading'){
           await page.locator('#command-win-rate').waitFor({state:'visible',timeout:10000});
           if(!(await page.locator('#command-recent-ideas').isVisible()))
