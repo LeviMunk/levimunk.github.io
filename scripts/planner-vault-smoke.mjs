@@ -20,6 +20,7 @@ try{
  await page.reload({waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>document.querySelector('#vault')?.hidden&&!document.querySelector('main')?.hidden,{timeout:15000});
  console.log('PASS remembered browser automatically unlocks after reload');
+ if(!(await page.locator('#rememberBrowser').isChecked()))throw new Error('Automatic unlock did not restore the remembered-browser setting');
  await page.locator('#lock').click();
  await page.locator('#vault').waitFor({state:'visible'});
  if(!(await page.locator('#rememberBrowser').isChecked()))throw new Error('Remember this browser checkbox was cleared by Lock vault');
