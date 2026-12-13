@@ -31,6 +31,8 @@ jobs:
           done
           cat /tmp/portfolio-preview.log
           exit 1
+      - name: Verify LeviOS planner vault unlock and trusted browser
+        run: node scripts/planner-vault-smoke.mjs
       - name: Verify JobOS unlock and public jobs in Chromium
         run: node scripts/jobos-browser-smoke.mjs
       - name: Upload screenshots and test results
