@@ -19,7 +19,7 @@ jobs:
       - name: Install Playwright
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
-          npx playwright install chromium webkit
+          npx playwright install chromium firefox webkit
       - name: Verify live Alien RPG player links and Levi demo
         run: node scripts/alien-live-smoke.mjs
       - name: Start static portfolio server
