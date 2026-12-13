@@ -15,7 +15,9 @@ main{max-width:1050px}.top{border-color:#45635e}.brand,.eyebrow,.tag{color:#9bc5
 .player-roster{margin:22px 0 28px}.roster-help{margin:-5px 0 13px;color:var(--muted);font-size:13px}.player-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.player-slot{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:145px;width:100%;padding:15px;text-align:left;background:linear-gradient(145deg,#142b30,#0a171d);border:1px solid #3b5b56}.player-slot:hover:not(:disabled){transform:translateY(-2px);border-color:var(--accent)}.player-slot strong{font-size:23px;letter-spacing:.02em;color:var(--text)}.slot-status{font:10px monospace;letter-spacing:.12em;color:var(--amber)}.slot-status.assigned{color:var(--accent)}.player-slot>span:nth-child(3){font-size:12px;color:var(--muted);overflow-wrap:anywhere}.player-slot .slot-action{margin-top:auto;font:11px monospace;letter-spacing:.07em;color:var(--accent)}@media(max-width:760px){.player-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.player-slots{gap:8px}.player-slot{min-height:125px;padding:11px}.player-slot strong{font-size:20px}}.slot-status.local{color:#d5b77a}.player-slot:disabled{opacity:1;cursor:pointer}
 .player-slot{color:var(--text);text-decoration:none}.player-slots{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.player-slot.demo-link{border-color:#8b7856;background:linear-gradient(145deg,#302b20,#101b1d)}.player-slot.demo-link .slot-status,.player-slot.demo-link .slot-action{color:var(--amber)}.player-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sheetheader .eyebrow{display:inline-block}.status{font-variant-numeric:tabular-nums}
 /* Touch-first character sheet controls */
-#sheet{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+.sheet-nav{display:none}
+#sheet{padding-bottom:0}
+@media(max-width:900px){#sheet{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}}
 #sheet .panel,#sheet details,#sheet .sheetheader{scroll-margin-top:150px}
 #sheet button,#sheet summary,#sheet .player-slot{touch-action:manipulation}
 @media(max-width:900px){
