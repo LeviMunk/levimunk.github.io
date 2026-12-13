@@ -33,7 +33,8 @@ for (const [browserName, browserType, device] of targets) {
       try {
         const response = await page.goto(new URL(route,base).href,{waitUntil:'load',timeout:30000});
         if (!response || !response.ok()) throw new Error(`Page HTTP ${response?.status() ?? 'unavailable'}`);
-        await page.locator('h1').first().waitFor({state:'visible',timeout:10000});
+        const headingSelector=label==='alien-demo'?'#sheet h1':label==='alien-roster'?'#directory h1':'h1';
+        await page.locator(headingSelector).first().waitFor({state:'visible',timeout:10000});
         await page.waitForTimeout(400);
         if(label==='alien-demo'){
           await page.locator('#sheet').waitFor({state:'visible',timeout:10000});
