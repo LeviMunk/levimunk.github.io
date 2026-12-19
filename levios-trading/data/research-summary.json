@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "broker_orders_enabled": false,
   "disclaimer": "Public research-only hypothetical portfolio and prediction aggregates. NOT Alpaca brokerage account P/L; no positions, orders, credentials or private data. Overlapping forward predictions are not independent trades. A zero or positive simulated P/L does not prove an investment edge.",
   "equity_curve": [
@@ -98,14 +98,18 @@
     {
       "date": "2026-12-17",
       "equity": 10000.0
+    },
+    {
+      "date": "2026-12-18",
+      "equity": 10000.0
     }
   ],
   "max_drawdown_pct": 0.0,
   "mode": "PUBLIC_AGGREGATE_PAPER_SIMULATION",
   "pending_predictions": 735,
-  "recorded_predictions": 2415,
-  "resolved_long_hypotheses": 247,
-  "resolved_predictions": 1680,
+  "recorded_predictions": 2520,
+  "resolved_long_hypotheses": 260,
+  "resolved_predictions": 1785,
   "schema": "levios-public-paper-v1",
   "simulated_equity": 10000.0,
   "simulated_pnl": 0.0,
@@ -113,75 +117,75 @@
   "starting_simulated_cash": 10000.0,
   "strategy_leaderboard": [
     {
-      "average_excess_pp": 0.641,
+      "average_excess_pp": 0.348,
       "family": "breakout",
       "long_resolved": 4,
       "long_wins": 2,
       "name": "breakout_20",
       "pending": 105,
-      "recorded": 345,
-      "resolved": 240
+      "recorded": 360,
+      "resolved": 255
     },
     {
-      "average_excess_pp": 0.592,
+      "average_excess_pp": 0.301,
       "family": "breakout",
       "long_resolved": 2,
       "long_wins": 0,
       "name": "breakout_55",
       "pending": 105,
-      "recorded": 345,
-      "resolved": 240
+      "recorded": 360,
+      "resolved": 255
     },
     {
-      "average_excess_pp": 0.877,
+      "average_excess_pp": 0.611,
       "family": "reversion",
-      "long_resolved": 28,
-      "long_wins": 18,
+      "long_resolved": 29,
+      "long_wins": 19,
       "name": "mean_revert_10_5pct",
       "pending": 105,
-      "recorded": 345,
-      "resolved": 240
+      "recorded": 360,
+      "resolved": 255
     },
     {
-      "average_excess_pp": 0.92,
+      "average_excess_pp": 0.61,
       "family": "reversion",
       "long_resolved": 38,
       "long_wins": 28,
       "name": "mean_revert_5_3pct",
       "pending": 105,
-      "recorded": 345,
-      "resolved": 240
+      "recorded": 360,
+      "resolved": 255
     },
     {
-      "average_excess_pp": 0.508,
+      "average_excess_pp": 0.251,
       "family": "trend",
-      "long_resolved": 48,
-      "long_wins": 23,
+      "long_resolved": 52,
+      "long_wins": 25,
       "name": "trend_10_30",
       "pending": 105,
-      "recorded": 345,
-      "resolved": 240
+      "recorded": 360,
+      "resolved": 255
     },
     {
-      "average_excess_pp": 0.378,
+      "average_excess_pp": 0.114,
       "family": "trend",
-      "long_resolved": 65,
-      "long_wins": 27,
+      "long_resolved": 68,
+      "long_wins": 28,
       "name": "trend_20_50",
       "pending": 105,
-      "recorded": 345,
-      "resolved": 240
+      "recorded": 360,
+      "resolved": 255
     },
     {
-      "average_excess_pp": 0.102,
+      "average_excess_pp": -0.124,
       "family": "trend",
-      "long_resolved": 62,
-      "long_wins": 22,
+      "long_resolved": 67,
+      "long_wins": 25,
       "name": "trend_5_20",
       "pending": 105,
-      "recorded": 345,
-      "resolved": 240
+      "recorded": 360,
+      "resolved": 255
     }
   ],
-  "winning_long_hypotheses": 120
+  "winning_long_hypotheses": 127
 }
