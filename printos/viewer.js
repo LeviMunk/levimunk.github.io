@@ -40,12 +40,12 @@ function prepareMesh(points,name,sample=false){
  const radius=Math.hypot(...size)/2;
  if(!radius||size.filter(x=>x>0).length<2)throw Error('This mesh has no visible surface.');
  for(let i=0;i<points.length;i++)points[i]=(points[i]-mid[i%3])/radius;
- return {points,size,name,sample};
+ return {points,size,name,sample,radius};
 }
 function sampleMesh(){
  const p=[],rings=54,N=168;
  function at(i,j,inside){
-  const f=j/rings,a=i*Math.PI*2/N,r=29+7*Math.cos(f*2*Math.PI)+2.7*Math.cos(a*14-f*9)-(inside?2.3:0);
+  const f=j/rings,a=(i%N)*Math.PI*2/N,r=29+7*Math.cos(f*2*Math.PI)+2.7*Math.cos(a*14-f*9)-(inside?2.3:0);
   return [r*Math.cos(a),r*Math.sin(a),f*102+(inside?(1-f)*3:0)];
  }
  function quad(a,b,c,d){p.push(...a,...b,...c,...a,...c,...d)}
@@ -102,10 +102,10 @@ function viewer(){
  <div class="axis"><button id="topView">Top</button><button id="frontView">Front</button><button id="resetView">Reset</button></div></div>
  <div class="bar zoom"><button aria-label="Zoom out" id="minus">−</button><input type="range" min="40" max="300" value="100" id="zoom" aria-label="Zoom"><button aria-label="Zoom in" id="plus">+</button>
  <input type="color" id="paint" aria-label="Model color" value="#b7f577"></div>
- <p class="desc">Drop an STL here or open a file. Drag to rotate. Scroll or use the slider to zoom.</p><p id="meshProblem" class="error" role="alert"></p></section>
+ <p class="desc">Drop an STL here or open a file. Drag to rotate. Scroll or use the slider to zoom.</p>${reliefForm()}<p id="meshProblem" class="error" role="alert"></p></section>
  <div class="stack"><section class="card" id="measure"></section><section class="card">${heading('Local preview')}<p class="desc">ASCII and binary STL up to 32 MB. Model geometry stays on this device. Queue entries save only the details you submit.</p>
  <p class="desc">STL units are assumed to be millimeters. Check orientation, clearance, supports and sliced weight in Bambu Studio.</p>
- <button id="sample" class="secondary">Load sample vase</button></section></div></div>`;
+ <button id="sample" class="secondary">Load sample vase</button> ${to('Vault','Model vault')}</section></div></div>`;
 }
 function mountViewer(){
  const canvas=$('#model'),ctx=canvas.getContext('2d'),zoom=$('#zoom'),paint=$('#paint'),issue=$('#meshProblem'),file=$('#meshFile');
@@ -124,11 +124,14 @@ function mountViewer(){
  function reset(a=.52,b=.45){yaw=a;pitch=b;zoom.value=100;schedule()}
  function inspect(){
   const m=currentMesh,over=m.size.some(x=>x>256);
-  $('#measure').innerHTML=`<span class="eyebrow">${m.sample?'Example geometry':'Local file'}</span><h2>${esc(m.name)}</h2><p class="desc">${(m.points.length/9).toLocaleString()} triangles</p>
+  $('#measure').innerHTML=`<span class="eyebrow">${m.sample?'Example geometry':m.relief?'Image relief':'Local file'}</span><h2>${esc(m.name)}</h2><p class="desc">${(m.points.length/9).toLocaleString()} triangles</p>
   ${m.size.map((v,i)=>`<div class="row"><span class="grow">${['Width · X','Depth · Y','Height · Z'][i]}</span><b>${v.toFixed(2)} mm</b></div>`).join('')}
   <p class="desc ${over?'red':''}">${over?'Exceeds the nominal P1S build volume in this orientation.':'Within the nominal 256 mm cube. Confirm fit in your slicer.'}</p>
-  ${m.sample?'':action('fromMesh','Add to queue','plus','primary')}`;
-  issue.textContent='';reset()
+  <div class="camButtons">${action('saveMesh','Save to vault','Vault','primary')}${m.sample?'':action('fromMesh','Add to queue','plus')}</div>
+ <div id="meshTools"></div>`;
+  meshTools(m);
+  if(m.relief)reset(0,1.14);
+  issue.textContent='';if(!m.relief)reset()
  }
  async function read(f){
   if(!f)return;
@@ -137,9 +140,21 @@ function mountViewer(){
    if(!/\.stl$/i.test(f.name)||f.size>33554432)throw Error('Choose an STL file up to 32 MB.');
    const buffer=await f.arrayBuffer();
    if(closed||id!==request)return;
-   currentMesh=prepareMesh(parseSTL(buffer),f.name);inspect()
+   currentMesh=prepareMesh(parseSTL(buffer),f.name);currentMesh.original=f;inspect()
   }catch(e){if(!closed&&id===request)issue.textContent=e.message}
  }
+ $('#relief').onsubmit=async event=>{
+  event.preventDefault();
+  const id=++request,form=event.currentTarget,button=form.querySelector('button'),error=$('#reliefProblem');
+  button.disabled=true;error.textContent='';
+  try{
+   const model=await buildRelief(form);
+   if(closed||id!==request)return;
+   currentMesh=model;inspect();form.parentElement.open=false;
+   canvas.scrollIntoView({block:'nearest'});toast('Relief ready. Download the STL or save it to your vault.');
+  }catch(e){error.textContent=e.name==='Error'?e.message:'Could not read the image. Try a smaller PNG or JPEG.'}
+  finally{button.disabled=false}
+ };
  $('#choose').onclick=()=>file.click();file.onchange=()=>{read(file.files[0]);file.value=''};
  $('#sample').onclick=()=>{request++;currentMesh=sampleMesh();inspect()};
  const area=$('.viewport');area.ondragover=e=>e.preventDefault();area.ondrop=e=>{e.preventDefault();read(e.dataTransfer.files[0])};

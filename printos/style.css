@@ -123,3 +123,40 @@ nav a:nth-child(7):before{content:"";position:absolute;left:10px;right:10px;top:
 @media(max-width:400px){.shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}.toolMenu{grid-template-columns:1fr}.filter{align-items:stretch;flex-direction:column}.filter label{max-width:none}}
 #estimate,#ingredients,dialog form{grid-template-columns:minmax(0,1fr)}
 #estimate .pair,.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Local model and sliced plate tools */
+.shortcuts{grid-template-columns:repeat(7,minmax(0,1fr))}
+.shortcuts a{font-size:13px;gap:6px}
+.vaultIntro,.vaultFilters,.platePick{display:flex;align-items:center;gap:18px;justify-content:space-between;margin-bottom:18px}
+.vaultIntro h2,.platePick h2{margin:6px 0}
+.vaultIntro .desc{max-width:620px;margin-bottom:0}
+.vaultIntro{background:linear-gradient(112deg,#212c24 0%,var(--card) 72%)}
+.vaultIntro .actions{flex-shrink:0;max-width:40%}
+.vaultFilters{align-items:end}.vaultFilters>label:first-child{flex:1}
+.vaultFilters .check{border:0;flex-shrink:0}
+#vaultError,#sliceError{margin:16px 0}
+#modelGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(275px,100%),1fr));gap:16px;margin-bottom:20px}
+.vaultBlank{grid-column:1/-1;padding:28px}
+.modelCard{display:flex;flex-direction:column}
+.modelPic{display:flex;width:100%;height:180px;background:radial-gradient(ellipse,#263436,#0f1314 80%);margin:0 0 12px;padding:0}
+.modelPic:hover{background:#273336}
+.modelPic img{width:100%;height:100%;object-fit:contain}
+.modelCard .camButtons{margin:auto 0 0;padding-top:12px}
+.modelCard h3,.modelCard small,.platePick h2,#plateResults h3{overflow-wrap:anywhere}
+.platePick>div{min-width:0}.platePick label{flex-shrink:0}
+.allocation{border-top:1px solid var(--border);padding:12px 0 0}
+.allocation .bar{margin-bottom:8px}.allocation .line{overflow-wrap:anywhere;flex-wrap:wrap}
+.allocation .chip{display:inline-block;width:20px;height:20px;border:1px solid #91919173;border-radius:50%;flex:none}
+.allocation .bar b{white-space:nowrap;font-weight:550}
+#meshTools{border-top:1px solid var(--border);padding-top:18px}
+#meshTools h3{margin-bottom:9px}#meshTools hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+#scrub{accent-color:var(--lime);padding:0;cursor:pointer}
+#plateResults button:disabled,#meshTools button:disabled{cursor:not-allowed}
+@media(min-width:681px) and (max-height:820px){nav{margin:13px 0;gap:1px}nav a{min-height:34px;padding-block:7px}aside{padding-block:19px}}
+@media(max-width:1200px){.shortcuts a{flex-direction:column;gap:5px;font-size:12px;line-height:1.2}.shortcuts{gap:5px}}
+@media(max-width:780px){.vaultIntro{display:block}.vaultIntro .actions{max-width:none;justify-content:start;margin-top:16px}.shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}.vaultFilters{flex-wrap:wrap;gap:10px}.vaultFilters label:first-child{flex-basis:100%}.vaultFilters>label:nth-child(2){flex:1}.vaultBlank{padding:17px}}
+@media(max-width:480px){.shortcuts a{font-size:11px}.platePick{align-items:start;flex-direction:column;gap:4px}.platePick label{width:100%}.vaultFilters>label:first-child{flex:1 0 100%}}
+@media(max-width:355px){.shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.relief{padding-top:12px;border-top:1px solid var(--border)}
+.relief summary{color:var(--lime);font-size:14px;line-height:34px}
+#relief{grid-template-columns:minmax(0,1fr)}#relief input[type=file]{max-width:100%;font-size:14px}

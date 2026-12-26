@@ -2,6 +2,8 @@
 const $=s=>document.querySelector(s);
 const host='https://yfqtyuynsumvwhnmnswk.supabase.co', key='sb_publishable_-l-qx8tIGXMvcQc9pcBq0w_nB2dEFQm';
 const paths={
+Vault:'M3 5h6l2 2h10v13H3zM3 10h18M9 14h6',
+Preflight:'M3 4h18v16H3zM7 12l3 3 7-7',
 Calculator:'M5 2h14v20H5zM8 6h8M9 11h.1M15 11h.1M9 16h.1M15 16h.1',
 Viewer:'M3 7 12 2 21 7 12 12ZM3 7v10l9 5 9-5V7M12 12v10M8 5l9 5',
 Analytics:'M4 3v18h17M9 16v-5M14 16V5M19 16V9',
@@ -20,8 +22,8 @@ bed:'M3 17h18M4 20h16M7 4q-3 3 0 5t0 5m5-10q-3 3 0 5t0 5m5-10q-3 3 0 5t0 5',
 tip:'M7 3h10v6H7zM5 10h14v5l-5 4h-4l-5-4ZM12 19v3',
 box:'m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10',
 check:'m4 12 5 5L20 6',up:'M12 20V4M5 11l7-7 7 7',more:'M5 12h.1M12 12h.1M19 12h.1'};
-const tabs=['Workshop','Queue','Filament','History','Service','Setup','Calculator','Viewer','Analytics','Calibration','Camera'];
-const titles=['Workshop','Print queue','Filament','Print history','Maintenance','Printer setup','Cost calculator','3D model viewer','Print analytics','Calibration','Live camera'];
+const tabs=['Workshop','Queue','Filament','History','Service','Setup','Calculator','Viewer','Analytics','Calibration','Camera','Vault','Preflight'];
+const titles=['Workshop','Print queue','Filament','Print history','Maintenance','Printer setup','Cost calculator','3D model viewer','Print analytics','Calibration','Live camera','Model vault','Plate check'];
 const ico=k=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const action=(id,label,icon='',cls='secondary')=>`<button type="button" data-do="${esc(id)}" class="${cls}">${icon?ico(icon):''}${esc(label)}</button>`;
@@ -123,7 +125,7 @@ async function work(fn,msg='',silent=false){
 let beforeSync;
 function refresh(automatic=false){
  if(!session||busy||dialog.open||document.hidden||document.activeElement?.matches('input,textarea,select'))return;
- if(automatic&&['Camera','Viewer','Calculator'].includes(tabs[screen]))return;
+ if(automatic&&['Camera','Viewer','Calculator','Vault','Preflight'].includes(tabs[screen]))return;
  beforeSync=revision;
  work(loadCloud,automatic?'':'Workshop refreshed',automatic);
 }
@@ -209,7 +211,7 @@ function setup(){
  let i=0;
  return `<div class="grid"><section class="card">${heading('Arrival checklist',`<small>${data.checks.length} / ${total}</small>`)}${progress(100*data.checks.length/total)}
  ${checks.map(([label,...items])=>`<h3 style="margin:24px 0 12px">${label}</h3>${items.map(item=>`<label class="check"><input type="checkbox" data-index="${i}" ${data.checks.includes(i++)?'checked':''}>${esc(item)}</label>`).join('')}`).join('')}</section>
- <div class="stack"><section class="card">${heading('Remote access')}<p class="desc">Use normal Wi-Fi with Bambu Handy to check the camera and live print status away from home. Leave LAN Only off for this workflow. No Raspberry Pi is needed.</p><p class="desc">PrintOS syncs workshop records separately. It never contacts your P1S or starts a print. Keep your printer access code and passwords out of notes.</p>${external('https://cdn1.bambulab.com/trust-center/file/Security-White-Paper%28en%29.pdf','Bambu network guide')}</section>${tools()}</div></div>`;
+ <div class="stack"><section class="card">${heading('Remote access')}<p class="desc">Use normal Wi-Fi with Bambu Handy to check the camera and live print status away from home. Leave LAN Only off for this workflow. No Raspberry Pi is needed.</p><p class="desc">PrintOS syncs workshop records separately. It never contacts your P1S or starts a print. Keep your printer access code and passwords out of notes.</p>${external('https://cdn1.bambulab.com/trust-center/file/Security-White-Paper%28en%29.pdf','Bambu network guide')}</section><section class="card tools">${heading('Optional ThinkCentre host')}<p class="desc">Start with Wi-Fi and Bambu Handy. To collect status when PrintOS is closed, you could later run Home Assistant on your ThinkCentre while it’s awake. Check the P1S firmware and connection options before choosing a mode.</p><p class="desc">No host is connected. Keep printer credentials on the home computer. Never put them in GitHub or a project note.</p>${external('https://github.com/greghesp/ha-bambulab','Home Assistant integration')}</section>${tools()}</div></div>`;
 }
 function dashboard(){
  const due=data.service.filter(r=>r.next&&r.next<=today()).length;
@@ -223,11 +225,11 @@ function render(){
  document.title='PrintOS · '+titles[screen];
  $('nav').innerHTML=tabs.map((t,i)=>`<a href="#${t}" title="${titles[i]}" aria-label="${titles[i]}" ${screen===i?'aria-current="page"':''}>${ico(t)}${t}</a>`).join('')+action('more','More','more','more-nav'+(screen>=4?' selected':''));
  $('#side').innerHTML=`<button data-do="account" aria-label="Account"><span class="symbol">${ico(session?'cloud':'user')}</span><div class="grow">${session?'My workshop':'Demo mode'}<small>${session?'Planner account':'Sign in to sync'}</small></div></button>`;
- $('header').innerHTML=`<div><h1>${titles[screen]}</h1><small>${tabs[screen]==='Camera'?'Local video preview':tabs[screen]==='Viewer'?'Local STL preview':session?'Private records · Manual entry':'PrintOS demo · Sample data only'}</small></div>
+ $('header').innerHTML=`<div><h1>${titles[screen]}</h1><small>${['Vault','Preflight'].includes(tabs[screen])?'Files stay in this browser':tabs[screen]==='Camera'?'Local video preview':tabs[screen]==='Viewer'?'Local STL preview':session?'Private records · Manual entry':'PrintOS demo · Sample data only'}</small></div>
  <div class="actions">${session?iconBtn('account','My account','user'):action('account','Sign in','','secondary')}${action('log','Log print','plus','primary')}</div>`;
- $('main').innerHTML=[dashboard,()=>queue(true),inventory,history,service,setup,calculator,viewer,analytics,calibration,camera][screen]();
+ $('main').innerHTML=[dashboard,()=>queue(true),inventory,history,service,setup,calculator,viewer,analytics,calibration,camera,vault,preflight][screen]();
  mountTool(tabs[screen]);
- $('footer').innerHTML=`<span>${session?'Synced records · No live printer connection':'Demo edits reset on reload. Sign in for your own records.'}</span><div class="actions">${session?action('sync','Refresh','cloud','ghost'):''} ${to('Setup','Setup & links')}</div>`;
+ $('footer').innerHTML=`<span>${session?'Synced records · No live printer connection':'Demo workshop resets on reload. Local vault stays on this device. Sign in for your own records.'}</span><div class="actions">${session?action('sync','Refresh','cloud','ghost'):''} ${to('Setup','Setup & links')}</div>`;
 }
 
 function modal(title,contents,submit,fn,remove=''){
@@ -239,7 +241,7 @@ function modal(title,contents,submit,fn,remove=''){
   if(!fn)return;
   const v=Object.fromEntries(new FormData(form));
   for(const k of Object.keys(v))if(k!=='password')v[k]=v[k].trim();
-  work(()=>fn(v),!session&&title!=='Sign in'?'Demo updated for this visit':'');
+  work(()=>fn(v),['Save original to vault','Edit model','Remove local model?'].includes(title)?'Local vault updated':!session&&title!=='Sign in'?'Demo updated for this visit':'');
  };
  if(!dialog.open)dialog.showModal();
 }
@@ -259,7 +261,7 @@ async function put(list,id,record){
  await commit(next);
 }
 function account(){
- if(session)return modal('My workshop',`<p>${esc(session.user.email)}</p><p class="desc">Your Planner sign-in protects these separate PrintOS records. Auto-refresh pauses in the calculator, viewer and camera. Export a copy before clearing your browser or changing devices.</p>${action('sync','Refresh records','cloud')} ${action('export','Export workshop JSON')} ${action('logout','Sign out of PrintOS','','red')}`);
+ if(session)return modal('My workshop',`<p>${esc(session.user.email)}</p><p class="desc">Your Planner sign-in protects these separate PrintOS records. Auto-refresh pauses while you use local tools. Workshop JSON excludes local STL files. Download those separately before clearing browser storage.</p>${action('sync','Refresh records','cloud')} ${action('export','Export workshop JSON')} ${action('logout','Sign out of PrintOS','','red')}`);
  modal('Sign in',`<p class="desc">Use your existing LeviOS Planner account. Demo changes stay separate. Your PrintOS records sync across signed-in devices.</p>${field('email','Planner email','','email','required autocomplete="username"')}${field('password','Planner password','','password','required autocomplete="current-password"')}<small>Use your account password here. Never enter your printer access code. Close the tab or sign out when finished.</small>`,'Sign in',v=>login(v.email,v.password));
 }
 function editJob(id,defaults={}){

@@ -1,11 +1,13 @@
 'use strict';
 let releaseTool=()=>{}, calcDraft=null,period='all';
-function clearTools(){calcDraft=null;period='all';releaseTool();forgetMesh()}
+function clearTools(){calcDraft=null;period='all';releaseTool();forgetMesh();forgetPlate()}
 function quickTools(){
- return `<div class="shortcuts">${tabs.slice(6).map((t,i)=>`<a href="#${t}">${ico(t)}${['Estimate cost','View STL','Analytics','Calibration','Live camera'][i]}</a>`).join('')}</div>`
+ return `<div class="shortcuts">${['Vault','Viewer','Preflight','Calculator','Analytics','Calibration','Camera'].map((t,i)=>`<a href="#${t}">${ico(t)}${['Model vault','View STL','Plate check','Estimate cost','Analytics','Calibration','Live camera'][i]}</a>`).join('')}</div>`
 }
 function mountTool(tab){
  releaseTool=()=>{};
+ if(tab==='Vault')releaseTool=mountVault();
+ if(tab==='Preflight')releaseTool=mountPlate();
  if(tab==='Viewer')releaseTool=mountViewer();
  if(tab==='Calculator')mountCalc();
  if(tab==='Camera')releaseTool=mountCam();
@@ -15,6 +17,7 @@ function toolAction(cmd,id){
  switch(cmd){
  case 'more':modal('Workshop tools',`<div class="toolMenu">${tabs.slice(4).map((t,i)=>`<a href="#${t}" data-do="close">${ico(t)} ${titles[i+4]}</a>`).join('')}</div>`);break;
  case 'profile':editProfile(id);break;
+ case 'saveMesh':saveCurrent();break;
  case 'fromMesh':editJob(null,{name:meshName()});break;
  case 'rates':{
   const form=$('#estimate');if(!form.reportValidity())break;
@@ -42,8 +45,9 @@ function estimate(v){
 function calculator(){
  const v=calcDraft||{...rates(),count:1,minutes:150,title:'',extra:0};
  return `<div class="grid"><form id="estimate" class="card">
- ${heading('One build plate')}${select('source','Start from',['Custom estimate',...data.jobs.map(j=>[j.id,j.name])],v.source)}
+ ${heading('One build plate')}${select('source','Start from',['Custom estimate',...(v.source==='Plate import'?['Plate import']:[]),...data.jobs.map(j=>[j.id,j.name])],v.source)}
  ${pair(num('minutes','Print time (min)',v.minutes,0),num('count','Pieces on plate',v.count))}
+ ${v.source==='Plate import'?'<small>Imported from '+esc(v.title)+'. Model grams include total sliced usage.</small>':''}
  <p class="desc">Use grams for the whole plate. If your slicer total already includes purge and supports, enter it under model and leave waste at zero.</p>
  <div id="ingredients">${[0,1,2,3].map(i=>{
  const p=v.parts?.[i],s=data.spools.find(x=>x.slot===i+1);
@@ -59,8 +63,8 @@ function calculator(){
 }
 function readCalc(form){
  const v=Object.fromEntries(new FormData(form));
- return {title:find('jobs',v.source)?.name||'',source:v.source,count:+v.count,minutes:+v.minutes,watts:+v.watts,rate:+v.rate,extra:+v.extra,
- parts:[0,1,2,3].map(i=>({spool:v['spool'+i],part:+v['part'+i],waste:+v['waste'+i],kilo:+v['kilo'+i],mat:find('spools',v['spool'+i])?.mat||find('jobs',v.source)?.mat||'PLA'}))}
+ return {title:find('jobs',v.source)?.name||(v.source==='Plate import'?calcDraft?.title:'')||'',source:v.source,count:+v.count,minutes:+v.minutes,watts:+v.watts,rate:+v.rate,extra:+v.extra,
+ parts:[0,1,2,3].map(i=>({spool:v['spool'+i],part:+v['part'+i],waste:+v['waste'+i],kilo:+v['kilo'+i],mat:find('spools',v['spool'+i])?.mat||find('jobs',v.source)?.mat||(v.source==='Plate import'?calcDraft?.parts?.[i]?.mat:null)||'PLA'}))}
 }
 function mountCalc(){
  const form=$('#estimate'),el=k=>form.elements.namedItem(k),rows=[...form.querySelectorAll('.ingredient')];
