@@ -2,6 +2,7 @@
 const $=s=>document.querySelector(s);
 const host='https://yfqtyuynsumvwhnmnswk.supabase.co', key='sb_publishable_-l-qx8tIGXMvcQc9pcBq0w_nB2dEFQm';
 const paths={
+ThinkCentre:'M3 4h18v12H3zM8 20h8M12 16v4M6 8h4M6 11h8M18 12h.2',
 Vault:'M3 5h6l2 2h10v13H3zM3 10h18M9 14h6',
 Preflight:'M3 4h18v16H3zM7 12l3 3 7-7',
 Calculator:'M5 2h14v20H5zM8 6h8M9 11h.1M15 11h.1M9 16h.1M15 16h.1',
@@ -22,8 +23,8 @@ bed:'M3 17h18M4 20h16M7 4q-3 3 0 5t0 5m5-10q-3 3 0 5t0 5m5-10q-3 3 0 5t0 5',
 tip:'M7 3h10v6H7zM5 10h14v5l-5 4h-4l-5-4ZM12 19v3',
 box:'m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10',
 check:'m4 12 5 5L20 6',up:'M12 20V4M5 11l7-7 7 7',more:'M5 12h.1M12 12h.1M19 12h.1'};
-const tabs=['Workshop','Queue','Filament','History','Service','Setup','Calculator','Viewer','Analytics','Calibration','Camera','Vault','Preflight'];
-const titles=['Workshop','Print queue','Filament','Print history','Maintenance','Printer setup','Cost calculator','3D model viewer','Print analytics','Calibration','Live camera','Model vault','Plate check'];
+const tabs=['Workshop','Queue','Filament','History','Service','Setup','Calculator','Viewer','Analytics','Calibration','Camera','Vault','Preflight','ThinkCentre'];
+const titles=['Workshop','Print queue','Filament','Print history','Maintenance','Printer setup','Cost calculator','3D model viewer','Print analytics','Calibration','Live camera','Model vault','Plate check','ThinkCentre plan'];
 const ico=k=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const action=(id,label,icon='',cls='secondary')=>`<button type="button" data-do="${esc(id)}" class="${cls}">${icon?ico(icon):''}${esc(label)}</button>`;
@@ -43,7 +44,7 @@ const checks=[
 ['First start','Pair with Bambu Handy on trusted 2.4 GHz Wi-Fi.','Check the screen, camera and light. Run built-in calibration.','Watch a small PLA print. Inspect the first layer and check for feed errors.'],
 ['Original AMS',...['A1','A2','A3','A4'].map(s=>s+' · Verify a full load and unload.'),'Run a small two-color print. Check purge, reload and final quality.']];
 const total=checks.flat().length-checks.length;
-const empty=()=>({version:1,calibrations:[],checks:[],spools:[],jobs:[],logs:[],service:[]});
+const empty=()=>({version:1,hostPlan:[],calibrations:[],checks:[],spools:[],jobs:[],logs:[],service:[]});
 const materials=['PLA','PLA Matte','PLA+','PETG','PETG HF','ABS','ASA','TPU','Other'];
 function samples(){
  const d=empty();
@@ -77,7 +78,7 @@ async function request(path,method,body){
  return api(table+path,method,body,session.access_token);
 }
 function valid(d){
- if(d?.version!==1||(d.calibrations!==undefined&&(!Array.isArray(d.calibrations)||!d.calibrations.every(r=>typeof r?.name==='string'&&typeof r.id==='string')))||!Array.isArray(d.checks)||!d.checks.every(n=>Number.isInteger(n)&&n>=0&&n<total))return false;
+ if(d?.version!==1||!validHostPlan(d.hostPlan)||(d.calibrations!==undefined&&(!Array.isArray(d.calibrations)||!d.calibrations.every(r=>typeof r?.name==='string'&&typeof r.id==='string')))||!Array.isArray(d.checks)||!d.checks.every(n=>Number.isInteger(n)&&n>=0&&n<total))return false;
  const fields={jobs:['mins','g'],logs:['mins','g','cost'],spools:['left','capacity','price','slot'],service:[]};
  return Object.entries(fields).every(([list,nums])=>Array.isArray(d[list])&&d[list].every(r=>
    typeof r?.name==='string'&&typeof r.id==='string'&&nums.every(k=>Number.isFinite(r[k])&&r[k]>=0)&&
@@ -125,7 +126,7 @@ async function work(fn,msg='',silent=false){
 let beforeSync;
 function refresh(automatic=false){
  if(!session||busy||dialog.open||document.hidden||document.activeElement?.matches('input,textarea,select'))return;
- if(automatic&&['Camera','Viewer','Calculator','Vault','Preflight'].includes(tabs[screen]))return;
+ if(automatic&&['Camera','Viewer','Calculator','Vault','Preflight','ThinkCentre'].includes(tabs[screen]))return;
  beforeSync=revision;
  work(loadCloud,automatic?'':'Workshop refreshed',automatic);
 }
@@ -211,7 +212,7 @@ function setup(){
  let i=0;
  return `<div class="grid"><section class="card">${heading('Arrival checklist',`<small>${data.checks.length} / ${total}</small>`)}${progress(100*data.checks.length/total)}
  ${checks.map(([label,...items])=>`<h3 style="margin:24px 0 12px">${label}</h3>${items.map(item=>`<label class="check"><input type="checkbox" data-index="${i}" ${data.checks.includes(i++)?'checked':''}>${esc(item)}</label>`).join('')}`).join('')}</section>
- <div class="stack"><section class="card">${heading('Remote access')}<p class="desc">Use normal Wi-Fi with Bambu Handy to check the camera and live print status away from home. Leave LAN Only off for this workflow. No Raspberry Pi is needed.</p><p class="desc">PrintOS syncs workshop records separately. It never contacts your P1S or starts a print. Keep your printer access code and passwords out of notes.</p>${external('https://cdn1.bambulab.com/trust-center/file/Security-White-Paper%28en%29.pdf','Bambu network guide')}</section><section class="card tools">${heading('Optional ThinkCentre host')}<p class="desc">Start with Wi-Fi and Bambu Handy. To collect status when PrintOS is closed, you could later run Home Assistant on your ThinkCentre while it’s awake. Check the P1S firmware and connection options before choosing a mode.</p><p class="desc">No host is connected. Keep printer credentials on the home computer. Never put them in GitHub or a project note.</p>${external('https://github.com/greghesp/ha-bambulab','Home Assistant integration')}</section>${tools()}</div></div>`;
+ <div class="stack"><section class="card">${heading('Remote access')}<p class="desc">Use normal Wi-Fi with Bambu Handy to check the camera and live print status away from home. Leave LAN Only off for this workflow. No Raspberry Pi is needed.</p><p class="desc">PrintOS syncs workshop records separately. It never contacts your P1S or starts a print. Keep your printer access code and passwords out of notes.</p>${external('https://cdn1.bambulab.com/trust-center/file/Security-White-Paper%28en%29.pdf','Bambu network guide')}</section><section class="card tools">${heading('Optional ThinkCentre host')}<p class="desc">Start with Wi-Fi and Bambu Handy. To collect status when PrintOS is closed, you could later run Home Assistant on your ThinkCentre while it’s awake. Check the P1S firmware and connection options before choosing a mode.</p><p class="desc">No host is connected. Keep printer credentials on the home computer. Never put them in GitHub or a project note.</p>${to('ThinkCentre','Open ThinkCentre plan')}</section>${tools()}</div></div>`;
 }
 function dashboard(){
  const due=data.service.filter(r=>r.next&&r.next<=today()).length;
@@ -225,9 +226,9 @@ function render(){
  document.title='PrintOS · '+titles[screen];
  $('nav').innerHTML=tabs.map((t,i)=>`<a href="#${t}" title="${titles[i]}" aria-label="${titles[i]}" ${screen===i?'aria-current="page"':''}>${ico(t)}${t}</a>`).join('')+action('more','More','more','more-nav'+(screen>=4?' selected':''));
  $('#side').innerHTML=`<button data-do="account" aria-label="Account"><span class="symbol">${ico(session?'cloud':'user')}</span><div class="grow">${session?'My workshop':'Demo mode'}<small>${session?'Planner account':'Sign in to sync'}</small></div></button>`;
- $('header').innerHTML=`<div><h1>${titles[screen]}</h1><small>${['Vault','Preflight'].includes(tabs[screen])?'Files stay in this browser':tabs[screen]==='Camera'?'Local video preview':tabs[screen]==='Viewer'?'Local STL preview':session?'Private records · Manual entry':'PrintOS demo · Sample data only'}</small></div>
+ $('header').innerHTML=`<div><h1>${titles[screen]}</h1><small>${tabs[screen]==='ThinkCentre'?'Host planning · No live connection':['Vault','Preflight'].includes(tabs[screen])?'Files stay in this browser':tabs[screen]==='Camera'?'Local video preview':tabs[screen]==='Viewer'?'Local STL preview':session?'Private records · Manual entry':'PrintOS demo · Sample data only'}</small></div>
  <div class="actions">${session?iconBtn('account','My account','user'):action('account','Sign in','','secondary')}${action('log','Log print','plus','primary')}</div>`;
- $('main').innerHTML=[dashboard,()=>queue(true),inventory,history,service,setup,calculator,viewer,analytics,calibration,camera,vault,preflight][screen]();
+ $('main').innerHTML=[dashboard,()=>queue(true),inventory,history,service,setup,calculator,viewer,analytics,calibration,camera,vault,preflight,hostPage][screen]();
  mountTool(tabs[screen]);
  $('footer').innerHTML=`<span>${session?'Synced records · No live printer connection':'Demo workshop resets on reload. Local vault stays on this device. Sign in for your own records.'}</span><div class="actions">${session?action('sync','Refresh','cloud','ghost'):''} ${to('Setup','Setup & links')}</div>`;
 }
@@ -374,7 +375,7 @@ document.addEventListener('input',e=>{
  if(e.target.id==='search'){query=e.target.value;$('#results').innerHTML=logs(true)}
 });
 document.addEventListener('change',e=>{
- const el=e.target;if(el.dataset.index===undefined)return;
+ const el=e.target;if(el.dataset.task)return hostTask(el);if(el.dataset.index===undefined)return;
  if(busy){el.checked=!el.checked;return}
  const i=+el.dataset.index,checks=new Set(data.checks);
  if(el.checked)checks.add(i);else checks.delete(i);

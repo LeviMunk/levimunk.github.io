@@ -1,11 +1,12 @@
 'use strict';
 let releaseTool=()=>{}, calcDraft=null,period='all';
-function clearTools(){calcDraft=null;period='all';releaseTool();forgetMesh();forgetPlate()}
+function clearTools(){calcDraft=null;period='all';releaseTool();forgetMesh();forgetPlate();resetHost()}
 function quickTools(){
- return `<div class="shortcuts">${['Vault','Viewer','Preflight','Calculator','Analytics','Calibration','Camera'].map((t,i)=>`<a href="#${t}">${ico(t)}${['Model vault','View STL','Plate check','Estimate cost','Analytics','Calibration','Live camera'][i]}</a>`).join('')}</div>`
+ return `<div class="shortcuts">${['Vault','Viewer','Preflight','Calculator','Analytics','Calibration','Camera','ThinkCentre'].map((t,i)=>`<a href="#${t}">${ico(t)}${['Model vault','View STL','Plate check','Estimate cost','Analytics','Calibration','Live camera','Host plan'][i]}</a>`).join('')}</div>`
 }
 function mountTool(tab){
  releaseTool=()=>{};
+ if(tab==='ThinkCentre')releaseTool=mountHost();
  if(tab==='Vault')releaseTool=mountVault();
  if(tab==='Preflight')releaseTool=mountPlate();
  if(tab==='Viewer')releaseTool=mountViewer();
@@ -15,6 +16,8 @@ function mountTool(tab){
 }
 function toolAction(cmd,id){
  switch(cmd){
+ case 'tryReport':reportRead++;replaceHostReport({sample:true,measured:'Illustrative values only',arch:'x86_64',linux:true,cpus:4,ramGiB:16,availableGiB:6,freeGiB:80,engine:null,compose:null,portBusy:false});break;
+ case 'clearReport':reportRead++;replaceHostReport(null);break;
  case 'more':modal('Workshop tools',`<div class="toolMenu">${tabs.slice(4).map((t,i)=>`<a href="#${t}" data-do="close">${ico(t)} ${titles[i+4]}</a>`).join('')}</div>`);break;
  case 'profile':editProfile(id);break;
  case 'saveMesh':saveCurrent();break;

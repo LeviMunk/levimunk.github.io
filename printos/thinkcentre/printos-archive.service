@@ -1,0 +1,10 @@
+[Unit]
+Description=PrintOS local model archive
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B "%h/PrintOS/host/printos_host.py" archive --apply
+Nice=15
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+UMask=0077

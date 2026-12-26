@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the PrintOS inbox every 15 minutes while signed in
+
+[Timer]
+OnActiveSec=2min
+OnUnitInactiveSec=15min
+Unit=printos-archive.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,25 @@
+# Optional manual trial on a local Linux Docker Engine 28+.
+# Access the UI from the ThinkCentre itself. No host networking or USB mounts.
+name: printos-monitor
+services:
+  monitor:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: "no"
+    stop_grace_period: 60s
+    environment:
+      TZ: America/Chicago
+    ports:
+      - "127.0.0.1:18123:8123"
+    volumes:
+      - homeassistant_config:/config
+    cpus: 1.0
+    mem_limit: 1536m
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  homeassistant_config:
