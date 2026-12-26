@@ -2,6 +2,11 @@
 const $=s=>document.querySelector(s);
 const host='https://yfqtyuynsumvwhnmnswk.supabase.co', key='sb_publishable_-l-qx8tIGXMvcQc9pcBq0w_nB2dEFQm';
 const paths={
+Calculator:'M5 2h14v20H5zM8 6h8M9 11h.1M15 11h.1M9 16h.1M15 16h.1',
+Viewer:'M3 7 12 2 21 7 12 12ZM3 7v10l9 5 9-5V7M12 12v10M8 5l9 5',
+Analytics:'M4 3v18h17M9 16v-5M14 16V5M19 16V9',
+Calibration:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z',
+Camera:'M2 6h13v12H2zM15 10l7-4v12l-7-4Z',
 Workshop:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
 Queue:'M3 5h18M3 12h12M3 19h9M18 10l4 4-4 4z',
 Filament:'M12 3a9 9 0 1 0 9 9V3M12 3a9 9 0 0 1 9 9M12 9a3 3 0 1 0 .01 0',
@@ -15,8 +20,8 @@ bed:'M3 17h18M4 20h16M7 4q-3 3 0 5t0 5m5-10q-3 3 0 5t0 5m5-10q-3 3 0 5t0 5',
 tip:'M7 3h10v6H7zM5 10h14v5l-5 4h-4l-5-4ZM12 19v3',
 box:'m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10',
 check:'m4 12 5 5L20 6',up:'M12 20V4M5 11l7-7 7 7',more:'M5 12h.1M12 12h.1M19 12h.1'};
-const tabs=['Workshop','Queue','Filament','History','Service','Setup'];
-const titles=['Workshop','Print queue','Filament','Print history','Maintenance','Printer setup'];
+const tabs=['Workshop','Queue','Filament','History','Service','Setup','Calculator','Viewer','Analytics','Calibration','Camera'];
+const titles=['Workshop','Print queue','Filament','Print history','Maintenance','Printer setup','Cost calculator','3D model viewer','Print analytics','Calibration','Live camera'];
 const ico=k=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const action=(id,label,icon='',cls='secondary')=>`<button type="button" data-do="${esc(id)}" class="${cls}">${icon?ico(icon):''}${esc(label)}</button>`;
@@ -36,7 +41,7 @@ const checks=[
 ['First start','Pair with Bambu Handy on trusted 2.4 GHz Wi-Fi.','Check the screen, camera and light. Run built-in calibration.','Watch a small PLA print. Inspect the first layer and check for feed errors.'],
 ['Original AMS',...['A1','A2','A3','A4'].map(s=>s+' · Verify a full load and unload.'),'Run a small two-color print. Check purge, reload and final quality.']];
 const total=checks.flat().length-checks.length;
-const empty=()=>({version:1,checks:[],spools:[],jobs:[],logs:[],service:[]});
+const empty=()=>({version:1,calibrations:[],checks:[],spools:[],jobs:[],logs:[],service:[]});
 const materials=['PLA','PLA Matte','PLA+','PETG','PETG HF','ABS','ASA','TPU','Other'];
 function samples(){
  const d=empty();
@@ -70,7 +75,7 @@ async function request(path,method,body){
  return api(table+path,method,body,session.access_token);
 }
 function valid(d){
- if(d?.version!==1||!Array.isArray(d.checks)||!d.checks.every(n=>Number.isInteger(n)&&n>=0&&n<total))return false;
+ if(d?.version!==1||(d.calibrations!==undefined&&(!Array.isArray(d.calibrations)||!d.calibrations.every(r=>typeof r?.name==='string'&&typeof r.id==='string')))||!Array.isArray(d.checks)||!d.checks.every(n=>Number.isInteger(n)&&n>=0&&n<total))return false;
  const fields={jobs:['mins','g'],logs:['mins','g','cost'],spools:['left','capacity','price','slot'],service:[]};
  return Object.entries(fields).every(([list,nums])=>Array.isArray(d[list])&&d[list].every(r=>
    typeof r?.name==='string'&&typeof r.id==='string'&&nums.every(k=>Number.isFinite(r[k])&&r[k]>=0)&&
@@ -78,7 +83,7 @@ function valid(d){
 }
 function useRow(row){
  if(row&&(!valid(row.payload)||typeof row.revision!=='string'))throw Error('Unknown workshop format. Reload PrintOS.');
- revision=row?.revision??null;data=row?.payload??empty();
+ revision=row?.revision??null;data={...empty(),...row?.payload};
 }
 async function loadCloud(){
  const rows=await request('?select=payload,revision');
@@ -92,11 +97,11 @@ async function commit(next){
  if(!rows[0])throw Error('Newer changes exist. Close this form and refresh before retrying.');
  useRow(rows[0]);
 }
-function reset(){saveSession(null);revision=null;data=demo;query=''}
+function reset(){clearTools();saveSession(null);revision=null;data=demo;query=''}
 async function login(email,password){
  const s=await api('/auth/v1/token?grant_type=password','POST',{email,password});
  saveSession(s);
- try{await loadCloud()}catch(e){reset();throw e}
+ try{await loadCloud();clearTools()}catch(e){reset();throw e}
 }
 async function work(fn,msg='',silent=false){
  if(busy)return;
@@ -118,6 +123,7 @@ async function work(fn,msg='',silent=false){
 let beforeSync;
 function refresh(automatic=false){
  if(!session||busy||dialog.open||document.hidden||document.activeElement?.matches('input,textarea,select'))return;
+ if(automatic&&['Camera','Viewer','Calculator'].includes(tabs[screen]))return;
  beforeSync=revision;
  work(loadCloud,automatic?'':'Workshop refreshed',automatic);
 }
@@ -208,16 +214,19 @@ function setup(){
 function dashboard(){
  const due=data.service.filter(r=>r.next&&r.next<=today()).length;
  return `${due?`<div class="bar card" style="margin-bottom:16px">${due} maintenance checks due ${to('Service','Review')}</div>`:''}
- <div class="grid">${machine()}${slots()}${queue()}<section class="card">${heading('Recent prints',to('History','History'))} ${logs()}</section></div>`;
+ ${quickTools()}<div class="grid">${machine()}${slots()}${queue()}<section class="card">${heading('Recent prints',to('History','History'))} ${logs()}</section></div>`;
 }
 function render(){
+ releaseTool();
+ 
  screen=Math.max(0,tabs.indexOf(location.hash.slice(1)));
  document.title='PrintOS · '+titles[screen];
- $('nav').innerHTML=tabs.map((t,i)=>`<a href="#${t}" title="${titles[i]}" aria-label="${titles[i]}" ${screen===i?'aria-current="page"':''}>${ico(t)}${t}</a>`).join('');
+ $('nav').innerHTML=tabs.map((t,i)=>`<a href="#${t}" title="${titles[i]}" aria-label="${titles[i]}" ${screen===i?'aria-current="page"':''}>${ico(t)}${t}</a>`).join('')+action('more','More','more','more-nav'+(screen>=4?' selected':''));
  $('#side').innerHTML=`<button data-do="account" aria-label="Account"><span class="symbol">${ico(session?'cloud':'user')}</span><div class="grow">${session?'My workshop':'Demo mode'}<small>${session?'Planner account':'Sign in to sync'}</small></div></button>`;
- $('header').innerHTML=`<div><h1>${titles[screen]}</h1><small>${session?'Private records · Manual entry':'PrintOS demo · Sample data only'}</small></div>
+ $('header').innerHTML=`<div><h1>${titles[screen]}</h1><small>${tabs[screen]==='Camera'?'Local video preview':tabs[screen]==='Viewer'?'Local STL preview':session?'Private records · Manual entry':'PrintOS demo · Sample data only'}</small></div>
  <div class="actions">${session?iconBtn('account','My account','user'):action('account','Sign in','','secondary')}${action('log','Log print','plus','primary')}</div>`;
- $('main').innerHTML=[dashboard,()=>queue(true),inventory,history,service,setup][screen]();
+ $('main').innerHTML=[dashboard,()=>queue(true),inventory,history,service,setup,calculator,viewer,analytics,calibration,camera][screen]();
+ mountTool(tabs[screen]);
  $('footer').innerHTML=`<span>${session?'Synced records · No live printer connection':'Demo edits reset on reload. Sign in for your own records.'}</span><div class="actions">${session?action('sync','Refresh','cloud','ghost'):''} ${to('Setup','Setup & links')}</div>`;
 }
 
@@ -250,11 +259,11 @@ async function put(list,id,record){
  await commit(next);
 }
 function account(){
- if(session)return modal('My workshop',`<p>${esc(session.user.email)}</p><p class="desc">Your Planner sign-in protects these separate PrintOS records. This tab checks for changes every 30 seconds while active. Export a copy before clearing your browser or changing devices.</p>${action('sync','Refresh records','cloud')} ${action('export','Export workshop JSON')} ${action('logout','Sign out of PrintOS','','red')}`);
+ if(session)return modal('My workshop',`<p>${esc(session.user.email)}</p><p class="desc">Your Planner sign-in protects these separate PrintOS records. Auto-refresh pauses in the calculator, viewer and camera. Export a copy before clearing your browser or changing devices.</p>${action('sync','Refresh records','cloud')} ${action('export','Export workshop JSON')} ${action('logout','Sign out of PrintOS','','red')}`);
  modal('Sign in',`<p class="desc">Use your existing LeviOS Planner account. Demo changes stay separate. Your PrintOS records sync across signed-in devices.</p>${field('email','Planner email','','email','required autocomplete="username"')}${field('password','Planner password','','password','required autocomplete="current-password"')}<small>Use your account password here. Never enter your printer access code. Close the tab or sign out when finished.</small>`,'Sign in',v=>login(v.email,v.password));
 }
-function editJob(id){
- const j=find('jobs',id)||{};
+function editJob(id,defaults={}){
+ const j=find('jobs',id)||defaults;
  modal(id?'Edit project':'Add project',field('name','Project name',j.name)+mat(j.mat)+pair(num('g','Estimated grams',j.g),num('mins','Estimated minutes',j.mins))+field('url','Model link (optional, HTTPS)',j.url,'url','')+notes(j.notes),id?'Save project':'Add to queue',v=>{
   mustName(v);if(v.url&&!safeLink(v.url))throw Error('Use an HTTPS link without credentials.');
   return put('jobs',id,{...v,g:+v.g,mins:+v.mins});
@@ -289,9 +298,10 @@ function logPrint(id){
  select('outcome','Result',['Completed','Failed','Stopped'])+
  (stock.length?`<div><h3>Filament used (g)</h3><p class="desc">Include supports and purge. ${id?'Estimate was '+j.g+' g. ':''}Enter grams per spool to deduct stock.</p>${inputs}</div>`:'')+
  `<details ${stock.length?'':'open'}><summary>Untracked material</summary>${pair(num('other','Grams',stock.length?0:(j.g||0),0),num('rate','Price / kg ($)',20,0,9999,.01))} ${mat(j.mat)}</details>
- <div class="bar"><small>Material cost</small><strong id="cost"></strong></div>`+notes(''),'Save print',v=>{
+ <div class="bar"><small>Material cost</small><strong id="cost"></strong></div><small id="energy"></small>`+notes(''),'Save print',v=>{
   mustName(v);
   const next=structuredClone(data),usage=compute(v);
+  usage.energy=powerCost(+v.mins, rates());
   if(!usage.g)throw Error('Enter grams for a spool or untracked material.');
   for(const u of usage.used)next.spools.find(x=>x.id===u.id).left-=u.g;
   next.logs.unshift({id:uid(),name:v.name,date:v.date,mins:+v.mins,outcome:v.outcome,notes:v.notes,...usage});
@@ -302,12 +312,16 @@ function logPrint(id){
  function compute(v){
   const used=stock.map((s,i)=>({id:s.id,name:s.name,mat:s.mat,g:+v['used'+i],price:s.price/s.capacity})).filter(u=>u.g);
   const extra=+v.other;
-  return {used,g:extra+used.reduce((n,u)=>n+u.g,0),cost:used.reduce((n,u)=>n+u.price*u.g,extra*v.rate/1000),
+  return {used,otherMat:v.mat,g:extra+used.reduce((n,u)=>n+u.g,0),cost:used.reduce((n,u)=>n+u.price*u.g,extra*v.rate/1000),
    mat:[...new Set([...used.map(u=>u.mat),...(extra?[v.mat]:[])])].join(', '),
    spool:[...used.map(u=>u.name+' '+u.g+' g'),...(extra?['Untracked '+extra+' g']:[])].join(' / ')};
  }
  const form=dialog.querySelector('form');
- form.oninput=()=>{$('#cost').textContent=money(compute(Object.fromEntries(new FormData(form))).cost)};
+ form.oninput=()=>{
+  const v=Object.fromEntries(new FormData(form)),price=compute(v).cost,energy=powerCost(+v.mins||0,rates());
+  $('#cost').textContent=money(price);
+  $('#energy').textContent='With estimated power '+money(price+energy)+' · Change power assumptions in Calculator.';
+ };
  form.oninput();
 }
 function editService(id){
@@ -327,9 +341,10 @@ function download(){
 }
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-do]');
- if(!btn||busy)return;
+ if(!btn||(busy&&btn.dataset.do!=='stopCam'))return;
  const [cmd,id,key]=btn.dataset.do.split(':');
  switch(cmd){
+ default:toolAction(cmd,id);break;
  case 'account':account();break;
  case 'close':dialog.close();break;
  case 'job':editJob(id);break;
@@ -365,7 +380,7 @@ document.addEventListener('change',e=>{
 });
 dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
 dialog.addEventListener('close',()=>{if(!dialog.open)dialog.replaceChildren()});
-window.addEventListener('hashchange',()=>{query='';render();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{if(dialog.open&&!busy)dialog.close();query='';render();window.scrollTo(0,0)});
 window.addEventListener('focus',()=>refresh(true));
 document.addEventListener('visibilitychange',()=>refresh(true));
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
