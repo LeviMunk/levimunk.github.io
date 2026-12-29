@@ -13,18 +13,34 @@ const upgradeCatalog=[
  ['feet','Vibration feet','Hardware','Conditional','Only consider if vibration is a problem. Check stability after fitting.','Bambu P1S anti vibration feet'],
  ['riser','AMS riser','Hardware','Conditional','May add clearance or storage. Check lid travel, stability and ventilation before installing.','Bambu P1S AMS riser']
 ].map(([id,name,category,priority,description,search])=>({id,name,category,priority,description,search}));
+// Model pages allow the creator to maintain profiles and license terms.
+const upgradeModels={
+ chute:{id:649768,title:'Poop bucket for X1/P1 with spool',note:'Check rear clearance and the selected profile.'},
+ plate:{id:21500,title:'Bambu Lab Build Plate Holder',note:'Upright holder for standard Bambu plates.'},
+ drawer:{id:1100368,title:'Storage drawer for P1P/P1S/X1C',note:'Check foot dimensions and hardware requirements.'},
+ dry:{id:99320,title:'AMS Desiccant Box',note:'For the original AMS. Check the model instructions before filling.'},
+ spool:{id:679722,title:'Universal Filament Clip',note:'Check the spool rim fit. Multiple plate options are described.'}
+};
+function upgradeModelLinks(id){
+ const m=upgradeModels[id];
+ if(!m)return '<p class="desc">No specific model selected yet.</p>';
+ return `<div class="upgradeModel"><strong>${esc(m.title)}</strong>
+ <p class="desc">${esc(m.note)}</p>
+ ${external('https://makerworld.com/en/models/'+m.id,'Open model on MakerWorld')}</div>`;
+}
 const upgradeStages=['Not started','Planned','Printed','Installed','Skipped'];
 function upgradePage(){
  const records=data.upgrades||[], installed=records.filter(r=>r.stage==='Installed').length;
  const category=upgradeFilter;
  const cards=upgradeCatalog.filter(x=>category==='All'||x.category===category);
  return `<section class="card upgradeIntro">${heading('P1S upgrade library',`<small>${installed} installed · ${upgradeCatalog.length} ideas</small>`)}
- <p class="desc">Start with storage and filament handling. Print one accessory at a time and test the stock printer before changing hardware.</p>
+ <p class="desc">Open a selected model on MakerWorld, choose a P1S-compatible print profile, then use Open in Bambu Studio if available. Review the plate and printer settings before sending a print. Search links remain available for alternatives.</p>
  <label>Category <select id="upgradeFilter">${['All',...new Set(upgradeCatalog.map(x=>x.category))].map(c=>`<option ${c===category?'selected':''}>${esc(c)}</option>`).join('')}</select></label></section>
  <div class="upgradeGrid">${cards.map(x=>{
  const r=records.find(y=>y.id===x.id)||{stage:'Not started',notes:''};
  return `<section class="card upgradeCard"><div class="bar"><small>${esc(x.category)}</small><span class="tag">${esc(x.priority)}</span></div>
  <h3>${esc(x.name)}</h3><p class="desc">${esc(x.description)}</p>
+ ${upgradeModelLinks(x.id)}
  <div class="upgradeLinks">${external('https://makerworld.com/en/search/models?keyword='+encodeURIComponent(x.search),'Search MakerWorld')}${external('https://www.printables.com/search/models?q='+encodeURIComponent(x.search),'Search Printables')}</div>
  <label>Progress <select data-upgrade-stage="${x.id}">${upgradeStages.map(s=>`<option ${s===r.stage?'selected':''}>${s}</option>`).join('')}</select></label>
  <button class="secondary" data-upgrade-note="${x.id}">Edit notes</button>${r.notes?`<p class="notes">${esc(r.notes)}</p>`:''}</section>`;
