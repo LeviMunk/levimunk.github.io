@@ -2,7 +2,7 @@
 let releaseTool=()=>{}, calcDraft=null,period='all';
 function clearTools(){calcDraft=null;period='all';releaseTool();forgetMesh();forgetPlate();resetHost()}
 function quickTools(){
- return `<div class="shortcuts">${['Vault','Viewer','Preflight','Calculator','Analytics','Calibration','Camera','ThinkCentre'].map((t,i)=>`<a href="#${t}">${ico(t)}${['Model vault','View STL','Plate check','Estimate cost','Analytics','Calibration','Live camera','Host plan'][i]}</a>`).join('')}</div>`
+ return `<div class="shortcuts">${['Vault','Viewer','Preflight','Calculator','Analytics','Calibration','Camera','ThinkCentre','Upgrades'].map((t,i)=>`<a href="#${t}">${ico(t)}${['Model vault','View STL','Plate check','Estimate cost','Analytics','Calibration','Live camera','Host plan','Upgrade library'][i]}</a>`).join('')}</div>`
 }
 function mountTool(tab){
  releaseTool=()=>{};
